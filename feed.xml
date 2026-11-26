@@ -6,7 +6,16 @@
     <description>Defensive security research from Preemptive Cyber Security.</description>
     <language>en</language>
     <atom:link href="https://preemptivecybersec.com/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Thu, 19 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 27 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>The Cybersecurity Factory: How Software Factories, Model Factories, and FDSEs Will Reshape Security</title>
+      <link>https://preemptivecybersec.com/pages/blog/cybersecurity-factory-software-model-factory-fdse.html</link>
+      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/cybersecurity-factory-software-model-factory-fdse.html</guid>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Viral Maniar</dc:creator>
+      <category>AI and Cybersecurity Careers</category>
+      <description>How software factories and model factories combine into a cybersecurity factory, why security work is changing, and what Forward Deployed Security Engineers will do.</description>
+    </item>
     <item>
       <title>The Vulnpocalypse: AI Attack Harnesses and the Race to Reduce Exposure</title>
       <link>https://preemptivecybersec.com/pages/blog/vulnpocalypse-ai-attack-harnesses.html</link>
@@ -447,15 +456,6 @@
       <dc:creator>Mike Chen</dc:creator>
       <category>Windows Defense · Process Execution</category>
       <description>Compare Msfvenom and Donut artifacts through a defensive lens using static analysis, memory telemetry, and safe lab methods.</description>
-    </item>
-    <item>
-      <title>Pool Party Injections: Detecting Abused Work Queues</title>
-      <link>https://preemptivecybersec.com/pages/blog/pool-party-injection-defense.html</link>
-      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/pool-party-injection-defense.html</guid>
-      <pubDate>Sat, 05 Sep 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Mike Chen</dc:creator>
-      <category>Windows Defense · Thread Pools</category>
-      <description>Defensive analysis of Windows thread-pool injection families, worker-factory telemetry, memory indicators, and response.</description>
     </item>
   </channel>
 </rss>
