@@ -132,7 +132,7 @@ for (const file of articleFiles) {
             || authors.map(author => author?.url).join("|") !== authorMetadata.join("|")) failures.push(`${relativePath}: Person byline mismatch`);
     }
 }
-if (articleFiles.length !== 115) failures.push(`Expected 115 articles, found ${articleFiles.length}`);
+if (articleFiles.length !== 116) failures.push(`Expected 116 articles, found ${articleFiles.length}`);
 if (organizationAuthors !== 12) failures.push(`Expected 12 organization-authored articles, found ${organizationAuthors}`);
 
 const servicesSource = fs.readFileSync(path.join(root, "pages", "services.html"), "utf8");
@@ -174,4 +174,4 @@ if (failures.length) {
     console.error(failures.join("\n"));
     process.exit(1);
 }
-console.log("PASS: Organization, WebSite, 5 Person, 115 BlogPosting, 9 Service, and 124 BreadcrumbList entities agree with visible content.");
+console.log("PASS: Organization, WebSite, 5 Person, 116 BlogPosting, 9 Service, and 125 BreadcrumbList entities agree with visible content.");
