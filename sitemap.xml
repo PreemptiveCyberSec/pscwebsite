@@ -115,7 +115,8 @@
     <priority>0.3</priority>
   </url>
 
-  <!-- ===== Blog — 115 posts, newest first ===== -->
+  <!-- ===== Blog — 116 posts, newest first ===== -->
+  <url><loc>https://preemptivecybersec.com/pages/blog/honey-canary-tokens-ai-inference-agents.html</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://preemptivecybersec.com/pages/blog/cybersecurity-factory-software-model-factory-fdse.html</loc><lastmod>2026-11-27</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://preemptivecybersec.com/pages/blog/vibe-hacking-ai-cybersecurity.html</loc><lastmod>2026-11-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://preemptivecybersec.com/pages/blog/local-ai-pentesting-bug-bounty.html</loc><lastmod>2026-10-20</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>

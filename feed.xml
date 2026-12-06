@@ -6,7 +6,16 @@
     <description>Defensive security research from Preemptive Cyber Security.</description>
     <language>en</language>
     <atom:link href="https://preemptivecybersec.com/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Fri, 27 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Honeytokens and Canary Tokens: Seeing AI Data Leaks and Stopping Out-of-Scope Agents</title>
+      <link>https://preemptivecybersec.com/pages/blog/honey-canary-tokens-ai-inference-agents.html</link>
+      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/honey-canary-tokens-ai-inference-agents.html</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Viral Maniar</dc:creator>
+      <category>AI Security Research</category>
+      <description>Build an evidence-led AI token research lab: trace inference-data exposure, stop out-of-scope agents, test a local LLM gateway, and generate actionable reports.</description>
+    </item>
     <item>
       <title>The Cybersecurity Factory: How Software Factories, Model Factories, and FDSEs Will Reshape Security</title>
       <link>https://preemptivecybersec.com/pages/blog/cybersecurity-factory-software-model-factory-fdse.html</link>
@@ -447,15 +456,6 @@
       <dc:creator>Mike Chen</dc:creator>
       <category>Windows Defense · Image Integrity</category>
       <description>Detect module stomping by comparing signed file-backed images with modified executable pages, threads, and call stacks.</description>
-    </item>
-    <item>
-      <title>Msfvenom vs. Donut: What Defenders Actually Observe</title>
-      <link>https://preemptivecybersec.com/pages/blog/msfvenom-vs-donut-defense.html</link>
-      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/msfvenom-vs-donut-defense.html</guid>
-      <pubDate>Sat, 05 Sep 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Mike Chen</dc:creator>
-      <category>Windows Defense · Process Execution</category>
-      <description>Compare Msfvenom and Donut artifacts through a defensive lens using static analysis, memory telemetry, and safe lab methods.</description>
     </item>
   </channel>
 </rss>

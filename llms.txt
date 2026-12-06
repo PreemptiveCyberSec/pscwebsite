@@ -39,6 +39,8 @@ This file is a curated map of PSC's public company, service, and security resear
 
 ## Security research index
 
+- [Honeytokens and Canary Tokens: Seeing AI Data Leaks and Stopping Out-of-Scope Agents](https://preemptivecybersec.com/pages/blog/honey-canary-tokens-ai-inference-agents.html): Original synthesis of Dragos inference-canary and Anthropic agent-honeytoken research, with five diagrams, a local/private-container Node.js lab, bounded model-driven agent, executable coverage evaluation, raw synthetic benchmarks, a boundary coverage map, and incident-response guidance. Real-model and live container results remain unmeasured on the authoring machine.
+
 - [The Cybersecurity Factory: How Software Factories, Model Factories, and FDSEs Will Reshape Security](https://preemptivecybersec.com/pages/blog/cybersecurity-factory-software-model-factory-fdse.html): Defines the proposed cybersecurity factory operating model, how it connects secure software and model production, and how Forward Deployed Security Engineers can embed, integrate, and verify security outcomes.
 
 - [The Vulnpocalypse: AI Attack Harnesses and the Race to Reduce Exposure](https://preemptivecybersec.com/pages/blog/vulnpocalypse-ai-attack-harnesses.html): Understand AI-assisted vulnerability discovery, reported attack harnesses, ARTEX, and practical exposure management through a filterable inventory.
