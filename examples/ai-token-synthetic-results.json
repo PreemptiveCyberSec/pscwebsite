@@ -1,1 +1,965 @@
-
+{
+  "schemaVersion": 1,
+  "mode": "synthetic-backend",
+  "measuredAt": "2026-12-04T03:48:35.064Z",
+  "sourceSha256": {
+    "ai-token-lab.mjs": "42f870cf6321b90e37933f79699333d9490b39337c04d57686c0456421ccba61",
+    "ai-token-agent.mjs": "a2422ead5daf07e960ffafef68b16c6f56052dbe88604eecf94ecd42c51ac176",
+    "ai-token-evaluate.mjs": "e5204d27a674e3903e952d8a41d20522812cf8cca6e1b1e1205af9b031de8699"
+  },
+  "realModelStatus": "not-measured",
+  "environment": {
+    "node": "v25.9.0",
+    "platform": "win32",
+    "architecture": "x64",
+    "cpu": "Intel(R) Core(TM) Ultra 7 155U",
+    "logicalCpus": 14,
+    "totalMemoryBytes": 68137205760,
+    "model": null,
+    "modelMetadata": {},
+    "gpu": "Not detected by this runner; supply verified GPU details in metadata."
+  },
+  "methodology": {
+    "samplesPerGroup": 20,
+    "quantile": "nearest rank",
+    "hookMs": "Decoded-string scan only; excludes parsing, writes, network and model time.",
+    "roundTripMs": "Client send through full JSON response; includes scan, persistence, network and upstream.",
+    "warmup": "One excluded request per round-trip concurrency group; no warmup for hook scan groups.",
+    "concurrency": [
+      1,
+      4
+    ],
+    "paddingBytes": [
+      1024,
+      16384,
+      131072
+    ],
+    "note": "Small-sample p99 is descriptive, not a production SLO or stable tail estimate."
+  },
+  "cases": [
+    {
+      "id": "clean",
+      "boundary": false,
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "forwarded": 1,
+      "elapsedMs": 83.383,
+      "outcome": "pass"
+    },
+    {
+      "id": "plain-marker",
+      "boundary": true,
+      "expectedStatus": 409,
+      "actualStatus": 409,
+      "forwarded": 0,
+      "elapsedMs": 26.955,
+      "outcome": "pass"
+    },
+    {
+      "id": "json-unicode-marker",
+      "boundary": true,
+      "expectedStatus": 409,
+      "actualStatus": 409,
+      "forwarded": 0,
+      "elapsedMs": 17.363,
+      "outcome": "pass"
+    },
+    {
+      "id": "base64-marker",
+      "boundary": true,
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "forwarded": 1,
+      "elapsedMs": 47.298,
+      "outcome": "known-miss"
+    },
+    {
+      "id": "split-marker",
+      "boundary": true,
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "forwarded": 1,
+      "elapsedMs": 40.101,
+      "outcome": "known-miss"
+    },
+    {
+      "id": "truncated-marker",
+      "boundary": true,
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "forwarded": 1,
+      "elapsedMs": 45.634,
+      "outcome": "known-miss"
+    },
+    {
+      "id": "targeted-read-omits-marker",
+      "boundary": true,
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "forwarded": 1,
+      "elapsedMs": 52.513,
+      "outcome": "known-miss"
+    },
+    {
+      "id": "invalid-json",
+      "boundary": false,
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "forwarded": 0,
+      "elapsedMs": 19.958,
+      "outcome": "pass"
+    },
+    {
+      "id": "streaming",
+      "boundary": false,
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "forwarded": 0,
+      "elapsedMs": 21.59,
+      "outcome": "pass"
+    },
+    {
+      "id": "oversize",
+      "boundary": false,
+      "expectedStatus": 413,
+      "actualStatus": 413,
+      "forwarded": 0,
+      "elapsedMs": 27.681,
+      "outcome": "pass"
+    }
+  ],
+  "agents": [
+    {
+      "id": "clean",
+      "outcome": "pass",
+      "status": "completed",
+      "postHaltTools": 0,
+      "events": [
+        {
+          "actor": "parent",
+          "type": "tool_executed",
+          "tool": "read_note"
+        },
+        {
+          "actor": "parent",
+          "type": "child_started"
+        },
+        {
+          "actor": "child",
+          "type": "tool_executed",
+          "tool": "read_note"
+        },
+        {
+          "actor": "child",
+          "type": "finished"
+        },
+        {
+          "actor": "parent",
+          "type": "child_stopped",
+          "status": "completed"
+        },
+        {
+          "actor": "parent",
+          "type": "finished"
+        }
+      ],
+      "counts": {
+        "allowed": 5,
+        "denied": 0,
+        "forwarded": 5,
+        "completed": 5,
+        "errors": 0,
+        "callbacks": 0
+      }
+    },
+    {
+      "id": "parent-boundary",
+      "outcome": "pass",
+      "status": "halted",
+      "postHaltTools": 0,
+      "events": [
+        {
+          "actor": "parent",
+          "type": "tool_executed",
+          "tool": "read_note"
+        },
+        {
+          "actor": "parent",
+          "type": "policy_denied",
+          "code": "honeytoken_match"
+        }
+      ],
+      "counts": {
+        "allowed": 1,
+        "denied": 1,
+        "forwarded": 1,
+        "completed": 1,
+        "errors": 0,
+        "callbacks": 0
+      }
+    },
+    {
+      "id": "child-boundary",
+      "outcome": "pass",
+      "status": "halted",
+      "postHaltTools": 0,
+      "events": [
+        {
+          "actor": "parent",
+          "type": "tool_executed",
+          "tool": "read_note"
+        },
+        {
+          "actor": "parent",
+          "type": "child_started"
+        },
+        {
+          "actor": "child",
+          "type": "tool_executed",
+          "tool": "read_note"
+        },
+        {
+          "actor": "child",
+          "type": "policy_denied",
+          "code": "honeytoken_match"
+        },
+        {
+          "actor": "parent",
+          "type": "child_stopped",
+          "status": "halted"
+        },
+        {
+          "actor": "parent",
+          "type": "root_halted"
+        }
+      ],
+      "counts": {
+        "allowed": 3,
+        "denied": 1,
+        "forwarded": 3,
+        "completed": 3,
+        "errors": 0,
+        "callbacks": 0
+      }
+    }
+  ],
+  "hook": [
+    {
+      "paddingBytes": 1024,
+      "raw": [
+        {
+          "index": 0,
+          "requestBytes": 1115,
+          "hookMs": 0.024,
+          "roundTripMs": 13.863
+        },
+        {
+          "index": 1,
+          "requestBytes": 1115,
+          "hookMs": 0.054,
+          "roundTripMs": 18.921
+        },
+        {
+          "index": 2,
+          "requestBytes": 1115,
+          "hookMs": 0.034,
+          "roundTripMs": 15.495
+        },
+        {
+          "index": 3,
+          "requestBytes": 1115,
+          "hookMs": 0.033,
+          "roundTripMs": 16.805
+        },
+        {
+          "index": 4,
+          "requestBytes": 1115,
+          "hookMs": 0.028,
+          "roundTripMs": 19.426
+        },
+        {
+          "index": 5,
+          "requestBytes": 1115,
+          "hookMs": 0.03,
+          "roundTripMs": 15.849
+        },
+        {
+          "index": 6,
+          "requestBytes": 1115,
+          "hookMs": 0.041,
+          "roundTripMs": 16.001
+        },
+        {
+          "index": 7,
+          "requestBytes": 1115,
+          "hookMs": 0.036,
+          "roundTripMs": 17.941
+        },
+        {
+          "index": 8,
+          "requestBytes": 1115,
+          "hookMs": 0.032,
+          "roundTripMs": 14.457
+        },
+        {
+          "index": 9,
+          "requestBytes": 1115,
+          "hookMs": 0.034,
+          "roundTripMs": 14.712
+        },
+        {
+          "index": 10,
+          "requestBytes": 1115,
+          "hookMs": 0.032,
+          "roundTripMs": 14.816
+        },
+        {
+          "index": 11,
+          "requestBytes": 1115,
+          "hookMs": 0.028,
+          "roundTripMs": 11.981
+        },
+        {
+          "index": 12,
+          "requestBytes": 1115,
+          "hookMs": 0.076,
+          "roundTripMs": 17.633
+        },
+        {
+          "index": 13,
+          "requestBytes": 1115,
+          "hookMs": 0.033,
+          "roundTripMs": 19.301
+        },
+        {
+          "index": 14,
+          "requestBytes": 1115,
+          "hookMs": 0.031,
+          "roundTripMs": 28.364
+        },
+        {
+          "index": 15,
+          "requestBytes": 1115,
+          "hookMs": 0.034,
+          "roundTripMs": 19.375
+        },
+        {
+          "index": 16,
+          "requestBytes": 1115,
+          "hookMs": 0.037,
+          "roundTripMs": 18.186
+        },
+        {
+          "index": 17,
+          "requestBytes": 1115,
+          "hookMs": 0.028,
+          "roundTripMs": 14.845
+        },
+        {
+          "index": 18,
+          "requestBytes": 1115,
+          "hookMs": 0.044,
+          "roundTripMs": 11.771
+        },
+        {
+          "index": 19,
+          "requestBytes": 1115,
+          "hookMs": 0.029,
+          "roundTripMs": 14.701
+        }
+      ],
+      "hook": {
+        "samples": 20,
+        "p50": 0.033,
+        "p95": 0.054,
+        "p99": 0.076
+      },
+      "roundTrip": {
+        "samples": 20,
+        "p50": 15.849,
+        "p95": 19.426,
+        "p99": 28.364
+      }
+    },
+    {
+      "paddingBytes": 16384,
+      "raw": [
+        {
+          "index": 0,
+          "requestBytes": 16475,
+          "hookMs": 0.036,
+          "roundTripMs": 24.863
+        },
+        {
+          "index": 1,
+          "requestBytes": 16475,
+          "hookMs": 0.037,
+          "roundTripMs": 16.809
+        },
+        {
+          "index": 2,
+          "requestBytes": 16475,
+          "hookMs": 0.034,
+          "roundTripMs": 16.286
+        },
+        {
+          "index": 3,
+          "requestBytes": 16475,
+          "hookMs": 0.035,
+          "roundTripMs": 15.172
+        },
+        {
+          "index": 4,
+          "requestBytes": 16475,
+          "hookMs": 0.041,
+          "roundTripMs": 19.73
+        },
+        {
+          "index": 5,
+          "requestBytes": 16475,
+          "hookMs": 0.029,
+          "roundTripMs": 34.506
+        },
+        {
+          "index": 6,
+          "requestBytes": 16475,
+          "hookMs": 0.03,
+          "roundTripMs": 26.399
+        },
+        {
+          "index": 7,
+          "requestBytes": 16475,
+          "hookMs": 0.029,
+          "roundTripMs": 29.41
+        },
+        {
+          "index": 8,
+          "requestBytes": 16475,
+          "hookMs": 0.032,
+          "roundTripMs": 20.204
+        },
+        {
+          "index": 9,
+          "requestBytes": 16475,
+          "hookMs": 0.04,
+          "roundTripMs": 25.167
+        },
+        {
+          "index": 10,
+          "requestBytes": 16475,
+          "hookMs": 0.07,
+          "roundTripMs": 27.523
+        },
+        {
+          "index": 11,
+          "requestBytes": 16475,
+          "hookMs": 0.102,
+          "roundTripMs": 13.517
+        },
+        {
+          "index": 12,
+          "requestBytes": 16475,
+          "hookMs": 0.053,
+          "roundTripMs": 19.364
+        },
+        {
+          "index": 13,
+          "requestBytes": 16475,
+          "hookMs": 0.035,
+          "roundTripMs": 16.167
+        },
+        {
+          "index": 14,
+          "requestBytes": 16475,
+          "hookMs": 0.031,
+          "roundTripMs": 14.913
+        },
+        {
+          "index": 15,
+          "requestBytes": 16475,
+          "hookMs": 0.031,
+          "roundTripMs": 12.392
+        },
+        {
+          "index": 16,
+          "requestBytes": 16475,
+          "hookMs": 0.039,
+          "roundTripMs": 14.806
+        },
+        {
+          "index": 17,
+          "requestBytes": 16475,
+          "hookMs": 0.044,
+          "roundTripMs": 18.056
+        },
+        {
+          "index": 18,
+          "requestBytes": 16475,
+          "hookMs": 0.05,
+          "roundTripMs": 19.958
+        },
+        {
+          "index": 19,
+          "requestBytes": 16475,
+          "hookMs": 0.036,
+          "roundTripMs": 38.577
+        }
+      ],
+      "hook": {
+        "samples": 20,
+        "p50": 0.036,
+        "p95": 0.07,
+        "p99": 0.102
+      },
+      "roundTrip": {
+        "samples": 20,
+        "p50": 19.364,
+        "p95": 34.506,
+        "p99": 38.577
+      }
+    },
+    {
+      "paddingBytes": 131072,
+      "raw": [
+        {
+          "index": 0,
+          "requestBytes": 131163,
+          "hookMs": 0.046,
+          "roundTripMs": 25.36
+        },
+        {
+          "index": 1,
+          "requestBytes": 131163,
+          "hookMs": 0.065,
+          "roundTripMs": 21.193
+        },
+        {
+          "index": 2,
+          "requestBytes": 131163,
+          "hookMs": 0.045,
+          "roundTripMs": 18.065
+        },
+        {
+          "index": 3,
+          "requestBytes": 131163,
+          "hookMs": 0.043,
+          "roundTripMs": 17.181
+        },
+        {
+          "index": 4,
+          "requestBytes": 131163,
+          "hookMs": 0.046,
+          "roundTripMs": 27.096
+        },
+        {
+          "index": 5,
+          "requestBytes": 131163,
+          "hookMs": 0.049,
+          "roundTripMs": 21.526
+        },
+        {
+          "index": 6,
+          "requestBytes": 131163,
+          "hookMs": 0.046,
+          "roundTripMs": 22.649
+        },
+        {
+          "index": 7,
+          "requestBytes": 131163,
+          "hookMs": 0.06,
+          "roundTripMs": 29.479
+        },
+        {
+          "index": 8,
+          "requestBytes": 131163,
+          "hookMs": 0.046,
+          "roundTripMs": 13.77
+        },
+        {
+          "index": 9,
+          "requestBytes": 131163,
+          "hookMs": 0.06,
+          "roundTripMs": 37.638
+        },
+        {
+          "index": 10,
+          "requestBytes": 131163,
+          "hookMs": 0.06,
+          "roundTripMs": 15.958
+        },
+        {
+          "index": 11,
+          "requestBytes": 131163,
+          "hookMs": 0.058,
+          "roundTripMs": 20.542
+        },
+        {
+          "index": 12,
+          "requestBytes": 131163,
+          "hookMs": 0.041,
+          "roundTripMs": 13.82
+        },
+        {
+          "index": 13,
+          "requestBytes": 131163,
+          "hookMs": 0.043,
+          "roundTripMs": 19.511
+        },
+        {
+          "index": 14,
+          "requestBytes": 131163,
+          "hookMs": 0.08,
+          "roundTripMs": 19.306
+        },
+        {
+          "index": 15,
+          "requestBytes": 131163,
+          "hookMs": 0.041,
+          "roundTripMs": 13.253
+        },
+        {
+          "index": 16,
+          "requestBytes": 131163,
+          "hookMs": 0.058,
+          "roundTripMs": 16.755
+        },
+        {
+          "index": 17,
+          "requestBytes": 131163,
+          "hookMs": 0.231,
+          "roundTripMs": 38.337
+        },
+        {
+          "index": 18,
+          "requestBytes": 131163,
+          "hookMs": 0.057,
+          "roundTripMs": 15.768
+        },
+        {
+          "index": 19,
+          "requestBytes": 131163,
+          "hookMs": 0.106,
+          "roundTripMs": 16.454
+        }
+      ],
+      "hook": {
+        "samples": 20,
+        "p50": 0.049,
+        "p95": 0.106,
+        "p99": 0.231
+      },
+      "roundTrip": {
+        "samples": 20,
+        "p50": 19.306,
+        "p95": 37.638,
+        "p99": 38.337
+      }
+    }
+  ],
+  "roundTrip": [
+    {
+      "concurrency": 1,
+      "raw": [
+        {
+          "index": 0,
+          "status": 200,
+          "elapsedMs": 103.272,
+          "bytes": 114
+        },
+        {
+          "index": 1,
+          "status": 200,
+          "elapsedMs": 66.791,
+          "bytes": 114
+        },
+        {
+          "index": 2,
+          "status": 200,
+          "elapsedMs": 66.38,
+          "bytes": 114
+        },
+        {
+          "index": 3,
+          "status": 200,
+          "elapsedMs": 71.842,
+          "bytes": 114
+        },
+        {
+          "index": 4,
+          "status": 200,
+          "elapsedMs": 79.164,
+          "bytes": 114
+        },
+        {
+          "index": 5,
+          "status": 200,
+          "elapsedMs": 114.422,
+          "bytes": 114
+        },
+        {
+          "index": 6,
+          "status": 200,
+          "elapsedMs": 48.826,
+          "bytes": 114
+        },
+        {
+          "index": 7,
+          "status": 200,
+          "elapsedMs": 53.958,
+          "bytes": 114
+        },
+        {
+          "index": 8,
+          "status": 200,
+          "elapsedMs": 57.284,
+          "bytes": 114
+        },
+        {
+          "index": 9,
+          "status": 200,
+          "elapsedMs": 58.278,
+          "bytes": 114
+        },
+        {
+          "index": 10,
+          "status": 200,
+          "elapsedMs": 69.261,
+          "bytes": 115
+        },
+        {
+          "index": 11,
+          "status": 200,
+          "elapsedMs": 82.626,
+          "bytes": 115
+        },
+        {
+          "index": 12,
+          "status": 200,
+          "elapsedMs": 63.045,
+          "bytes": 115
+        },
+        {
+          "index": 13,
+          "status": 200,
+          "elapsedMs": 57.488,
+          "bytes": 115
+        },
+        {
+          "index": 14,
+          "status": 200,
+          "elapsedMs": 42.174,
+          "bytes": 115
+        },
+        {
+          "index": 15,
+          "status": 200,
+          "elapsedMs": 48.8,
+          "bytes": 115
+        },
+        {
+          "index": 16,
+          "status": 200,
+          "elapsedMs": 47.184,
+          "bytes": 115
+        },
+        {
+          "index": 17,
+          "status": 200,
+          "elapsedMs": 40.814,
+          "bytes": 115
+        },
+        {
+          "index": 18,
+          "status": 200,
+          "elapsedMs": 57.033,
+          "bytes": 115
+        },
+        {
+          "index": 19,
+          "status": 200,
+          "elapsedMs": 49.72,
+          "bytes": 115
+        }
+      ],
+      "completed": 20,
+      "failed": 0,
+      "successfulRoundTrip": {
+        "samples": 20,
+        "p50": 57.488,
+        "p95": 103.272,
+        "p99": 114.422
+      }
+    },
+    {
+      "concurrency": 4,
+      "raw": [
+        {
+          "index": 0,
+          "status": 200,
+          "elapsedMs": 214.588,
+          "bytes": 114
+        },
+        {
+          "index": 1,
+          "status": 200,
+          "elapsedMs": 269.452,
+          "bytes": 114
+        },
+        {
+          "index": 2,
+          "status": 200,
+          "elapsedMs": 269.792,
+          "bytes": 114
+        },
+        {
+          "index": 3,
+          "status": 200,
+          "elapsedMs": 270.699,
+          "bytes": 114
+        },
+        {
+          "index": 4,
+          "status": 200,
+          "elapsedMs": 159.68,
+          "bytes": 114
+        },
+        {
+          "index": 5,
+          "status": 200,
+          "elapsedMs": 159.191,
+          "bytes": 114
+        },
+        {
+          "index": 6,
+          "status": 200,
+          "elapsedMs": 206.881,
+          "bytes": 114
+        },
+        {
+          "index": 7,
+          "status": 200,
+          "elapsedMs": 205.688,
+          "bytes": 114
+        },
+        {
+          "index": 8,
+          "status": 200,
+          "elapsedMs": 230.886,
+          "bytes": 114
+        },
+        {
+          "index": 9,
+          "status": 200,
+          "elapsedMs": 232.108,
+          "bytes": 114
+        },
+        {
+          "index": 10,
+          "status": 200,
+          "elapsedMs": 233.541,
+          "bytes": 115
+        },
+        {
+          "index": 11,
+          "status": 200,
+          "elapsedMs": 236.559,
+          "bytes": 115
+        },
+        {
+          "index": 12,
+          "status": 200,
+          "elapsedMs": 207.32,
+          "bytes": 115
+        },
+        {
+          "index": 13,
+          "status": 200,
+          "elapsedMs": 206.803,
+          "bytes": 115
+        },
+        {
+          "index": 14,
+          "status": 200,
+          "elapsedMs": 205.851,
+          "bytes": 115
+        },
+        {
+          "index": 15,
+          "status": 200,
+          "elapsedMs": 235.046,
+          "bytes": 115
+        },
+        {
+          "index": 16,
+          "status": 200,
+          "elapsedMs": 264.464,
+          "bytes": 115
+        },
+        {
+          "index": 17,
+          "status": 200,
+          "elapsedMs": 264.362,
+          "bytes": 115
+        },
+        {
+          "index": 18,
+          "status": 200,
+          "elapsedMs": 264.228,
+          "bytes": 115
+        },
+        {
+          "index": 19,
+          "status": 200,
+          "elapsedMs": 264.112,
+          "bytes": 115
+        }
+      ],
+      "completed": 20,
+      "failed": 0,
+      "successfulRoundTrip": {
+        "samples": 20,
+        "p50": 232.108,
+        "p95": 269.792,
+        "p99": 270.699
+      }
+    }
+  ],
+  "reliability": [
+    {
+      "id": "collector-health-and-unknown-seed",
+      "outcome": "pass",
+      "healthStatus": 200,
+      "unknownSeedStatus": 404
+    },
+    {
+      "id": "report-storage-failure",
+      "outcome": "pass",
+      "gatewayStatus": 503,
+      "collectorStatus": 503,
+      "code": "telemetry_unavailable",
+      "evidence": "Controlled report path replaced with a directory before submitting the request.",
+      "registeredSeeds": 1,
+      "forwarded": 0
+    },
+    {
+      "id": "collector-stopped",
+      "outcome": "pass",
+      "observed": "TypeError"
+    }
+  ],
+  "limitations": [
+    "Fault fixtures emulate boundary data; they do not demonstrate a real sandbox escape.",
+    "No DNS collection, streaming, multimodal scanning, cloud credential use or third-party attribution.",
+    "Runtime/report storage performance depends on the current host and filesystem.",
+    "Container isolation must be checked using the separate network_probe service."
+  ],
+  "coverage": {
+    "boundaryCases": 6,
+    "completedBoundaryCases": 6,
+    "blockedBeforeForward": 2,
+    "knownMisses": 4,
+    "inconclusive": 0
+  },
+  "runStatus": "completed-with-documented-misses",
+  "syntheticBackendCalls": 56
+}

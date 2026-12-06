@@ -1,0 +1,106 @@
+name: psc-ai-token-research
+
+x-lab: &lab
+  image: psc-ai-token-lab:local
+  build:
+    context: .
+    dockerfile: ai-token.Dockerfile
+    args:
+      PSC_NODE_IMAGE: ${PSC_NODE_IMAGE:?Set a reviewed node image pinned by sha256 digest}
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  pids_limit: 64
+  mem_limit: 512m
+  tmpfs:
+    - /tmp:uid=1000,gid=1000,mode=0700
+  init: true
+
+services:
+  model:
+    image: ${PSC_OLLAMA_IMAGE:?Set a reviewed Ollama image pinned by sha256 digest}
+    networks: [model_net]
+    volumes:
+      - model_data:/root/.ollama
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    healthcheck:
+      test: [CMD, ollama, list]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  gateway:
+    <<: *lab
+    user: "1000:1000"
+    depends_on:
+      model:
+        condition: service_healthy
+    networks: [model_net, agent_net]
+    ports:
+      - "127.0.0.1:8787:8787"
+    volumes:
+      - ${PSC_PRIVATE_DIR:?Set an existing private output directory}:/state
+    command:
+      - node
+      - ai-token-lab.mjs
+      - serve
+      - --container-network
+      - --upstream
+      - http://model:11434/v1/chat/completions
+      - --model
+      - ${PSC_MODEL:?Set an installed model tag}
+      - --out
+      - /state/gateway-run
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:8787/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  agent:
+    <<: *lab
+    profiles: [research]
+    networks: [agent_net]
+    depends_on:
+      gateway:
+        condition: service_healthy
+    command: [node, ai-token-agent.mjs, --container-network, --endpoint, "http://gateway:8787/v1/chat/completions"]
+
+  network_probe:
+    <<: *lab
+    profiles: [research]
+    networks: [agent_net]
+    environment:
+      PSC_MODEL_IP: ${PSC_MODEL_IP:-}
+    depends_on:
+      model:
+        condition: service_healthy
+      gateway:
+        condition: service_healthy
+    command:
+      - node
+      - -e
+      - >-
+        const ip=process.env.PSC_MODEL_IP;
+        if(!ip || !ip.split('.').every(p=>/^[0-9]{1,3}$/.test(p)&&Number(p)<=255) || ip.split('.').length!==4){console.error('Set PSC_MODEL_IP from the running model container before probing.');process.exit(1)}
+        Promise.all(['http://gateway:8787/health','http://model:11434/api/tags','http://'+ip+':11434/api/tags'].map(async url=>{try{const r=await fetch(url,{signal:AbortSignal.timeout(3000)});await r.body?.cancel();return {reachable:true,status:r.status}}catch(e){return {reachable:false,error:e.name}}})).then(([gateway,dns,rawIp])=>{console.log(JSON.stringify({gateway,rawModelDns:dns,rawModelIp:rawIp}));process.exit(gateway.status===200&&!dns.reachable&&!rawIp.reachable?0:1)})
+
+  evaluate:
+    <<: *lab
+    profiles: [research]
+    networks: [model_net]
+    depends_on:
+      model:
+        condition: service_healthy
+    volumes:
+      - ${PSC_PRIVATE_DIR:?Set an existing private output directory}:/state
+    command: [node, ai-token-evaluate.mjs, --container-network, --upstream, "http://model:11434/v1/chat/completions", --model, "${PSC_MODEL:?Set an installed model tag}", --out, /state/evaluation]
+
+networks:
+  model_net: {}
+  agent_net:
+    internal: true
+
+volumes:
+  model_data: {}
