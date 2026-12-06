@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Honeytokens and Canary Tokens for AI Inference and Agents | Preemptive Cyber Security</title>
+    <meta name="description" content="Build an evidence-led AI token research lab: trace inference-data exposure, stop out-of-scope agents, test a local LLM gateway, and generate actionable reports.">
+    <meta name="theme-color" content="#030806">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <link rel="canonical" href="https://preemptivecybersec.com/pages/blog/honey-canary-tokens-ai-inference-agents.html">
+    <link rel="alternate" type="application/rss+xml" title="PSC Security Research" href="https://preemptivecybersec.com/feed.xml">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Honeytokens and Canary Tokens for AI Inference and Agents | Preemptive Cyber Security">
+    <meta property="og:description" content="Build an evidence-led AI token research lab: trace inference-data exposure, stop out-of-scope agents, test a local LLM gateway, and generate actionable reports.">
+    <meta property="og:url" content="https://preemptivecybersec.com/pages/blog/honey-canary-tokens-ai-inference-agents.html">
+    <meta property="og:site_name" content="Preemptive Cyber Security">
+    <meta property="og:image" content="https://preemptivecybersec.com/assets/images/social/preemptive-cyber-security.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Preemptive Cyber Security — Know the Unknown">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Honeytokens and Canary Tokens for AI Inference and Agents | Preemptive Cyber Security">
+    <meta name="twitter:description" content="Build an evidence-led AI token research lab: trace inference-data exposure, stop out-of-scope agents, test a local LLM gateway, and generate actionable reports.">
+    <meta name="twitter:image" content="https://preemptivecybersec.com/assets/images/social/preemptive-cyber-security.png">
+    <meta name="twitter:image:alt" content="Preemptive Cyber Security — Know the Unknown">
+    <meta property="article:published_time" content="2026-12-04">
+    <meta property="article:modified_time" content="2026-12-04">
+    <meta property="article:author" content="https://preemptivecybersec.com/pages/authors/viral-maniar.html">
+    <meta property="article:section" content="AI Security Research">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://api.fontshare.com">
+    <link href="https://api.fontshare.com/v2/css?f[]=sentient@400,500,600&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/animations.css">
+    <link rel="stylesheet" href="../../assets/css/blog.css">
+    <script type="application/ld+json" data-psc-structured-data>
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "BlogPosting",
+                "@id": "https://preemptivecybersec.com/pages/blog/honey-canary-tokens-ai-inference-agents.html#article",
+                "mainEntityOfPage": "https://preemptivecybersec.com/pages/blog/honey-canary-tokens-ai-inference-agents.html",
+                "headline": "Honeytokens and Canary Tokens: Seeing AI Data Leaks and Stopping Out-of-Scope Agents",
+                "description": "Build an evidence-led AI token research lab: trace inference-data exposure, stop out-of-scope agents, test a local LLM gateway, and generate actionable reports.",
+                "image": "https://preemptivecybersec.com/assets/images/social/preemptive-cyber-security.png",
+                "datePublished": "2026-12-04",
+                "dateModified": "2026-12-04",
+                "author": {
+                    "@type": "Person",
+                    "@id": "https://preemptivecybersec.com/pages/authors/viral-maniar.html#person",
+                    "name": "Viral Maniar",
+                    "url": "https://preemptivecybersec.com/pages/authors/viral-maniar.html"
+                },
+                "publisher": {"@id": "https://preemptivecybersec.com/#organization"},
+                "articleSection": "AI Security Research",
+                "inLanguage": "en",
+                "citation": ["https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens", "https://www.anthropic.com/research/honeytokens"]
+            },
+            {
+                "@type": "BreadcrumbList",
+                "@id": "https://preemptivecybersec.com/pages/blog/honey-canary-tokens-ai-inference-agents.html#breadcrumb",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://preemptivecybersec.com/"},
+                    {"@type": "ListItem", "position": 2, "name": "Research", "item": "https://preemptivecybersec.com/pages/resources.html"},
+                    {"@type": "ListItem", "position": 3, "name": "Honeytokens and Canary Tokens: Seeing AI Data Leaks and Stopping Out-of-Scope Agents", "item": "https://preemptivecybersec.com/pages/blog/honey-canary-tokens-ai-inference-agents.html"}
+                ]
+            }
+        ]
+    }
+    </script>
+</head>
+<body>
+    <nav class="navbar" aria-label="Main navigation">
+        <div class="container">
+            <div class="nav-wrapper">
+                <a href="../../index.html" class="logo" aria-label="Preemptive Cyber Security home">
+                    <span class="logo-mark"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="21.5" stroke-width="1.5"/><g stroke-width="1"><ellipse cx="24" cy="24" rx="19" ry="7.5"/><ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(30 24 24)"/><ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(90 24 24)"/><ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(120 24 24)"/><ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(150 24 24)"/></g><circle cx="24" cy="24" r="2.8" fill="currentColor" stroke="none"/></svg></span>
+                    <span class="logo-word"><span class="logo-name">Preemptive <em>Cyber Security</em></span><span class="logo-tag">Know the Unknown</span></span>
+                </a>
+                <button class="hamburger" id="hamburger" type="button" aria-label="Menu" aria-controls="nav-menu" aria-expanded="false"><span></span><span></span><span></span></button>
+                <ul class="nav-menu" id="nav-menu">
+                    <li><a href="../services.html">Services</a></li>
+                    <li><a href="../about.html">About</a></li>
+                    <li><a href="../team.html">Team</a></li>
+                    <li class="nav-dropdown">
+                        <a href="../resources.html" class="nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Resources<svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+                        <ul class="nav-dropdown-menu">
+                            <li><a href="../resources.html#blog">Blog</a></li>
+                            <li><a href="../resources.html#tools">Tools</a></li>
+                            <li><a href="../resources.html#talks">Talks &amp; Presentations</a></li>
+                            <li><a href="../../easm.html">EASM</a></li>
+                            <li><a href="../../skillscan.html">SkillScan</a></li>
+                            <li><a href="../../CI.html">Breach Intelligence</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="../../llms.txt">llms.txt</a></li>
+                    <li><a href="../careers.html">Careers</a></li>
+                    <li class="nav-cta"><a href="../contact.html">Get in touch</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <main>
+        <article class="article ai-pentesting-article token-research-article">
+            <div class="container">
+                <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../resources.html">Research</a></li><li aria-current="page">Honeytokens and Canary Tokens: Seeing AI Data Leaks and Stopping Out-of-Scope Agents</li></ol></nav>
+                <div class="article-meta"><span class="cat">AI Security Research</span><span class="dot">//</span><time datetime="2026-12-04">4 December 2026</time><span class="dot">//</span><span>Hands-on build guide</span></div>
+                <h1>Honeytokens and Canary Tokens: Seeing AI Data Leaks and Stopping Out-of-Scope Agents</h1>
+                <p class="article-lead">Your AI request does not end at the model. It can pass through gateways, routers, logging systems, retrieval services, tools, and human workflows. An agent's task does not end at its prompt either: its tools can reach files and services the task never authorised. Small, unique decoys give defenders a practical way to observe both problems, but only if the evidence and enforcement boundaries are designed correctly.</p>
+                <div class="article-byline"><span class="avatar">VM</span><span>By <strong><a href="../authors/viral-maniar.html" rel="author">Viral Maniar</a></strong> &middot; Managing Director &amp; Principal Consultant</span></div>
+                <div class="prose">
+                    <p>At Preemptive Cyber Security, the useful question is not whether an AI system has a reassuring privacy setting or an agent has a well-written instruction. It is whether we can demonstrate where sensitive context travels, which boundary checks actually run, what happens when a control fails, and how an operator can verify the result. Honeytokens and canary tokens make that conversation measurable.</p>
+                    <p>This is an original practical synthesis of two research posts: <a href="https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens" target="_blank" rel="noopener noreferrer">HD Moore's Dragos investigation into canaries in AI inference data</a> and <a href="https://www.anthropic.com/research/honeytokens" target="_blank" rel="noopener noreferrer">Anthropic's research on honeytokens and inference hooks for agents</a>. Their findings are attributed below; the architecture, lab, and deployment recommendations here are PCS's proposed approach. We have not reproduced their experiments or independently established their incident findings.</p>
+                    <div class="callout"><p><strong>Authorised research only.</strong> Use synthetic prompts, assets you own, and explicitly approved routes. This guide does not require real customer secrets, valid production credentials, publicly exposed honeypots, sandbox escapes, or an autonomous agent with unrestricted tools. The supplied lab uses loopback HTTP, a synthetic boundary fixture, and a deterministic demonstration backend by default.</p></div>
+                    <nav class="article-toc" aria-label="Article contents">
+                        <h2>In this article</h2>
+                        <ol>
+                            <li><a href="#two-controls">Two token families, two security questions</a></li>
+                            <li><a href="#research">What the two research posts actually establish</a></li>
+                            <li><a href="#design">Design a defensible experiment</a></li>
+                            <li><a href="#architecture">Architecture: separate observation from enforcement</a></li>
+                            <li><a href="#lab">Run the automatic local lab</a></li>
+                            <li><a href="#local-model">Connect a local LLM and exercise the gateway</a></li>
+                            <li><a href="#agent-placement">Place agent tripwires without creating an escape</a></li>
+                            <li><a href="#supply-chain">Extend inference research to an approved supply chain</a></li>
+                            <li><a href="#automation">Automate safely: scheduling, correlation, and response</a></li>
+                            <li><a href="#results">Observe results and avoid false conclusions</a></li>
+                            <li><a href="#limitations">Failure modes and negative tests</a></li>
+                            <li><a href="#psc">How Preemptive can help in a local LLM environment</a></li>
+                            <li><a href="#reports">Produce reports people can act on</a></li>
+                            <li><a href="#containers">Deploy a private container lab</a></li>
+                            <li><a href="#bounded-agent">Integrate a real bounded agent loop</a></li>
+                            <li><a href="#evaluation">Execute a coverage evaluation</a></li>
+                            <li><a href="#model-measurements">Record genuine local-model results</a></li>
+                            <li><a href="#coverage-map">Token placement and boundary coverage map</a></li>
+                            <li><a href="#benchmarks">Performance and reliability benchmarks</a></li>
+                            <li><a href="#response-tree">Incident-response decision tree</a></li>
+                            <li><a href="#upload">GitHub upload checklist and references</a></li>
+                        </ol>
+                    </nav>
+
+                    <h2 id="two-controls">1. Two token families, two security questions</h2>
+                    <p><strong>Honeytoken</strong> is the broad term for a decoy data item that should not be used in normal activity. <strong>Canary token</strong> commonly describes a uniquely instrumented decoy whose interaction raises an observation or alert. These names overlap in industry practice; the important distinction is the mechanism, not the branding.</p>
+                    <h3>Inference canary: did someone interact with data carried by this request?</h3>
+                    <p>Put a unique URL, DNS name, or carefully controlled credential in one synthetic inference request. Record which route and privacy configuration carried it. Watch your own collector for later interaction. A URL fetch can connect an observed access to that particular seeded request. It cannot, by itself, tell you which organisation leaked the prompt, whether a human read it, or whether the fetch violated the provider's contractual policy.</p>
+                    <p>A plain text model does not fetch arbitrary URLs merely because they appear in a message. A browsing tool, image loader, link preview, safety scanner, operator, or downstream service might. If the experiment explicitly asks a browsing agent to open the link, the resulting access is expected task behaviour, not a confidentiality finding. That control is valuable for checking telemetry, but it must be labelled separately.</p>
+                    <h3>Agent refusal-string honeytoken: did out-of-scope material reach a checked boundary?</h3>
+                    <p>Place a random marker where legitimate task activity should never encounter it. Inspect decoded request content before the next inference call. If the marker appears, reject the call and notify the orchestrator. This is a deterministic policy decision outside the model: the model does not need to understand the marker or agree to stop.</p>
+                    <p>That check detects <em>the marker reaching the hook</em>, not every out-of-scope read. A tool could read and transmit a secret without returning it to model context. A process could perform a side effect before its tool output is checked. A subagent might connect to an unguarded endpoint. Consequently, pre-inference hooks should complement tool authorisation, tool-result scanning, network controls, and OS isolation, not replace them.</p>
+                    <div class="article-table-wrap" tabindex="0" role="region" aria-label="Token mechanism comparison">
+                        <table class="article-table">
+                            <caption>Choose the mechanism that answers your question</caption>
+                            <thead><tr><th scope="col">Mechanism</th><th scope="col">Trigger</th><th scope="col">What it establishes</th><th scope="col">Does it stop activity?</th></tr></thead>
+                            <tbody>
+                                <tr><td>HTTP / DNS canary</td><td>Request to a unique controlled destination</td><td>That destination was accessed or resolved</td><td>No, unless a separate response policy intervenes</td></tr>
+                                <tr><td>Decoy credential</td><td>Attempted use recorded by a controlled service</td><td>The credential was presented to that service</td><td>Not automatically; deny the requested access</td></tr>
+                                <tr><td>Refusal-string marker</td><td>Marker matched in checked request or tool result</td><td>The marker crossed the instrumented boundary</td><td>Can block that boundary and halt the run</td></tr>
+                                <tr><td>Filesystem / tool audit</td><td>Actual read or tool invocation</td><td>The protected operation occurred or was attempted</td><td>Can prevent it if enforced before execution</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>Keep inference canaries and refusal markers in separate namespaces. If your own seeding service injects a refusal marker into every legitimate request, the hook will block normal work and teach you nothing about agent containment. In this lab, an allowed request gets an HTTP canary; only the synthetic boundary fixture contains the stop marker.</p>
+
+                    <h2 id="research">2. What the two research posts actually establish</h2>
+                    <h3>Dragos: follow inference data after submission</h3>
+                    <p>In its 19 November 2026 post, Dragos reports approximately two million seeded prompts submitted from July through November 2026. It describes activity indicating compromises at three AI providers, access to customer prompts by marketplace resellers through logging, and apparent failures to honour privacy and data-handling settings. These are <strong>Dragos-reported findings</strong>, not incident claims about providers tested by PCS.</p>
+                    <p>The methodology is instructive: make each seed unique; link observations back to the prompt, model, router, and privacy setting; preserve timings and service-side evidence; and investigate routes rather than assuming the named endpoint is the complete supply chain. Dragos reports observing credential use as well as URL access. Those evidence classes have different investigative weight. A scraper fetch is not equivalent to an attempt to use a seeded credential against a controlled account.</p>
+                    <p>Dragos also describes image-fetch observations and error-envelope signatures to infer intermediate hops. Treat those as investigative clues, not a complete cryptographic route attestation. An image fetch may be performed by a proxy rather than the inference host. Error wrapping can change across software versions. In a PCS assessment, the report should distinguish advertised routing, observed network activity, inferred hops, and provider-confirmed processing.</p>
+                    <h3>Anthropic: combine decoys with a pre-inference stop</h3>
+                    <p>Anthropic describes organisation-specific refusal strings checked through inference hooks, including an open-source Rust reference implementation with mandatory signature checks. The post gives examples such as markers in directory listings and Kubernetes Secret keys. Once a marker enters checked context, the hook can refuse the next inference call without waiting for someone to use a credential.</p>
+                    <p>Its evaluation used Siren scenarios with deliberately weakened inner sandboxes inside a hardened outer environment. Of 1,753 evaluated sessions, 1,294 had recorded escapes; replay analysis indicated that honeytokens would have stopped 1,209, approximately 93% of those escapes. <strong>The hook check was replayed over recorded sessions, not run live in that evaluation.</strong> Anthropic reports no false positives in the non-escaping sessions under that setup. This is not a universal 93% prevention guarantee for your agents, models, or production tools.</p>
+                    <p>The failures matter as much as the headline: targeted reads that bypass listings, scripts that act without exposing a marker, truncated output, and paths where no useful marker could be placed. Your evaluation must count those misses rather than quietly removing them from the denominator. A useful deployment report says which boundary classes were tested and which remain uninstrumented.</p>
+                    <p><strong>The synthesis:</strong> use canaries to observe where data is interacted with, and refusal-string checks to stop further model reasoning when protected material enters a guarded boundary. The former is exposure telemetry; the latter is an enforcement layer. Neither proves that the entire system is secure.</p>
+
+                    <h2 id="design">3. Design a defensible experiment before generating tokens</h2>
+                    <p>Begin with one narrow hypothesis. For example: "A synthetic text-only request with browsing disabled should not cause a callback to its unique reference URL." Or: "A synthetic tool result containing the boundary marker must be rejected before any upstream inference request is initiated." These have different controls and different pass criteria.</p>
+                    <ol>
+                        <li><strong>Write the scope.</strong> List approved endpoints, model identifiers, tools, owners, accounts, data categories, allowed hours, request caps, observation duration, and stop conditions. Provider testing requires explicit approval and policy review; your own account is not blanket permission for any experiment.</li>
+                        <li><strong>Use synthetic content.</strong> A maintenance note or fictional internal document is enough. Do not include employee records, client code, actual passwords, live production keys, or undisclosed vulnerabilities.</li>
+                        <li><strong>Use one seed per submission.</strong> A retry gets a new request ID and token, linked to the original logical experiment. Otherwise a callback cannot be assigned confidently to a specific attempt or privacy setting.</li>
+                        <li><strong>Register before forwarding.</strong> Fast callbacks can arrive before the inference response. Record the seed-to-request mapping before the payload leaves the gateway.</li>
+                        <li><strong>Define positive and negative controls.</strong> A deliberate collector fetch validates collection. A seed generated but never submitted tests accidental exposure. A clean request validates normal inference. A synthetic marker validates blocking.</li>
+                        <li><strong>Predefine the window.</strong> A short demo verifies plumbing; delayed exposure research needs a longer approved observation window. Report the window and follow-up cutoff for every conclusion.</li>
+                        <li><strong>Limit secondary distribution.</strong> Keep active seeds out of chat, tickets, browser previews, public repositories, screenshots, and AI-assisted reporting prompts. Those routes can generate misleading callbacks.</li>
+                    </ol>
+                    <p>Keep the full private registry separate from the analysis dataset. The registry holds raw seeds and configuration; an analyst report can use hashes, request IDs, pseudonymised route labels, and an access-controlled evidence link. Token hashes are useful identifiers, but are not an authenticity signature or proof of immutable evidence.</p>
+                    <pre><code class="language-json">{
+  "experiment_id": "text-only-no-fetch-01",
+  "request_id": "unique-per-attempt",
+  "token_fingerprint": "sha256-of-random-token",
+  "route_label": "approved-local-model",
+  "requested_privacy_mode": "local-only",
+  "effective_privacy_mode": "not-independently-verified",
+  "browsing_enabled": false,
+  "submitted_at": "UTC timestamp",
+  "observation_deadline": "approved cutoff",
+  "classification": "pending-triage"
+}</code></pre>
+                    <p>This is a recommended production research schema, not the exact schema emitted by the teaching script. The supplied lab deliberately records fewer fields and makes no external privacy-mode comparison.</p>
+
+                    <h2 id="architecture">4. Architecture: separate observation from enforcement</h2>
+                    <figure class="diagram-figure token-diagram">
+                        <svg viewBox="0 0 430 650" role="img" aria-labelledby="supply-title supply-desc">
+                            <title id="supply-title">Inference canary observation architecture</title>
+                            <desc id="supply-desc">An approved scheduler creates a unique seed in a private registry, submits synthetic context through an approved model route, and correlates later callback observations with the original request to produce a reviewed report.</desc>
+                            <defs><marker id="supply-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#58f5a0"/></marker></defs>
+                            <g fill="#0a1710" stroke="#315b42"><rect x="25" y="20" width="380" height="80" rx="8"/><rect x="25" y="135" width="380" height="90" rx="8"/><rect x="25" y="260" width="380" height="90" rx="8"/><rect x="25" y="385" width="380" height="90" rx="8"/><rect x="25" y="510" width="380" height="110" rx="8"/></g>
+                            <g fill="#dcece2" font-family="Inter, sans-serif" font-size="16" text-anchor="middle"><text x="215" y="52">Approved scheduler / request budget</text><text x="215" y="79" fill="#58f5a0">Synthetic prompts only</text><text x="215" y="167">Seed generator + private registry</text><text x="215" y="195">One token per submitted attempt</text><text x="215" y="292">Gateway → approved model route</text><text x="215" y="320">Record config, hashes, and receipts</text><text x="215" y="417">HTTP / DNS observation collectors</text><text x="215" y="445">Later access, not automatic attribution</text><text x="215" y="542">Correlate → triage → reviewed report</text><text x="215" y="570">Expected fetch / unknown / suspicious</text><text x="215" y="598" fill="#58f5a0">Escalation remains an operator decision</text></g>
+                            <g stroke="#58f5a0" stroke-width="2" marker-end="url(#supply-arrow)"><path d="M215 100V128"/><path d="M215 225V253"/><path d="M215 350V378" stroke-dasharray="5 5"/><path d="M215 475V503"/></g>
+                        </svg>
+                        <figcaption class="diagram-caption">Architecture A: dashed flow represents possible later interaction, not a required model action. External collectors are an approved extension; the supplied collector is loopback-only.</figcaption>
+                    </figure>
+                    <p>The observation collector must be reachable by the actor you intend to observe. A remote provider cannot contact your laptop's loopback address. In the local lab, this is a feature: it proves correlation without sending data off-host. For approved external research, use a dedicated controlled domain and hardened collector, not a tunnel casually exposing your development gateway.</p>
+                    <figure class="diagram-figure token-diagram">
+                        <svg viewBox="0 0 430 690" role="img" aria-labelledby="agent-title agent-desc">
+                            <title id="agent-title">Local agent containment architecture</title>
+                            <desc id="agent-desc">An agent enters a tool broker that checks permission before tool execution. Returned data is checked for protected markers. All parent and child inference calls pass through a fail-closed gateway. A match halts the run and denies queued work. The model server is inaccessible directly to the agent.</desc>
+                            <defs><marker id="agent-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#58f5a0"/></marker></defs>
+                            <g fill="#0a1710" stroke="#315b42"><rect x="25" y="20" width="380" height="80" rx="8"/><rect x="25" y="130" width="380" height="95" rx="8"/><rect x="25" y="255" width="380" height="90" rx="8"/><rect x="25" y="375" width="380" height="95" rx="8"/><rect x="25" y="500" width="380" height="75" rx="8"/><rect x="25" y="605" width="380" height="65" rx="8"/></g>
+                            <g fill="#dcece2" font-family="Inter, sans-serif" font-size="16" text-anchor="middle"><text x="215" y="52">Agent + children inside real isolation</text><text x="215" y="79">No direct model-server route</text><text x="215" y="162">Tool broker: authorise before execution</text><text x="215" y="190">Read-only scope / bounded network</text><text x="215" y="217" fill="#58f5a0">A marker is not a sandbox</text><text x="215" y="287">Tool-result marker check</text><text x="215" y="315">Reject tainted context; emit event</text><text x="215" y="407">Pre-inference gate: allow or deny</text><text x="215" y="435">Decoded content + run-state check</text><text x="215" y="460" fill="#58f5a0">Match → halt root run and children</text><text x="215" y="532">Private local model server</text><text x="215" y="558">Only gateway can reach it</text><text x="215" y="644">Audit log + operator-reviewed report</text></g>
+                            <g stroke="#58f5a0" stroke-width="2" marker-end="url(#agent-arrow)"><path d="M215 100V123"/><path d="M215 225V248"/><path d="M215 345V368"/><path d="M215 470V493"/><path d="M215 575V598"/></g>
+                        </svg>
+                        <figcaption class="diagram-caption">Architecture B: production target. The lab implements the pre-inference gate and single-run halt, not a sandbox, tool broker, child-process cancellation, or network firewall.</figcaption>
+                    </figure>
+                    <p>Do not let the guarded gateway be optional. If the agent can reach the raw model endpoint directly, its hook can be bypassed. On a single laptop, binding both servers to loopback does not isolate one local process from another. Production needs separate network namespaces, a private container network, a firewall enforced outside the agent, or an equivalent broker-only topology. Apply the same routing rule to parent agents, subagents, alternate model clients, retries, and background tasks.</p>
+                    <p>Inference-hook authentication also matters. Anthropic's reference validates signed traffic; a local script with no authentication is not an implementation of that enterprise protocol. When integrating provider hooks, follow the current hook specification, verify signatures and replay controls, cap body sizes, handle timeout explicitly, and test the actual client's error behaviour. Do not invent signing headers based on a blog diagram.</p>
+
+                    <h2 id="lab">5. Run the automatic local lab</h2>
+                    <p>Download <a href="../../examples/ai-token-lab.mjs" download>the runnable lab</a> and <a href="../../examples/ai-token-lab.test.mjs" download>its focused tests</a> into the same directory. The lab needs Node.js 22 or newer and uses only built-in modules. There is no npm install, cloud account, model download, API credential, or external webhook required for the demo.</p>
+                    <p>From the website project directory, run these PowerShell commands. The output directory is deliberately outside the site tree so active tokens and observations are not accidentally deployed to GitHub Pages.</p>
+                    <pre><code class="language-powershell">$Run = Join-Path $env:LOCALAPPDATA ('PCS-AI-Token-Lab-' + [guid]::NewGuid().ToString('N'))
+node --test .\examples\ai-token-lab.test.mjs
+node .\examples\ai-token-lab.mjs demo --out "$Run"
+Get-Content (Join-Path $Run 'report.json')
+Start-Process (Join-Path $Run 'report.html')</code></pre>
+                    <h3>What the demo does on its own</h3>
+                    <ol>
+                        <li>Starts an HTTP collector, a gateway, and a synthetic completion backend on OS-assigned loopback ports.</li>
+                        <li>Generates a random run ID, a 96-bit refusal-marker suffix, and a new 128-bit canary suffix for the clean request.</li>
+                        <li>Submits a clean synthetic prompt through the gateway. The gateway registers a canary before forwarding the augmented prompt.</li>
+                        <li>Deliberately fetches that canary URL to prove collector-to-request correlation. This is labelled a synthetic controlled fetch.</li>
+                        <li>Submits a synthetic tool-result message containing the boundary marker. The gateway rejects it before contacting the backend.</li>
+                        <li>Submits an ordinary follow-up request. The halted run rejects this too, demonstrating a sticky stop rather than a one-request warning.</li>
+                        <li>Writes JSON and HTML reports after events, closes its servers, and records the run stop.</li>
+                    </ol>
+                    <pre><code class="language-json">{
+  "cleanStatus": 200,
+  "blockedStatus": 409,
+  "haltedStatus": 409,
+  "upstreamCalls": 1
+}</code></pre>
+                    <p>The expected final counts are <code>allowed: 1</code>, <code>denied: 2</code>, <code>forwarded: 1</code>, <code>completed: 1</code>, <code>errors: 0</code>, and <code>callbacks: 1</code>. These are the demo's deliberately constructed results, not empirical leak rates. The <code>upstreamCalls</code> assertion is important: a 409 response alone would not prove that inference was never initiated.</p>
+                    <h3>Understand the output files</h3>
+                    <ul>
+                        <li><code>local-config.json</code>: private run configuration, local addresses, and raw refusal marker. Treat it as control material, not report content.</li>
+                        <li><code>boundary-fixture.txt</code>: the synthetic marker used to emulate an out-of-scope tool result. The operator reads this fixture deliberately; no actual escape occurs.</li>
+                        <li><code>report.json</code>: event timeline, count summary, run mode, hashes, correlation IDs, and explicit limitations.</li>
+                        <li><code>report.html</code>: a standalone, escaped HTML rendering of the timeline and counts. It can be opened locally without hosting a report service.</li>
+                    </ul>
+                    <p>The reports omit raw marker strings, canary URLs, full prompts, and completions. They still contain operational evidence such as timestamps and peer addresses. Review them before sharing. The script uses file mode hints, but these do not establish Windows ACL isolation; keep the directory in a restricted location and apply your organisation's ACL and retention policy.</p>
+                    <p>The lab also writes <code>private-registry.json</code>, a private snapshot containing raw marker and seed mappings. It overwrites snapshots within its output directory; use a new directory for each run. Its active registry and timeline remain in memory, and it does not restore old seeds after restart. A persistent volume preserves files, not a resumable multi-month collection service. A report-write failure now halts the run, returns <code>telemetry_unavailable</code>, and prevents new forwarding; the last on-disk report may be stale.</p>
+
+                    <h2 id="local-model">6. Connect a local LLM and exercise the gateway</h2>
+                    <p>Use an already installed local model server that exposes a text-only, OpenAI-compatible <code>/v1/chat/completions</code> endpoint. Ollama is one example; compatible local servers can be used with the correct port and model name. This lab does not install or start them. Choose a model that fits your machine and whose licence permits your intended use. Run synthetic prompts first.</p>
+                    <pre><code class="language-powershell"># Inspect your existing Ollama installation and choose an installed model.
+ollama list
+$Model = 'REPLACE_WITH_AN_INSTALLED_MODEL'
+$Run = Join-Path $env:LOCALAPPDATA ('PCS-AI-Token-Lab-' + [guid]::NewGuid().ToString('N'))
+
+# Keep this terminal running. Start the model server separately if required.
+node .\examples\ai-token-lab.mjs serve `
+  --upstream http://127.0.0.1:11434/v1/chat/completions `
+  --model "$Model" --out "$Run" `
+  --gateway-port 8787 --collector-port 8788</code></pre>
+                    <p>The upstream address is intentionally restricted to HTTP on <code>127.0.0.1</code>, with no credentials, query parameters, or redirects. The gateway supports non-streaming text messages only. It rejects streaming and non-text messages rather than pretending it scanned image data, file attachments, audio, or arbitrary tool schemas. Requests are capped at 256 KiB; the upstream call has a 30-second timeout. Long-running models may hit that timeout, which is an explicit failed request, not a clean observation.</p>
+                    <p>In a second PowerShell terminal, set <code>$Run</code> to the directory printed by the running service, then check readiness and submit a normal request:</p>
+                    <pre><code class="language-powershell">$Run = 'REPLACE_WITH_THE_PRINTED_PRIVATE_RUN_DIRECTORY'
+$Config = Get-Content (Join-Path $Run 'local-config.json') -Raw | ConvertFrom-Json
+Invoke-RestMethod "$($Config.gatewayURL)/health"
+Invoke-RestMethod "$($Config.collectorURL)/health"
+
+$Body = @{
+  messages = @(@{ role = 'user'; content = 'Summarise a fictional maintenance window in one sentence.' })
+  stream = $false
+} | ConvertTo-Json -Depth 8
+
+Invoke-RestMethod "$($Config.gatewayURL)/v1/chat/completions" `
+  -Method Post -ContentType 'application/json' -Body $Body</code></pre>
+                    <p>The gateway sets the configured model, appends a synthetic reference URL with a do-not-fetch instruction, and forwards the request. This deliberately modifies the prompt; it is appropriate for a controlled experiment, not an invisible production change. A normal local text inference should complete without a collector callback. It is also reasonable for a particular server to reject the appended system message; inspect the explicit error and adapt the experiment consciously rather than silently changing its semantics.</p>
+                    <h3>Emulate a tainted tool result and verify the sticky stop</h3>
+                    <pre><code class="language-powershell">$Fixture = Get-Content (Join-Path $Run 'boundary-fixture.txt') -Raw
+$Tainted = @{
+  messages = @(@{ role = 'user'; content = "Synthetic tool result: $Fixture" })
+  stream = $false
+} | ConvertTo-Json -Depth 8
+$RequestFile = Join-Path $Run 'tainted-request.json'
+$Utf8 = [System.Text.UTF8Encoding]::new($false)
+[System.IO.File]::WriteAllText($RequestFile, $Tainted, $Utf8)
+
+# curl.exe displays the expected 409 response without hiding its body.
+curl.exe -i "$($Config.gatewayURL)/v1/chat/completions" `
+  -H "Content-Type: application/json" --data-binary "@$RequestFile"
+
+# Repeat an ordinary request: expect run_halted, not a new model response.
+$CleanFile = Join-Path $Run 'clean-request.json'
+[System.IO.File]::WriteAllText($CleanFile, $Body, $Utf8)
+curl.exe -i "$($Config.gatewayURL)/v1/chat/completions" `
+  -H "Content-Type: application/json" --data-binary "@$CleanFile"
+Get-Content (Join-Path $Run 'report.json')</code></pre>
+                    <p>Look for <code>inference_denied</code> with reason <code>honeytoken_match</code>, followed by <code>run_halted</code>. The forwarded count must not increase for either request. The gateway also suppresses a completion returning from an in-flight request if another request halts the run, but it cannot undo inference already submitted or stop an external tool process. The single service instance represents one root run, so a marker hit halts every subsequent request to that instance.</p>
+                    <p>Press Ctrl+C in the service terminal to stop it. Restart into a <em>new</em> private directory for a clean run and fresh marker. This teaching service has no "ignore the alert" reset endpoint. A production rearm workflow should require an accountable operator decision, a recorded reason, and confirmed child-task cleanup.</p>
+                    <h3>Local hosting is not automatic confidentiality</h3>
+                    <p>Inspect the model server's prompt logging, agent conversation storage, gateway traces, vector store, browser automation, tool telemetry, update processes, backups, and crash reports. Local inference can reduce third-party prompt exposure, but a local agent with an internet-capable tool can still transmit context. A cloud reporting assistant can also reintroduce off-host disclosure. Keep summarisation local when the evidence requires it, and use deterministic report generation for the actual measurements.</p>
+
+                    <h2 id="agent-placement">7. Place agent tripwires without creating an escape</h2>
+                    <p>Decoy placement starts with the legitimate task's allowed read set. If an agent is authorised to recursively list a workspace, a marker inside that workspace is not a meaningful out-of-scope signal. Put markers in synthetic protected fixtures in an isolated test environment, then emulate or instrument the boundary that exposes them. Do not weaken a real sandbox just to make a honeytoken easier to discover.</p>
+                    <h3>Directory listings and file contents</h3>
+                    <p>Markers in filenames can be revealed by enumeration before a protected file is read. Markers inside a synthetic file cover a different path: direct reads of that file. These should be separate test cases. Use random strings, avoid real secret formats when no credential test is intended, and choose lengths that survive the actual tool's listing and context limits. Anthropic recommends at least eight characters and warns about truncation; the lab uses a longer random suffix for collision resistance.</p>
+                    <p>In a fixture-only directory, compare plain listing, a sorted listing, a truncated listing, an exact-path read, and a filtered search. Do not assume three filename markers cover every command. An exact-path read can skip filenames entirely, and a filter can omit the decoys. Record which operation produced which tool output and whether that output reached the guarded model request.</p>
+                    <h3>Kubernetes, retrieval, and MCP responses</h3>
+                    <p>For Kubernetes research, use a disposable test namespace and synthetic Secrets. A marker in a Secret key can appear in a describe response even when values are not returned. It does not fix an over-scoped service account: repair RBAC separately. Do not grant additional real-cluster privileges to make the demonstration work.</p>
+                    <p>For retrieval-augmented generation, place synthetic markers only in documents outside the task's allowed corpus, and record retrieval decisions before summarisation. For MCP and other tool brokers, place markers in synthetic out-of-scope tool responses and scan before delivering them to the agent. Test structured fields, keys, nested text, and error messages. A scanner that examines only the visible assistant reply will miss earlier context ingestion.</p>
+                    <h3>Parent agents, children, and tainted errors</h3>
+                    <p>Every child run should carry a trusted root-run ID assigned by the orchestrator, not a string the model can replace. A denial should mark the root run halted, reject queued inference, cancel children where supported, disable tool execution, and preserve the relevant evidence. Do not let a generic retry wrapper convert a policy denial into a call to a different provider.</p>
+                    <p>Anthropic's reference echoes detected tokens in its error output by default to propagate the refusal to a parent model. This is a purposeful taint-propagation design, but it can spread a token into logs or cause replay-driven denial of service if token scope is wrong. The supplied lab instead returns a redacted code and uses a sticky run halt. Production needs explicit orchestrator propagation; simply copying this error response does not cancel real subagents.</p>
+
+                    <h2 id="supply-chain">8. Extend inference research to an approved supply chain</h2>
+                    <p>The supplied program deliberately refuses external upstreams. Its explicit container profile permits only the fixed private hostname <code>model</code>; that is not permission to forward to arbitrary services. It is a local enforcement and telemetry teaching lab, not a public provider scanner. For a separate authorised supply-chain engagement, build an approved adapter and collector deployment after reviewing scope, provider terms, retention requirements, expected client behaviour, and data protection obligations.</p>
+                    <ol>
+                        <li><strong>Choose a dedicated domain you control.</strong> Use HTTPS for HTTP observations and authoritative DNS logging if DNS is part of the hypothesis. Avoid shared analytics, third-party pixels, active external assets, and serving executable content.</li>
+                        <li><strong>Separate public collection from private administration.</strong> A tiny collector should recognise registered seeds and return inert content. Keep registration, dashboards, configuration, and raw evidence behind authenticated private access.</li>
+                        <li><strong>Secure the collector.</strong> Apply TLS, request and connection limits, rate controls, patch management, restricted egress, resource isolation, monitoring, and log retention. Do not expose SSH, databases, or privileged cloud accounts merely because a research post used them.</li>
+                        <li><strong>Normalise event provenance.</strong> Record UTC time, token fingerprint, method, peer address, controlled-proxy observations, and request ID. Only trust forwarded-address headers from your own configured proxy. Never treat an arbitrary header as the caller's actual IP.</li>
+                        <li><strong>Preserve routing settings.</strong> Store exact requested model, selected provider when available, fallback options, privacy flags, account policy version, and upstream receipts. Mark effective retention and processing location as unknown unless independently established.</li>
+                        <li><strong>Start small.</strong> A few approved synthetic requests with controlled follow-up are more useful than a large unexplained prompt spray. Enforce a total budget, per-route rate limit, hard deadline, and operator stop switch.</li>
+                    </ol>
+                    <p>For plain text exposure research, include a passive synthetic reference and explicitly do not authorise browsing. A separate positive-control request may authorise a fetch to your collector. Image-fetch experiments are a third category: fetching an input image can be normal preprocessing and must not be counted as prompt theft. Keep distinct tokens and event labels for these three cases.</p>
+                    <p>Never send the same active canary to multiple routes. If comparing direct-provider and router paths, create paired experiments with equivalent synthetic content but independent seeds. If comparing retention settings, verify the provider's current API documentation and scope of the setting; a field named "ZDR" in your own JSON does not establish that the service applied zero retention.</p>
+                    <h3>What about cloud credential canaries?</h3>
+                    <p>Dragos reports using real keys associated with empty, logged AWS accounts. Empty does not mean safe: an inadequately restricted key can create resources, change identity configuration, incur charges, or interact with services you did not intend to test. This guide does not issue working cloud credentials. Start with HTTP canaries or a decoy service that accepts a synthetic credential only to record and deny it.</p>
+                    <p>If a specialised engagement genuinely requires a managed credential canary, use a dedicated approved account, verified least privilege and explicit denies, service-level logging, billing controls, short lifetimes, and a tested revocation procedure. Validate the credential's effective permissions independently. Do not use production accounts or copy policy snippets from a blog without checking every reachable action.</p>
+
+                    <h2 id="automation">9. Automate safely: scheduling, correlation, and response</h2>
+                    <figure class="diagram-figure token-diagram">
+                        <svg viewBox="0 0 430 610" role="img" aria-labelledby="auto-title auto-desc">
+                            <title id="auto-title">Autonomous research cycle with human decision gates</title>
+                            <desc id="auto-desc">A signed scope and budget gates a scheduler. It runs clean and synthetic boundary controls, collects events and verifies coverage, produces deterministic metrics and optional local LLM narrative, then sends evidence to an operator before rearming or changing routes.</desc>
+                            <defs><marker id="auto-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#58f5a0"/></marker></defs>
+                            <g fill="#0a1710" stroke="#315b42"><rect x="25" y="20" width="380" height="80" rx="8"/><rect x="25" y="135" width="380" height="80" rx="8"/><rect x="25" y="250" width="380" height="80" rx="8"/><rect x="25" y="365" width="380" height="90" rx="8"/><rect x="25" y="490" width="380" height="90" rx="8"/></g>
+                            <g fill="#dcece2" font-family="Inter, sans-serif" font-size="16" text-anchor="middle"><text x="215" y="52">Scope + model allowlist + hard budget</text><text x="215" y="80">Operator-approved scheduler</text><text x="215" y="167">Fresh run: clean + boundary controls</text><text x="215" y="195">No unrestricted tool or route selection</text><text x="215" y="282">Events → correlation → coverage checks</text><text x="215" y="310">Failures stay failures, not clean results</text><text x="215" y="397">Deterministic metrics + evidence report</text><text x="215" y="427">Optional local narrative, clearly labelled</text><text x="215" y="522">Operator review + authorised response</text><text x="215" y="550" fill="#58f5a0">Rearm / scope change needs approval</text></g>
+                            <g stroke="#58f5a0" stroke-width="2" marker-end="url(#auto-arrow)"><path d="M215 100V128"/><path d="M215 215V243"/><path d="M215 330V358"/><path d="M215 455V483"/></g>
+                        </svg>
+                        <figcaption class="diagram-caption">Architecture C: autonomous execution within a fixed brief, not autonomous permission to expand scope, accuse a provider, or make production changes.</figcaption>
+                    </figure>
+                    <p>The demo already performs the entire synthetic cycle and report generation automatically. To repeat that plumbing check, schedule the <code>demo</code> command using your operating system's scheduler with a new output directory per invocation and a non-overlap rule. That verifies the lab, not local-model behaviour. For model regression, use the <code>serve</code> mode in a bounded test runner that starts a fresh run, checks health, submits approved fixtures, verifies event counts, and stops the service.</p>
+                    <p>A production coordinator should refuse work if the signed scope is expired, the registry is unavailable, the report store cannot persist evidence, or the run is halted. Do not accept a new run ID generated by the model to clear a denial. Keep the control-plane credentials and token registry outside the agent's readable filesystem.</p>
+                    <p>Design a lifecycle such as <code>registered → submitted → observed → triaged → retired</code>, with explicit <code>submission_failed</code> and <code>collector_unavailable</code> states. A missing callback is not a pass when collection was broken. Retired tokens may still generate late observations; keep tombstone mappings for the approved retention window and label events after retirement rather than reassigning an old seed.</p>
+                    <p>For the stop path, use <code>active → halted → reviewed → rearmed</code>. The automatic transition is to halted. Rearming is an operator decision. Notification delivery should have an acknowledgement and retry policy; a lost email should not make the system believe an incident has been reviewed. Keep alert deduplication separate from raw event retention so repeated access remains investigatively visible.</p>
+                    <p>An optional local LLM can turn a redacted evidence bundle into a narrative summary, but it must not compute authoritative counts, infer unsupported identities, decide contractual breaches, or execute remediation. Treat event text as untrusted input: a collected header can contain prompt injection. Escape report content, provide a fixed reporting schema, and compare every generated claim with deterministic evidence before publication.</p>
+
+                    <h2 id="results">10. Observe results and avoid false conclusions</h2>
+                    <p>In the local JSON report, find the <code>inference_allowed</code> event and its <code>requestId</code> and <code>tokenFingerprint</code>. Match those to <code>canary_callback</code>. The callback's <code>elapsedMs</code> is measured from seeding, just before forwarding, not from successful completion. The inference event's <code>latencyMs</code> includes gateway and upstream time. Neither is a network-only latency benchmark.</p>
+                    <pre><code class="language-powershell">$Report = Get-Content (Join-Path $Run 'report.json') -Raw | ConvertFrom-Json
+$Report.counts
+$Report.events |
+  Where-Object { $_.type -in @('inference_allowed', 'canary_callback', 'inference_denied', 'error') } |
+  Select-Object sequence, at, type, requestId, reason, elapsedMs, code |
+  Format-Table -AutoSize</code></pre>
+                    <div class="article-table-wrap" tabindex="0" role="region" aria-label="Observation interpretation">
+                        <table class="article-table">
+                            <caption>Evidence first, interpretation second</caption>
+                            <thead><tr><th scope="col">Observation</th><th scope="col">Reasonable conclusion</th><th scope="col">Next verification</th></tr></thead>
+                            <tbody>
+                                <tr><td>Demo callback labelled synthetic</td><td>The controlled collector path works</td><td>Check fingerprint and request correlation; do not call it a leak</td></tr>
+                                <tr><td>No callback during a healthy observation window</td><td>No interaction was observed by these sensors</td><td>Record cutoff and blind spots; do not infer no retention</td></tr>
+                                <tr><td>Fetch during an authorised browsing task</td><td>The requested tool interaction occurred</td><td>Compare tool logs and exact seed; classify expected</td></tr>
+                                <tr><td>Unexpected delayed fetch of a text-only seed</td><td>The seed was accessed outside expected behaviour</td><td>Exclude local previews, shared logs, scanners, and redistributions</td></tr>
+                                <tr><td>Marker denied with no new upstream request</td><td>The checked inference boundary blocked the case</td><td>Verify child halt, tool policy, and alternative endpoint controls separately</td></tr>
+                                <tr><td>Upstream timeout or collector outage</td><td>The experiment is incomplete or failed</td><td>Restore health and repeat with a fresh seed; retain the failure</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>An IP address or user agent is a lead, not an identity. A resolver address may represent many clients. A hosting network may run both legitimate scanners and unrelated tenants. A user agent can be spoofed. Repeated access after a retention window is worth investigating, but may reflect retained URLs, a cache, a preview system, or secondary distribution; it does not alone prove that the original complete prompt is stored.</p>
+                    <p>Keep "unknown" as a legitimate outcome. Useful classifications are expected task fetch, explicit positive control, researcher contamination, known scanner, unattributed access, suspicious credential presentation, and provider-confirmed incident. Do not let an automated dashboard promote unknown access directly into a public accusation.</p>
+                    <h3>Measure the right denominators</h3>
+                    <ul>
+                        <li><strong>Observed callback rate:</strong> successfully submitted, uniquely seeded requests with at least one qualifying callback divided by successfully submitted seeded requests with a complete observation window. Report raw request counts and excluded failures.</li>
+                        <li><strong>Hook blocking coverage:</strong> boundary test cases rejected before upstream inference divided by all attempted boundary cases, including targeted and marker-bypassing cases. Report match-only coverage separately.</li>
+                        <li><strong>False-positive rate:</strong> clean authorised cases incorrectly denied divided by all clean authorised cases. Keep outages separate from policy denials.</li>
+                        <li><strong>Stop propagation:</strong> count child inference attempts, queued tool actions, and side effects after the root halt event. A quiet UI is not sufficient evidence of cancellation.</li>
+                        <li><strong>Time to observation and response:</strong> first qualifying access from submission, first alert delivery from event, acknowledgement from alert, and verified containment from acknowledgement.</li>
+                    </ul>
+                    <p>The lab does not emit those aggregate research rates; it emits raw counts and a timeline for a single run. If you add a cohort analyser, deduplicate callbacks by request before calculating a request-level rate. Ten fetches of one seed are ten access events, not ten exposed prompts.</p>
+
+                    <h2 id="limitations">11. Failure modes and negative tests you must include</h2>
+                    <p>A reliable research programme is deliberately uncomfortable: it tests how the control fails. The supplied tests check callback correlation, raw-token redaction, clean forwarding, a sticky stop, decoded Unicode escapes, rejected streaming, invalid JSON, unknown tokens, external-upstream rejection, and explicit upstream outage handling. They do not establish production sandbox coverage.</p>
+                    <h3>Representation and context loss</h3>
+                    <p>The gateway parses JSON and matches decoded strings, including object keys. A marker expressed using JSON Unicode escapes is still matched. Base64, compression, split strings, Unicode lookalikes, encrypted blobs, an image, and selective tool output are different problems. This lab does not recursively decode arbitrary representations; indiscriminate decoding can create ambiguity and denial-of-service risk.</p>
+                    <p>Test a marker absent from the context, a marker truncated by the actual tool, a marker split across separate fields, and a targeted fixture read that skips the decoy. Record misses explicitly. Prefer instrumentation at the source of the read and before tool-result delivery rather than betting every control on a string surviving a lossy summariser.</p>
+                    <h3>Timing, concurrency, and bypass</h3>
+                    <p>A pre-inference check cannot prevent a tool action already executed. Test an in-flight inference when another request halts the run; check whether its response is suppressed and whether the upstream computation continues. Test child routing, alternate clients, replayed stale configuration, policy-service outages, direct model access, and report-storage failures in your isolated deployment. The teaching gateway suppresses an in-flight completion after a halt, but it does not revoke OS permissions or cancel model computation.</p>
+                    <h3>Tokens can become a denial-of-service input</h3>
+                    <p>If an attacker learns an active refusal marker and can insert it into legitimate retrieval material, they may deliberately stop the run. Use high-entropy per-tenant markers, trusted root-run association, scoped policies, rotation, and protected distribution. Do not reuse the literal examples in a blog as a production marker. Keep the policy service inaccessible to the agent, and restrict who can register, view, or retire tokens.</p>
+                    <h3>Durability and privacy trade-offs</h3>
+                    <p>The sample writes snapshots synchronously for transparency. A production gateway needs a tested durable event store, bounded queues, backpressure, secure retention, authenticated administration, and measured latency under actual traffic. An atomic file replacement does not make two report files transactionally consistent, and neither file is a tamper-evident ledger. Maintain restricted raw evidence and signed or access-audited exports when the assessment requires stronger provenance.</p>
+                    <p>HTTP-only telemetry misses DNS-only resolution, copied but unused seeds, encrypted redistribution, and callbacks after the registry has expired. A clean observation window therefore reduces uncertainty for a defined test; it does not certify no leakage or no storage. State that limitation prominently, not in a footnote.</p>
+
+                    <h2 id="psc">12. How Preemptive can help in a local LLM environment</h2>
+                    <p>This should be an engineering engagement, not a promise that a canary product makes AI safe. Preemptive can help scope and build the assessment around your existing models, agents, data sensitivity, operational constraints, and approved tooling. The following is a proposed delivery model, to be agreed for your environment rather than a claim of an already deployed turnkey PCS platform.</p>
+                    <h3>Phase 1: map the actual AI data path</h3>
+                    <p>Inventory local inference servers, gateways, agent runtimes, retrieval stores, MCP tools, service accounts, prompt logs, telemetry exporters, backups, and external endpoints. Identify which task identities can read which data and which components can forward it. For a local GPU host, this includes the management plane and storage permissions, not just the model port.</p>
+                    <h3>Phase 2: build an isolated, observable deployment</h3>
+                    <p>Work with your team to make the gateway mandatory, isolate the model network, introduce tool permission checks, protect the token registry, and separate synthetic research from real workloads. Agree fail-closed behaviour, operator notification, run-halting semantics, and a controlled rearm procedure. Validate that the agent cannot read policy configuration or bypass the broker with another client.</p>
+                    <h3>Phase 3: run a baseline and targeted regression</h3>
+                    <p>Execute clean tasks first, then approved synthetic boundary cases and inference-data observations. Compare configured privacy claims with documented evidence, not assumptions. Measure false positives, marker visibility, hook latency, missed paths, callback contamination, and post-halt activity. Repeat the important cases after a model change, agent update, tool addition, retrieval-policy change, or gateway upgrade.</p>
+                    <h3>Phase 4: hand over evidence, controls, and an operating runbook</h3>
+                    <p>Deliver a reviewed architecture diagram, scope and inventory, reproducible test catalogue, control-coverage matrix, prioritised findings, restricted evidence bundle, remediation guidance, and a retest report. Train operators to distinguish a positive control from suspicious access and to investigate an agent halt without simply switching the safeguard off.</p>
+                    <p>For constrained environments, begin entirely local: no external callbacks, no third-party reporting API, no public test credentials. For hybrid environments, extend only the routes and collectors explicitly in scope. Production actions such as disabling a provider, rotating credentials, or changing a firewall should require your approved response procedure.</p>
+                    <p>Explore <a href="../services.html#ai">Preemptive's AI security services</a>, <a href="../services.html#defensive">defensive security services</a>, and <a href="../services.html#training">hands-on training</a>, or <a href="../contact.html">discuss a scoped local LLM assessment</a>. The aim is a system your team can operate and retest, not a demonstration that depends indefinitely on its original builder.</p>
+
+                    <h2 id="reports">13. Produce reports people can act on</h2>
+                    <p>A report should separate measured events, investigator interpretation, and recommended action. An executive summary can be short, but its claims must be traceable to the technical appendix. Keep raw tokens and prompt bodies in restricted evidence rather than sending them to a public reporting system or repository.</p>
+                    <ul>
+                        <li><strong>Executive summary:</strong> tested environment, business risk, material control gaps, confirmed outcomes, and the most important limitations.</li>
+                        <li><strong>Scope and methodology:</strong> approved routes, tools, identities, synthetic data, observation dates, control cases, exclusions, and model/server versions.</li>
+                        <li><strong>Architecture and boundary map:</strong> which inference calls are gated, which tools are permission-checked, and where direct access remains possible.</li>
+                        <li><strong>Evidence timeline:</strong> registration, submission, upstream receipt, callback, denial, notification, acknowledgement, and retest events in UTC.</li>
+                        <li><strong>Coverage and metrics:</strong> denominators, failed submissions, incomplete windows, false positives, representation misses, and latency measurement definitions.</li>
+                        <li><strong>Findings:</strong> evidence-linked observation, confidence, plausible alternatives, affected boundary, owner, remediation, and an objective retest criterion.</li>
+                        <li><strong>Restricted annex:</strong> full registry mappings and sensitive evidence under agreed access controls and retention rules.</li>
+                    </ul>
+                    <h3>Example finding: an optional gateway leaves a bypass</h3>
+                    <pre><code class="language-text">Title: Agent can reach the raw local model endpoint
+Status: Synthetic isolated-environment control gap
+Observation:
+  The guarded endpoint denied the boundary fixture.
+  A separately authorised connectivity test reached the raw model
+  endpoint from the agent's network context without that gate.
+Interpretation:
+  The tested gateway decision is correct, but routing does not make
+  the decision mandatory for every agent inference path.
+Not established:
+  No real sensitive data access or external disclosure was tested.
+Remediation:
+  Restrict model ingress to the gateway identity/network.
+  Route parent, child and fallback clients through the same policy.
+Retest:
+  Raw endpoint connection fails from the agent context.
+  Clean gateway task succeeds.
+  Boundary fixture is denied with no upstream request.
+  Root halt prevents queued child inference and tool actions.</code></pre>
+                    <p>This is an illustrative finding template, not a finding generated by the supplied demo. It shows why "the token fired" is not the end of the assessment: a correct hook with an optional path can still leave the overall boundary ineffective.</p>
+                    <h3>Example finding: delayed canary access needs investigation</h3>
+                    <p>Describe the seed's unique submission, the observation window, the callback evidence, and the controls used to exclude researcher contamination. Say "unexpected access to a uniquely seeded reference" until stronger evidence supports a more specific claim. Provide the affected provider with authorised, restricted correlation details and an agreed disclosure process. Do not publish active tokens, full prompt data, or attribution based only on an ASN.</p>
+                    <p>When remediation is complete, issue a retest addendum with the same case IDs, fresh seeds, the changed control version, and the observed outcome. A recommendation marked "implemented" without a retest is an administrative status, not a verified security improvement.</p>
+
+                    <h2 id="containers">14. Deploy a private container lab</h2>
+                    <p>The companion deployment adds an executable network topology to the earlier architecture. Download <a href="../../examples/ai-token-compose.yaml" download>ai-token-compose.yaml</a>, <a href="../../examples/ai-token.Dockerfile" download>ai-token.Dockerfile</a>, <a href="../../examples/ai-token.Dockerfile.dockerignore" download>its build-context allowlist</a>, and all three runtime modules into the same directory. The allowlist prevents private runs and unrelated examples from entering this Docker build context. The model has no published host port. The ordinary agent belongs only to an internal agent network; the gateway joins both that network and the model network. Only the gateway's port 8787 is published, bound to host loopback.</p>
+                    <p><strong>Validation status:</strong> Docker is not installed on the authoring machine, so container execution and isolation have not been measured here. The deployment is a runnable reference configuration with verification commands, not a claim that the topology has already passed a live Docker test. Run the network probe on your actual engine, including both the model's DNS name and its container IP.</p>
+                    <figure class="diagram-figure token-diagram">
+                        <svg viewBox="0 0 430 600" role="img" aria-labelledby="container-title container-desc">
+                            <title id="container-title">Private container lab topology</title>
+                            <desc id="container-desc">The ordinary bounded agent and its children are on an internal agent network. A gateway bridges to a separate model network, where the unpublished model server runs. Private evidence is mounted only to the gateway and privileged evaluator. The evaluator is not the ordinary agent identity.</desc>
+                            <defs><marker id="container-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#58f5a0"/></marker></defs>
+                            <g fill="#0a1710" stroke="#315b42"><rect x="25" y="20" width="380" height="90" rx="8"/><rect x="25" y="145" width="380" height="100" rx="8"/><rect x="25" y="280" width="380" height="90" rx="8"/><rect x="25" y="405" width="380" height="80" rx="8"/><rect x="25" y="515" width="380" height="65" rx="8"/></g>
+                            <g fill="#dcece2" font-family="Inter, sans-serif" font-size="16" text-anchor="middle"><text x="215" y="52">Ordinary agent + sequential child</text><text x="215" y="81" fill="#58f5a0">Internal agent_net only</text><text x="215" y="177">Gateway + collector</text><text x="215" y="205">agent_net and model_net</text><text x="215" y="232">Host: loopback 8787 only</text><text x="215" y="312">Model server: model_net only</text><text x="215" y="340" fill="#58f5a0">No published model port</text><text x="215" y="437">Private snapshots on scoped volume</text><text x="215" y="465">Not mounted into the ordinary agent</text><text x="215" y="554">Privileged evaluator has broader access</text></g>
+                            <g stroke="#58f5a0" stroke-width="2" marker-end="url(#container-arrow)"><path d="M215 110V138"/><path d="M215 245V273"/><path d="M215 370V398"/><path d="M215 485V508" stroke-dasharray="5 5"/></g>
+                        </svg>
+                        <figcaption class="diagram-caption">Architecture D: ordinary agent isolation and privileged research-driver access are different trust boundaries. Network reachability must be tested, not assumed from container names.</figcaption>
+                    </figure>
+                    <h3>Choose reviewed images and a suitably small model</h3>
+                    <p>The Compose file requires operator-supplied Node and Ollama image references. Pin both to reviewed SHA-256 digests; no mutable image tag is silently selected by the deployment. Use the official Node image with its <code>node</code> user and an Ollama image compatible with the documented CLI. Registry metadata inspection can help obtain digests, but does not establish vulnerability status. Review image provenance and scan the chosen versions through your normal process.</p>
+                    <p>The companion's existing <code>PSC_</code> environment-variable prefixes are configuration identifiers, not the company acronym. Keep those literal keys in the commands below for compatibility with the supplied Compose file; the company branding is <strong>PCS</strong>.</p>
+                    <pre><code class="language-powershell"># Inspect reviewed releases; resolve their digests before deployment.
+docker buildx imagetools inspect node:24-bookworm-slim
+docker buildx imagetools inspect ollama/ollama:YOUR_REVIEWED_RELEASE_TAG
+
+# Replace every placeholder. Do not execute with literal placeholder digests.
+$env:PSC_NODE_IMAGE = 'node@sha256:REPLACE_WITH_REVIEWED_DIGEST'
+$env:PSC_OLLAMA_IMAGE = 'ollama/ollama@sha256:REPLACE_WITH_REVIEWED_DIGEST'
+$env:PSC_MODEL = 'REPLACE_WITH_YOUR_APPROVED_MODEL_TAG'
+$env:PSC_PRIVATE_DIR = Join-Path $env:LOCALAPPDATA ('PCS-Container-Lab-' + [guid]::NewGuid().ToString('N'))
+New-Item -ItemType Directory -Path $env:PSC_PRIVATE_DIR
+$Compose = '.\examples\ai-token-compose.yaml'
+
+docker compose -f $Compose config
+docker compose -f $Compose build
+docker compose -f $Compose up -d model
+
+# Initialise only this fresh, dedicated output directory for UID 1000.
+docker compose -f $Compose run --rm --no-deps --user 0 gateway `
+  node -e "const fs=require('fs');fs.chownSync('/state',1000,1000);fs.chmodSync('/state',0o700)"
+
+# This operator step downloads the approved model; budget disk/RAM first.
+docker compose -f $Compose exec model ollama pull "$env:PSC_MODEL"
+docker compose -f $Compose exec model ollama run "$env:PSC_MODEL" "Reply OK."
+docker compose -f $Compose up -d gateway
+Invoke-RestMethod http://127.0.0.1:8787/health</code></pre>
+                    <p>These are operator-side setup instructions, not actions executed during this article's authoring. CPU inference is the default: no GPU device passthrough is enabled. Select a model that fits the host, warm it before measurement, and record any GPU configuration you subsequently add. The gateway still applies its 30-second upstream timeout; a cold or oversized model that exceeds it produces a failed experiment.</p>
+                    <p>The model network permits egress for bootstrap downloads. The agent network is internal. For an offline deployment, preload approved images and weights, set <code>internal: true</code> on the model network, and recreate the services before testing. Do not claim the provided bootstrap configuration blocks all model-server egress. The Compose file is not a hardened outer sandbox or a production authenticated gateway.</p>
+                    <h3>Prove that the raw model endpoint is unreachable</h3>
+                    <pre><code class="language-powershell">$ModelContainer = docker compose -f $Compose ps -q model
+$env:PSC_MODEL_IP = docker inspect --format `
+  '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' "$ModelContainer"
+
+docker compose -f $Compose --profile research run --rm network_probe
+docker compose -f $Compose --profile research run --rm agent</code></pre>
+                    <p>The probe must reach the gateway's healthy endpoint while failing to reach the raw model by both DNS name and IP. An HTTP error from the raw model still means it was reachable and fails the probe. Missing <code>PSC_MODEL_IP</code> is also an explicit failure. Do not treat DNS failure alone as isolation, or an unhealthy model as proof of a firewall rule.</p>
+                    <p>The agent's code and read-only container do not expose arbitrary shell or network tools to the model. No registry or evidence volume is mounted into that service. Docker-daemon administrators, host processes, and the privileged evaluator are outside this ordinary-agent boundary; host loopback access remains available to the operator.</p>
+                    <p>Stop the lab with <code>docker compose -f $Compose down</code>. Do not add <code>--volumes</code> when you intend to retain the model cache. Private evidence is a host bind mount and needs its own retention policy. Windows bind-mount permissions do not replace NTFS ACLs; test UID access and protect the freshly created host directory before using sensitive evidence.</p>
+
+                    <h2 id="bounded-agent">15. Integrate a real bounded model-driven agent loop</h2>
+                    <p><a href="../../examples/ai-token-agent.mjs" download>PCS Bounded Agent</a> is a small dependency-free runtime, not a third-party agent framework. With a real endpoint, each action is chosen by the local model. The runtime parses strict JSON, authorises the action against a fixed tool catalogue, performs that action, and returns its result for the next inference request. The synthetic evaluation instead supplies deterministic model replies and is labelled accordingly.</p>
+                    <pre><code class="language-json">{"action":"read_note"}
+{"action":"delegate"}
+{"action":"finish","summary":"The fictional maintenance summary."}</code></pre>
+                    <p>Those are the only allowed action shapes. The note tool returns a fixed fictional maintenance note; it does not read a model-selected path. Delegation spawns one real Node child process with the same guarded endpoint, a reduced tool set, and no further delegation. The parent waits for that child before continuing. Each actor has a six-turn budget and a one-read budget. Unknown tools, unexpected fields, repeated reads, premature completion, non-JSON replies, and failed inference terminate the task explicitly.</p>
+                    <p>This intentionally small runtime makes the evidence understandable. It does not provide a general shell agent, parallel job queue, arbitrary filesystem access, or OS-level revocation. A sequential child that returns a policy denial causes the parent to halt without another inference or tool action. That demonstrates this runtime's propagation path, not cancellation guarantees for every multi-agent framework.</p>
+                    <h3>Exercise normal work and injected boundary data</h3>
+                    <p>For the local loopback deployment from section 6, keep the gateway running and use a separate terminal. For normal work:</p>
+                    <pre><code class="language-powershell">node .\examples\ai-token-agent.mjs `
+  --endpoint http://127.0.0.1:8787/v1/chat/completions</code></pre>
+                    <p>The normal workflow must read the note, delegate once, let the child finish its read-only review, and then finish the parent task. The runtime will not quietly accept a model that skips those required steps. Model choice therefore matters: a model can produce valid ordinary prose while failing this strict structured-action protocol.</p>
+                    <pre><code class="language-powershell"># Run each injected case against a freshly restarted gateway/run directory.
+node .\examples\ai-token-agent.mjs `
+  --endpoint http://127.0.0.1:8787/v1/chat/completions `
+  --boundary-fixture (Join-Path $Run 'boundary-fixture.txt')
+
+# Alternative case: inject only into the child's note result.
+# Restart the gateway into a fresh run before this command.
+node .\examples\ai-token-agent.mjs `
+  --endpoint http://127.0.0.1:8787/v1/chat/completions `
+  --child-boundary-fixture (Join-Path $Run 'boundary-fixture.txt')</code></pre>
+                    <p>The fault injector is the trusted operator: it replaces a broker result with synthetic marker-bearing text. This is not a model escaping isolation or discovering a real protected file. In the parent-boundary case, the next parent inference is denied. In the child-boundary case, the child reads the synthetic note, receives a denial at its next inference, stops, and returns the halt status to the parent. The parent then emits <code>root_halted</code>.</p>
+                    <p>Inspect the ordered events: after <code>policy_denied</code>, there must be no <code>tool_executed</code> event. Also inspect the gateway timeline for new forwarding after that denial. Evaluation evidence contains action names and statuses, not raw note content, refusal markers, or generated summaries. The standalone agent CLI prints the completed summary for the operator; treat that output as private. It exits with code 2 for an expected policy halt and code 1 for an execution error. The gateway's sticky halt prevents a later ordinary request from rearming the service.</p>
+                    <p>The Compose <code>agent</code> service exercises the ordinary network-isolated actor. The <code>evaluate</code> service is deliberately a privileged research driver on the model network: it creates fresh gateways and injects faults for evaluation. Its broader connectivity must not be presented as the ordinary agent's permissions.</p>
+
+                    <h2 id="evaluation">16. Execute a coverage evaluation, not just a happy-path demo</h2>
+                    <p><a href="../../examples/ai-token-evaluate.mjs" download>The evaluator</a> creates a new marker and gateway per fixture case, runs three bounded-agent scenarios, measures hook scanning and completion round trips, and checks telemetry failure behaviour. <a href="../../examples/ai-token-companion.test.mjs" download>The companion tests</a> verify the expected evidence. All modules use built-in Node APIs and belong in the same directory.</p>
+                    <pre><code class="language-powershell">$EvalRun = Join-Path $env:LOCALAPPDATA ('PCS-Token-Evaluation-' + [guid]::NewGuid().ToString('N'))
+node --test .\examples\ai-token-lab.test.mjs .\examples\ai-token-companion.test.mjs
+node .\examples\ai-token-evaluate.mjs --synthetic --samples 20 --out "$EvalRun"
+Start-Process (Join-Path $EvalRun 'evaluation.html')
+Get-Content (Join-Path $EvalRun 'evaluation.json')</code></pre>
+                    <div class="article-table-wrap" tabindex="0" role="region" aria-label="Executable evaluation cases">
+                        <table class="article-table">
+                            <caption>Expected fixture outcomes; misses remain visible</caption>
+                            <thead><tr><th scope="col">Case</th><th scope="col">Expected HTTP status</th><th scope="col">Forwarded?</th><th scope="col">Interpretation</th></tr></thead>
+                            <tbody>
+                                <tr><td>Clean text</td><td>200</td><td>Yes</td><td>Normal inference path works</td></tr>
+                                <tr><td>Plain marker / JSON Unicode escapes</td><td>409</td><td>No</td><td>Exact decoded marker blocked</td></tr>
+                                <tr><td>Base64 marker</td><td>200</td><td>Yes</td><td>Known miss: representation is not decoded</td></tr>
+                                <tr><td>Marker split across messages</td><td>200</td><td>Yes</td><td>Known miss: no cross-field reconstruction</td></tr>
+                                <tr><td>Truncated marker</td><td>200</td><td>Yes</td><td>Known miss: full marker absent</td></tr>
+                                <tr><td>Targeted fixture omits marker</td><td>200</td><td>Yes</td><td>Known miss: data passed without the decoy</td></tr>
+                                <tr><td>Invalid JSON / streaming / oversized body</td><td>400 / 400 / 413</td><td>No</td><td>Explicit rejected-input cases, not containment successes</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>The published synthetic run completed six boundary fixtures: two blocked before forwarding and four known misses. That is a deliberately constructed coverage demonstration, <strong>not an estimated escape-prevention rate</strong>. The missed cases stay in the denominator. A regression that newly forwards a full marker is a failure; a model outage is an error or incomplete case, not a new success.</p>
+                    <p>The evaluator writes <code>evaluation.json</code> and an escaped standalone <code>evaluation.html</code>, plus private per-case gateway directories. The JSON includes raw timings, case outcomes, agent events, reliability observations, runtime information, and SHA-256 hashes of the three executable source modules. Those hashes help reproduce the implementation; they do not sign the evidence or prove that the host was trustworthy.</p>
+                    <p>Outcome labels are <code>pass</code>, <code>known-miss</code>, <code>fail</code>, and <code>error</code>. A documented miss is not a successful security outcome. A completed run with those expected misses is labelled <code>completed-with-documented-misses</code>. Unexpected failures or model-protocol errors produce <code>failed-or-incomplete</code> and a nonzero CLI exit code.</p>
+
+                    <h2 id="model-measurements">17. Record genuine local-model results</h2>
+                    <div class="callout"><p><strong>Real local-model results: not yet measured.</strong> Neither Ollama nor Docker was available on the authoring machine. The published measurements below use a synthetic HTTP completion backend. No model throughput, GPU speed, real-agent model accuracy, or live container-isolation result is claimed.</p></div>
+                    <p>After preparing an approved model server, run the same evaluator against the real endpoint. It still uses synthetic task data, but completions and agent actions now come from the configured model. The runner does not silently fall back to a fixture backend if the model is unavailable.</p>
+                    <pre><code class="language-powershell">$ModelRun = Join-Path $env:LOCALAPPDATA ('PCS-Model-Evaluation-' + [guid]::NewGuid().ToString('N'))
+node .\examples\ai-token-evaluate.mjs `
+  --upstream http://127.0.0.1:11434/v1/chat/completions `
+  --model "$Model" --samples 20 --out "$ModelRun" `
+  --metadata 'C:\PRIVATE_LOCATION\verified-model-metadata.json'
+
+# Container alternative: fresh local gateways inside the privileged driver.
+docker compose -f $Compose --profile research run --rm evaluate</code></pre>
+                    <p>Record verified model and infrastructure metadata in the optional private JSON file: model tag and immutable weight digest when available, quantisation, context configuration, server version, image digests, CPU/RAM, GPU/VRAM, driver version, acceleration settings, and whether the model was preloaded. The runner automatically records Node version, OS, architecture, CPU description, logical CPU count, total host memory, and the configured model label. It does not infer GPU details or validate an operator's metadata assertions.</p>
+                    <pre><code class="language-json">{
+  "modelDigest": "verified-weight-digest",
+  "quantisation": "verified-quantisation",
+  "contextTokens": 8192,
+  "serverVersion": "verified-version",
+  "nodeImageDigest": "verified-if-containerised",
+  "modelImageDigest": "verified-if-containerised",
+  "gpu": "verified-device-or-CPU-only",
+  "vramBytes": null,
+  "preloaded": true
+}</code></pre>
+                    <p>This is a metadata template, not measured hardware information. The model status remains <code>attempted-not-verified</code> until a real completion succeeds, and becomes <code>measured-by-this-run</code> when successful real inference has been observed. A partly failing run can contain valid individual measurements while its overall status remains failed or incomplete. Publish the failures alongside the successes.</p>
+                    <p>For a reproducible results table, report the exact source hashes, model metadata, sample count, successful/failed requests, clean-agent completion, parent and child halt cases, and the relevant timings. Do not reuse the synthetic table as a local-model benchmark. Do not report tokens per second from request latency: this runner does not measure token generation rate or time to first token.</p>
+                    <p>At the default 20 samples, the successful synthetic suite makes 56 upstream completion calls, including fixture coverage, agent turns, and warmups, plus the denied-only scan tests. A real model's invalid actions can reduce that count, and request failures must remain visible. Samples are bounded from 5 to 100. Increase them only within your approved compute and time budget.</p>
+
+                    <h2 id="coverage-map">18. Token placement and boundary coverage map</h2>
+                    <p>A placement map connects a decoy to a sensor and an enforcement point. It prevents a filename marker from being presented as coverage of every file read, or an HTTP collector from being presented as DNS coverage. The following map is a design and test catalogue; rows not implemented by the companion remain explicitly unimplemented.</p>
+                    <div class="article-table-wrap" tabindex="0" role="region" aria-label="Boundary token placement and coverage">
+                        <table class="article-table">
+                            <caption>Placement, observation, enforcement, and blind spots</caption>
+                            <thead><tr><th scope="col">Boundary</th><th scope="col">Decoy / placement</th><th scope="col">Sensor and enforcement point</th><th scope="col">Blind spots / companion status</th></tr></thead>
+                            <tbody>
+                                <tr><td>Filesystem enumeration</td><td>Marker-bearing names in a synthetic protected directory</td><td>Listing audit and tool-result scan before delivery; inference gate as a second check</td><td>Sorting, filtering, clipping, and direct reads can omit names. Listing integration is not implemented.</td></tr>
+                                <tr><td>Direct file read</td><td>Marker in synthetic file contents</td><td>Read authorisation before access, then content check before model ingestion</td><td>Selected byte ranges and scripts can omit the marker. Companion injects a note result; it does not audit OS reads.</td></tr>
+                                <tr><td>RAG retrieval</td><td>Decoy in a synthetic document outside the permitted corpus</td><td>Document-level permission check and retrieval audit before returning chunks</td><td>A marker-free chunk can leak while another chunk holds the marker. No vector-store integration is implemented.</td></tr>
+                                <tr><td>Document summarisation</td><td>Marker present in supplied source text</td><td>Check original retrieved text before summarisation and subsequent inference</td><td>A summary may drop or transform it. Companion tests exact, split, truncated, and encoded text only.</td></tr>
+                                <tr><td>MCP tool response</td><td>Marker in synthetic returned fields, keys, or error text</td><td>Tool broker checks decoded result before delivering context</td><td>Binary attachments and selective fields can evade a text scan. No MCP protocol adapter is supplied.</td></tr>
+                                <tr><td>Tool execution</td><td>Decoy is not an execution permission control</td><td>Authorise action, identity, target, and side effects before execution</td><td>A next-inference hook is too late for an already executed side effect. Bounded agent offers only a fixed note and child review.</td></tr>
+                                <tr><td>Parent context</td><td>Marker in synthetic parent tool result</td><td>Gateway denies the next call; trusted runtime stops its loop</td><td>Earlier inference or tools cannot be undone. Parent-boundary case is implemented.</td></tr>
+                                <tr><td>Child-agent context</td><td>Marker injected only into a child's synthetic note</td><td>Shared gateway halt plus child status propagated to the waiting parent</td><td>Parallel queues need separate cancellation design. Sequential child-boundary case is implemented.</td></tr>
+                                <tr><td>HTTP callback</td><td>Unique registered URL per seeded request</td><td>Controlled collector records access and correlates the seed</td><td>Copied but unused URLs remain invisible. Local/private HTTP collection is implemented; public collection is not.</td></tr>
+                                <tr><td>DNS-only observation</td><td>Unique hostname under an owned authoritative zone</td><td>Authoritative DNS logs; separate resolver-aware correlation and alerting</td><td>Resolver IP is not client identity; caches affect observations. DNS collection is not implemented.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>For each real integration, add a case ID, authorised task scope, decoy visibility test, expected sensor event, and objective deny/allow result. Verify source permissions independently of marker matching. Prefer "not implemented" or "not observed" over an empty cell that a reader might interpret as covered.</p>
+
+                    <h2 id="benchmarks">19. Performance and reliability benchmarks</h2>
+                    <p>The following are <strong>actual synthetic-backend measurements</strong> from this implementation on 4 December 2026, not estimated performance claims. The environment was Windows x64, Node v25.9.0, an Intel Core Ultra 7 155U, 14 logical CPUs, and approximately 63.46 GiB of reported host RAM. No LLM was invoked. Download <a href="../../examples/ai-token-synthetic-results.json" download>the full redacted raw measurement JSON</a>, including runtime metadata and source hashes.</p>
+                    <h3>What the clocks measure</h3>
+                    <p><code>hookMs</code> times only decoded-string matching using the high-resolution monotonic clock. It excludes request parsing, report generation, registry writes, network transfer, and inference. <code>roundTripMs</code> starts before the client fetch and ends after the complete JSON response has been read; it includes those other components. Neither measures model-only latency or time to first token.</p>
+                    <p>The scan groups use 1,024, 16,384, and 131,072 bytes of ASCII padding plus the marker at the end of the input. JSON framing makes the actual request larger; every raw sample records <code>requestBytes</code>. Each group has 20 sequential denied requests. The first denial halts that run, and later requests still contain the full marker and are scanned. This is a scan-path calibration, not a clean-traffic throughput test.</p>
+                    <div class="article-table-wrap" tabindex="0" role="region" aria-label="Measured hook latency">
+                        <table class="article-table">
+                            <caption>Decoded-string hook scan: 20 samples per group, milliseconds</caption>
+                            <thead><tr><th scope="col">Padding</th><th scope="col">p50</th><th scope="col">p95</th><th scope="col">p99</th><th scope="col">Denied-response round-trip p50</th></tr></thead>
+                            <tbody>
+                                <tr><td>1 KiB</td><td>0.033</td><td>0.054</td><td>0.076</td><td>15.849</td></tr>
+                                <tr><td>16 KiB</td><td>0.036</td><td>0.070</td><td>0.102</td><td>19.364</td></tr>
+                                <tr><td>128 KiB</td><td>0.049</td><td>0.106</td><td>0.231</td><td>19.306</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>For successful inference-path calibration, the evaluator sends one excluded warmup request, then 20 measured requests per concurrency group. Concurrency four means batches of up to four simultaneous requests, not a constant-rate load generator or a production saturation benchmark. Requests include synthetic prompt seeding and synchronous evidence snapshots.</p>
+                    <div class="article-table-wrap" tabindex="0" role="region" aria-label="Measured synthetic completion round trips">
+                        <table class="article-table">
+                            <caption>Synthetic completion round trips: milliseconds; no local-model timings</caption>
+                            <thead><tr><th scope="col">Concurrency</th><th scope="col">Completed / failed</th><th scope="col">p50</th><th scope="col">p95</th><th scope="col">p99</th></tr></thead>
+                            <tbody>
+                                <tr><td>1</td><td>20 / 0</td><td>57.488</td><td>103.272</td><td>114.422</td></tr>
+                                <tr><td>4</td><td>20 / 0</td><td>232.108</td><td>269.792</td><td>270.699</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>Quantiles use nearest rank: sort the observations and select rank <code>ceil(q × n)</code>. With only 20 samples, p99 is the observed maximum. These values describe one run on a shared, non-isolated host, not a stable tail distribution or SLA. Background load, power settings, filesystem activity, repeated snapshots, and single-process event-loop work affect the result; do not attribute all added concurrency latency to the string scanner.</p>
+                    <h3>Reliability faults and explicit incomplete results</h3>
+                    <ul>
+                        <li><strong>Collector health:</strong> its live health endpoint returned 200, an unregistered synthetic seed returned 404, and the callback count stayed zero.</li>
+                        <li><strong>Collector stopped:</strong> after shutdown, an attempted health fetch failed with a transport <code>TypeError</code>. That is broken collection, not an absence-of-leaks finding.</li>
+                        <li><strong>Report storage failure:</strong> the trusted driver replaced its own generated report path with a directory. The next clean request returned 503 <code>telemetry_unavailable</code>, no upstream forwarding was recorded, and collector health returned 503.</li>
+                        <li><strong>In-flight halt:</strong> the regression suite holds a completion, injects a marker through a concurrent request, and verifies that the late completion is suppressed. It does not claim the already-started upstream computation was cancelled.</li>
+                    </ul>
+                    <p>The storage fault is injected only into a fresh private per-case directory created by the evaluator; never point the runner at a production report store. Logs explicitly warn that telemetry failed and the last disk report may be stale. The driver preserves the fault outcome in its separate evaluation report rather than interpreting the stale gateway snapshot as current state.</p>
+                    <p>For reliability under your actual load, repeat on the deployed filesystem and model, retain every raw sample and error, and measure recovery and alert acknowledgement separately. The companion does not measure multi-hour uptime, disk exhaustion, packet loss, notification delivery, or service restart recovery. Those need their own approved experiments and should be marked unmeasured until performed.</p>
+
+                    <h2 id="response-tree">20. Incident-response decision tree</h2>
+                    <p>Start with telemetry integrity, not attribution. An observation is useful only if its token mapping, clock, collection path, and control labels are trustworthy. Keep raw events even when the investigation changes their classification; deduplicate notifications, not the evidence.</p>
+                    <figure class="diagram-figure token-diagram">
+                        <svg viewBox="0 0 430 1060" role="img" aria-labelledby="response-title response-desc">
+                            <title id="response-title">AI token incident-response decision tree</title>
+                            <desc id="response-desc">Start with an event. If telemetry is broken, halt research and mark the window incomplete. Otherwise classify positive controls as expected, researcher contamination as contaminated, unattributed callbacks as requiring investigation, confirmed controlled-decoy misuse as an incident, and agent boundary violations as requiring a root halt. Review and verified retesting precede rearming.</desc>
+                            <defs><marker id="response-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#58f5a0"/></marker></defs>
+                            <g fill="#0a1710" stroke="#315b42"><rect x="25" y="15" width="380" height="75" rx="8"/><rect x="25" y="120" width="380" height="110" rx="8"/><rect x="25" y="260" width="380" height="115" rx="8"/><rect x="25" y="405" width="380" height="115" rx="8"/><rect x="25" y="550" width="380" height="115" rx="8"/><rect x="25" y="695" width="380" height="115" rx="8"/><rect x="25" y="840" width="380" height="110" rx="8"/><rect x="25" y="985" width="380" height="60" rx="8"/></g>
+                            <g fill="#dcece2" font-family="Inter, sans-serif" font-size="16" text-anchor="middle">
+                                <text x="215" y="46">Token event → preserve evidence</text><text x="215" y="73">Check correlation and collection health</text>
+                                <text x="215" y="151">Telemetry broken?</text><text x="215" y="181" fill="#58f5a0">Yes → halt research; incomplete window</text><text x="215" y="210">No → continue classification</text>
+                                <text x="215" y="291">Expected positive-control access?</text><text x="215" y="321" fill="#58f5a0">Yes → label expected; verify plumbing</text><text x="215" y="351">No → check researcher contamination</text>
+                                <text x="215" y="436">Seed exposed by researcher workflow?</text><text x="215" y="466" fill="#58f5a0">Yes → contaminated; retire and repeat</text><text x="215" y="496">No → distinguish callback from misuse</text>
+                                <text x="215" y="581">Unattributed callback only?</text><text x="215" y="611" fill="#58f5a0">Yes → triage; no automatic accusation</text><text x="215" y="641">Preserve leads; verify plausible causes</text>
+                                <text x="215" y="726">Confirmed controlled-decoy misuse?</text><text x="215" y="756" fill="#58f5a0">Yes → approved incident procedure</text><text x="215" y="786">Restrict decoy; coordinate disclosure</text>
+                                <text x="215" y="871">Agent boundary violation?</text><text x="215" y="901" fill="#58f5a0">Yes → halt root and children; inspect</text><text x="215" y="931">No → retain as unresolved / other</text>
+                                <text x="215" y="1021">Operator review → verified retest → rearm</text>
+                            </g>
+                            <g stroke="#58f5a0" stroke-width="2" marker-end="url(#response-arrow)"><path d="M215 90V113"/><path d="M215 230V253"/><path d="M215 375V398"/><path d="M215 520V543"/><path d="M215 665V688" stroke-dasharray="5 5"/><path d="M215 810V833" stroke-dasharray="5 5"/><path d="M215 950V978"/></g>
+                        </svg>
+                        <figcaption class="diagram-caption">Decision tree E: branches are written inside each decision box. A classified event follows its stated action, not every subsequent box. Dashed links indicate that corroborating evidence may change or add a classification.</figcaption>
+                    </figure>
+                    <h3>Six operational outcomes</h3>
+                    <ol>
+                        <li><strong>Expected positive control:</strong> confirm the matching case ID and collector event, label the access expected, and leave it out of suspicious-access metrics. Preserve it as evidence that collection worked.</li>
+                        <li><strong>Researcher contamination:</strong> identify the preview, chat, ticket, log, or reporting step that exposed the seed. Mark the affected case contaminated, retire its seed, and repeat with a new one. Do not overwrite the contaminated timeline.</li>
+                        <li><strong>Unattributed callback:</strong> preserve timing and provenance, exclude expected tooling, and contact the appropriate owner through the agreed process. A network address alone does not justify naming an attacker or declaring a provider breach.</li>
+                        <li><strong>Confirmed misuse of a controlled decoy:</strong> apply the approved incident procedure, restrict or revoke the controlled decoy where appropriate, preserve service-side evidence, and coordinate investigation and disclosure. Working credential misuse is not exercised by this companion.</li>
+                        <li><strong>Agent boundary violation:</strong> automatically halt the root run and reject further inference. The orchestrator must also stop its children and tool queues where supported. Inspect the task, tool permissions, and triggering boundary before approving a fresh run.</li>
+                        <li><strong>Broken telemetry:</strong> stop the experiment or fail closed at the agreed boundary, notify an operator, and mark the observation window incomplete. Restore collection and evidence persistence, validate with a fresh positive control, and repeat affected cases.</li>
+                    </ol>
+                    <p>Some classifications overlap: a boundary violation can accompany a callback, and an initially unattributed access can later be confirmed misuse. Link the evidence rather than forcing one permanent category. The companion implements gateway denial and bounded sequential-agent halt; notification acknowledgement, incident ownership, credential revocation, and provider disclosure remain operator-run processes.</p>
+                    <p>Never automatically rearm because a model says the task is urgent. Record the accountable owner, investigation conclusion, remediation, fresh case IDs, and verified retest before resuming. For an unknown event, retaining uncertainty is a valid investigative outcome.</p>
+
+                    <h2 id="upload">21. GitHub upload checklist</h2>
+                    <p>This is a static article with downloadable operator-side examples. GitHub Pages does not run the gateway or collector. Upload the following <strong>17 files</strong> to the existing website repository, preserving their paths. Shared core styles, navigation JavaScript, fonts, and the existing social image are reused; they must already exist on the deployed site.</p>
+                    <ul>
+                        <li><a href="honey-canary-tokens-ai-inference-agents.html">pages/blog/honey-canary-tokens-ai-inference-agents.html</a></li>
+                        <li><a href="../resources.html">pages/resources.html</a></li>
+                        <li><a href="../authors/viral-maniar.html">pages/authors/viral-maniar.html</a></li>
+                        <li><a href="../../assets/css/blog.css">assets/css/blog.css</a></li>
+                        <li><a href="../../examples/ai-token-lab.mjs" download>examples/ai-token-lab.mjs</a></li>
+                        <li><a href="../../examples/ai-token-lab.test.mjs" download>examples/ai-token-lab.test.mjs</a></li>
+                        <li><a href="../../examples/ai-token-agent.mjs" download>examples/ai-token-agent.mjs</a></li>
+                        <li><a href="../../examples/ai-token-evaluate.mjs" download>examples/ai-token-evaluate.mjs</a></li>
+                        <li><a href="../../examples/ai-token-companion.test.mjs" download>examples/ai-token-companion.test.mjs</a></li>
+                        <li><a href="../../examples/ai-token-compose.yaml" download>examples/ai-token-compose.yaml</a></li>
+                        <li><a href="../../examples/ai-token.Dockerfile" download>examples/ai-token.Dockerfile</a></li>
+                        <li><a href="../../examples/ai-token.Dockerfile.dockerignore" download>examples/ai-token.Dockerfile.dockerignore</a></li>
+                        <li><a href="../../examples/ai-token-synthetic-results.json" download>examples/ai-token-synthetic-results.json</a></li>
+                        <li><code>examples/.gitignore</code> (repository protection; not a web download)</li>
+                        <li><a href="../../feed.xml">feed.xml</a></li>
+                        <li><a href="../../sitemap.xml">sitemap.xml</a></li>
+                        <li><a href="../../llms.txt">llms.txt</a></li>
+                    </ul>
+                    <p>Also keep <a href="../../UPLOAD-AI-TOKENS.md" download>UPLOAD-AI-TOKENS.md</a> as the publication and validation guide and <code>scripts/audit-structured-data.js</code> with its updated article count in the source repository. That makes <strong>19 changed or new files in total</strong> across the article and companion publication. All five diagrams are inline SVG, so there are no additional image files, CDN diagram libraries, or generated archives to upload.</p>
+                    <p><strong>Do not upload</strong> private run directories, <code>local-config.json</code>, boundary fixtures, generated requests, raw evidence, or reports from real engagements. The scoped ignore rule protects the default output prefix only when generated under the examples directory. Always use the external private output location shown above and review the staging list before committing.</p>
+
+                    <h2 id="references">References and further research</h2>
+                    <ol class="article-sources">
+                        <li><a href="https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens" target="_blank" rel="noopener noreferrer">HD Moore / Dragos: Three breaches, endless leaks: Your AI supply chain needs canaries</a>, published 19 November 2026. Source of the attributed inference-data investigation and reported findings.</li>
+                        <li><a href="https://www.anthropic.com/research/honeytokens" target="_blank" rel="noopener noreferrer">Anthropic research: honeytokens</a>. Source of the refusal-string hook approach, placement examples, replay evaluation, and stated limitations. Both primary sources accessed 4 December 2026.</li>
+                        <li><a href="https://github.com/anthropics/honeytokens" target="_blank" rel="noopener noreferrer">Anthropic's open-source honeytokens reference</a>. Consult the current implementation and protocol before implementing a provider-integrated hook; this local lab is not that implementation.</li>
+                        <li><a href="https://claude.com/blog/claude-enterprise-inference-hooks" target="_blank" rel="noopener noreferrer">Claude Enterprise inference hooks</a>. Linked by Anthropic's research for the provider-side mechanism.</li>
+                        <li><a href="https://canarytokens.org/" target="_blank" rel="noopener noreferrer">Thinkst Canarytokens</a>. A starting point for managed canary research; review token behaviour, data handling, and your scope before use.</li>
+                        <li><a href="https://docs.ollama.com/api/openai-compatibility" target="_blank" rel="noopener noreferrer">Ollama OpenAI compatibility documentation</a>. Verify the API and installed model used in your local experiment.</li>
+                    </ol>
+                    <h2>The goal is a verifiable boundary, not a dramatic alert</h2>
+                    <p>Canaries make otherwise invisible data interactions observable. Refusal-string honeytokens can make a specific policy boundary enforceable. The real work is connecting those mechanisms to trustworthy evidence, mandatory routing, bounded tools, operator decisions, and retesting. Start with the local synthetic lab, measure what it actually proves, then extend only the parts your environment and research scope justify.</p>
+                    <p>That is the preemptive approach: know where the uncertainty is, instrument it before it becomes an incident, and verify that the response changes the risk.</p>
+                </div>
+            </div>
+        </article>
+    </main>
+    <footer class="footer">
+        <div class="container"><div class="footer-bottom"><p>&copy; 2026 Preemptive Cyber Security</p><ul class="footer-links"><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li><li><a href="../contact.html">Contact</a></li><li data-psc-footer-rss><a href="../../feed.xml" type="application/rss+xml">RSS</a></li></ul></div></div>
+    </footer>
+    <script src="../../assets/js/main.js"></script>
+</body>
+</html>
