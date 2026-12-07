@@ -39,6 +39,8 @@ This file is a curated map of PSC's public company, service, and security resear
 
 ## Security research index
 
+- [How to Use HELIOS: A Practical Guide to Threat-Modelling Space Data Centres](https://preemptivecybersec.com/pages/blog/how-to-use-helios-space-data-centre-threat-framework.html): Market outlook for orbital, lunar and Martian data centres, space-technology basics for security teams, and a hands-on guide to the PCS HELIOS threat framework with nine verified worked examples covering lunar thermal threat models, launch and decommissioning gates, supplier questions, Mars DTN, countermeasure leverage, weighted readiness scoring, tabletop exercises, ATT&CK/SPARTA routing, and Node.js/PowerShell automation of exports.
+
 - [Honeytokens and Canary Tokens: Seeing AI Data Leaks and Stopping Out-of-Scope Agents](https://preemptivecybersec.com/pages/blog/honey-canary-tokens-ai-inference-agents.html): Original synthesis of Dragos inference-canary and Anthropic agent-honeytoken research, with five diagrams, a local/private-container Node.js lab, bounded model-driven agent, executable coverage evaluation, raw synthetic benchmarks, a boundary coverage map, and incident-response guidance. Real-model and live container results remain unmeasured on the authoring machine.
 
 - [The Cybersecurity Factory: How Software Factories, Model Factories, and FDSEs Will Reshape Security](https://preemptivecybersec.com/pages/blog/cybersecurity-factory-software-model-factory-fdse.html): Defines the proposed cybersecurity factory operating model, how it connects secure software and model production, and how Forward Deployed Security Engineers can embed, integrate, and verify security outcomes.

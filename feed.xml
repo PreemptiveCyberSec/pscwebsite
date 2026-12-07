@@ -6,7 +6,16 @@
     <description>Defensive security research from Preemptive Cyber Security.</description>
     <language>en</language>
     <atom:link href="https://preemptivecybersec.com/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Fri, 04 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>How to Use HELIOS: A Practical Guide to Threat-Modelling Space Data Centres</title>
+      <link>https://preemptivecybersec.com/pages/blog/how-to-use-helios-space-data-centre-threat-framework.html</link>
+      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/how-to-use-helios-space-data-centre-threat-framework.html</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Viral Maniar</dc:creator>
+      <category>Space Security Research</category>
+      <description>A hands-on guide to HELIOS: filter 78 space data-centre attack techniques, run threat models and tabletops, prioritise countermeasures, score readiness, and automate exports.</description>
+    </item>
     <item>
       <title>Honeytokens and Canary Tokens: Seeing AI Data Leaks and Stopping Out-of-Scope Agents</title>
       <link>https://preemptivecybersec.com/pages/blog/honey-canary-tokens-ai-inference-agents.html</link>
@@ -447,15 +456,6 @@
       <dc:creator>Mike Chen</dc:creator>
       <category>Windows Defense · GUI Callbacks</category>
       <description>Defensive analysis of KernelCallbackTable injection, GUI callback provenance, process memory, and resilient detection.</description>
-    </item>
-    <item>
-      <title>Module Stomping: When a Trusted Mapping Stops Being Trusted</title>
-      <link>https://preemptivecybersec.com/pages/blog/module-stomping-defense.html</link>
-      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/module-stomping-defense.html</guid>
-      <pubDate>Sat, 05 Sep 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Mike Chen</dc:creator>
-      <category>Windows Defense · Image Integrity</category>
-      <description>Detect module stomping by comparing signed file-backed images with modified executable pages, threads, and call stacks.</description>
     </item>
   </channel>
 </rss>
