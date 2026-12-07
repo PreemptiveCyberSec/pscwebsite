@@ -408,6 +408,13 @@
 .article-table th, .article-table td { padding: 16px; border-top: 1px solid var(--border); vertical-align: top; color: var(--text-secondary); }
 .article-table th { color: var(--text-primary); font-weight: 500; background: var(--bg-card); }
 
+.helios-guide-article [id] { scroll-margin-top: 110px; }
+.helios-guide-article .helios-diagram svg { max-width: 440px; margin: auto; }
+.helios-guide-article .prose :is(p, li) { overflow-wrap: anywhere; }
+.token-research-article [id] { scroll-margin-top: 110px; }
+.token-research-article .token-diagram svg { max-width: 430px; margin: auto; }
+.token-research-article .prose :is(p, li) { overflow-wrap: anywhere; }
+
 .runtime-security-article { padding-top: 110px; }
 .runtime-security-article .prose p,
 .runtime-security-article .prose li { overflow-wrap: anywhere; }
