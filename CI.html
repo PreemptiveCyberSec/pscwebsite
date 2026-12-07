@@ -30,7 +30,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/animations.css">
-    <link rel="stylesheet" href="assets/css/breach-intelligence.css?v=20261030-dashboard-2">
+    <link rel="stylesheet" href="assets/css/breach-intelligence.css?v=20261207-sourced">
     <script type="application/ld+json" data-psc-structured-data>
     {
         "@context": "https://schema.org",
@@ -244,10 +244,10 @@
                     <span class="ci-overline">Scope &amp; interpretation</span>
                     <h2 id="methodology-heading">An incident register, not a national incident census</h2>
                     <p>This register combines selected public disclosures, unverified actor claims, supplied incident-register reports, Australian Data Breach Archive reports and image references. No public organization-level register covers every Australian cyber incident from 2000 to 2026. Records may be incomplete, and absence from this collection does not mean no incidents occurred. Dates use the event, publication or register date identified in each label. A public disclosure does not necessarily confirm actor attribution or additional claims from the supplied register. The supplied 2024 image entries are labeled <strong>Reference only</strong> because the images do not provide primary citations.</p>
-                    <p>The actor-list import contained 541 AU/Australia-tagged source rows before deduplication. Claim summaries use available incident details without treating them as verified facts. Register reports retain the supplied incident type, severity, location, sector and notes; the export provides no independent verification or citation URLs. International entries remain labeled international. Source labels identify merged reports, and existing public citations are retained. Source links are references, not corroboration; onion links are omitted. <a href="ci/actor-claim-summary.csv" download>Download original yearly actor-claim source counts (CSV)</a>.</p>
+                    <p>The actor-list import contained 541 AU/Australia-tagged source rows before deduplication. Claim summaries use available incident details without treating them as verified facts. Register reports retain the supplied incident type, severity, location, sector and notes; the export provides no independent verification or citation URLs. International entries remain labeled international. Source labels identify merged reports, and existing public citations are retained. The December 2026 update adds 60 source-linked public reports dated 4 October to 4 December 2026 (58 organisation-months after merging, 16 of them combined with existing entries); each links to its cited report, and threat actors named in that reporting are recorded as unverified claims rather than attribution. Source links are references, not corroboration; onion links are omitted. <a href="ci/actor-claim-summary.csv" download>Download original yearly actor-claim source counts (CSV)</a>.</p>
                     <p>Records for the same normalized organisation, calendar year and month are merged, including reviewed name aliases. Entries in different months or years remain separate, even when they may concern the same underlying event. Anonymous image references also require matching locations before merging. Counts therefore describe retained records, not unique incidents.</p>
                     <p>The archive import covers 394 incident documents. Their linked pages supply disclosure dates, sectors, summaries and source references; explicit dispute notes are retained. Archive reports remain attributed and are not treated as independently verified merely because the archive links to another source. Dates can differ from the underlying incident date, and unknown locations are not inferred from an organisation's name.</p>
-                    <p>Charts count records in this page's dataset only. They are not OAIC Notifiable Data Breaches totals, a measure of all Australian cyberattacks, or a ranking of organizational risk. The 2026 selection is year-to-date through 22 October 2026.</p>
+                    <p>Charts count records in this page's dataset only. They are not OAIC Notifiable Data Breaches totals, a measure of all Australian cyberattacks, or a ranking of organizational risk. The 2026 selection is year-to-date through 7 December 2026.</p>
                     <a href="https://www.oaic.gov.au/privacy/notifiable-data-breaches/notifiable-data-breaches-publications" target="_blank" rel="noopener noreferrer">Read OAIC Notifiable Data Breaches publications ↗</a>
                 </div>
             </aside>
@@ -266,6 +266,6 @@
         </div>
     </footer>
     <script src="assets/js/main.js"></script>
-    <script src="assets/js/breach-intelligence.js?v=20261030-dashboard-2" defer></script>
+    <script src="assets/js/breach-intelligence.js?v=20261207-sourced" defer></script>
 </body>
 </html>
