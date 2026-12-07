@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Use HELIOS to Threat-Model Space Data Centres | Preemptive Cyber Security</title>
+    <meta name="description" content="A hands-on guide to HELIOS: filter 78 space data-centre attack techniques, run threat models and tabletops, prioritise countermeasures, score readiness, and automate exports.">
+    <meta name="theme-color" content="#030806">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <link rel="canonical" href="https://preemptivecybersec.com/pages/blog/how-to-use-helios-space-data-centre-threat-framework.html">
+    <link rel="alternate" type="application/rss+xml" title="PSC Security Research" href="https://preemptivecybersec.com/feed.xml">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="How to Use HELIOS to Threat-Model Space Data Centres | Preemptive Cyber Security">
+    <meta property="og:description" content="A hands-on guide to HELIOS: filter 78 space data-centre attack techniques, run threat models and tabletops, prioritise countermeasures, score readiness, and automate exports.">
+    <meta property="og:url" content="https://preemptivecybersec.com/pages/blog/how-to-use-helios-space-data-centre-threat-framework.html">
+    <meta property="og:site_name" content="Preemptive Cyber Security">
+    <meta property="og:image" content="https://preemptivecybersec.com/assets/images/social/preemptive-cyber-security.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Preemptive Cyber Security — Know the Unknown">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How to Use HELIOS to Threat-Model Space Data Centres | Preemptive Cyber Security">
+    <meta name="twitter:description" content="A hands-on guide to HELIOS: filter 78 space data-centre attack techniques, run threat models and tabletops, prioritise countermeasures, score readiness, and automate exports.">
+    <meta name="twitter:image" content="https://preemptivecybersec.com/assets/images/social/preemptive-cyber-security.png">
+    <meta name="twitter:image:alt" content="Preemptive Cyber Security — Know the Unknown">
+    <meta property="article:published_time" content="2026-12-07">
+    <meta property="article:modified_time" content="2026-12-07">
+    <meta property="article:author" content="https://preemptivecybersec.com/pages/authors/viral-maniar.html">
+    <meta property="article:section" content="Space Security Research">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://api.fontshare.com">
+    <link href="https://api.fontshare.com/v2/css?f[]=sentient@400,500,600&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/animations.css">
+    <link rel="stylesheet" href="../../assets/css/blog.css">
+    <script type="application/ld+json" data-psc-structured-data>
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "BlogPosting",
+                "@id": "https://preemptivecybersec.com/pages/blog/how-to-use-helios-space-data-centre-threat-framework.html#article",
+                "mainEntityOfPage": "https://preemptivecybersec.com/pages/blog/how-to-use-helios-space-data-centre-threat-framework.html",
+                "headline": "How to Use HELIOS: A Practical Guide to Threat-Modelling Space Data Centres",
+                "description": "A hands-on guide to HELIOS: filter 78 space data-centre attack techniques, run threat models and tabletops, prioritise countermeasures, score readiness, and automate exports.",
+                "image": "https://preemptivecybersec.com/assets/images/social/preemptive-cyber-security.png",
+                "datePublished": "2026-12-07",
+                "dateModified": "2026-12-07",
+                "author": {
+                    "@type": "Person",
+                    "@id": "https://preemptivecybersec.com/pages/authors/viral-maniar.html#person",
+                    "name": "Viral Maniar",
+                    "url": "https://preemptivecybersec.com/pages/authors/viral-maniar.html"
+                },
+                "publisher": {"@id": "https://preemptivecybersec.com/#organization"},
+                "articleSection": "Space Security Research",
+                "inLanguage": "en",
+                "about": "https://preemptivecybersec.com/helios.html"
+            },
+            {
+                "@type": "BreadcrumbList",
+                "@id": "https://preemptivecybersec.com/pages/blog/how-to-use-helios-space-data-centre-threat-framework.html#breadcrumb",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://preemptivecybersec.com/"},
+                    {"@type": "ListItem", "position": 2, "name": "Research", "item": "https://preemptivecybersec.com/pages/resources.html"},
+                    {"@type": "ListItem", "position": 3, "name": "How to Use HELIOS: A Practical Guide to Threat-Modelling Space Data Centres", "item": "https://preemptivecybersec.com/pages/blog/how-to-use-helios-space-data-centre-threat-framework.html"}
+                ]
+            }
+        ]
+    }
+    </script>
+</head>
+<body>
+    <nav class="navbar" aria-label="Main navigation">
+        <div class="container">
+            <div class="nav-wrapper">
+                <a href="../../index.html" class="logo" aria-label="Preemptive Cyber Security home">
+                        <span class="logo-mark"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="21.5" stroke-width="1.5"/><g stroke-width="1"><ellipse cx="24" cy="24" rx="19" ry="7.5"/><ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(30 24 24)"/><ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(90 24 24)"/><ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(120 24 24)"/><ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(150 24 24)"/></g><circle cx="24" cy="24" r="2.8" fill="currentColor" stroke="none"/></svg></span>
+                        <span class="logo-word">
+                            <span class="logo-name">Preemptive <em>Cyber Security</em></span>
+                            <span class="logo-tag">Know the Unknown</span>
+                        </span>
+                    </a>
+                <button class="hamburger" id="hamburger" type="button" aria-label="Menu" aria-controls="nav-menu" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <ul class="nav-menu" id="nav-menu">
+                    <li><a href="../../pages/services.html">Services</a></li>
+                    <li><a href="../../pages/about.html">About</a></li>
+                    <li><a href="../../pages/team.html">Team</a></li>
+                    <li class="nav-dropdown">
+                        <a href="../../pages/resources.html" class="nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Resources<svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+                        <ul class="nav-dropdown-menu">
+                            <li><a href="../../pages/resources.html#blog">Blog</a></li>
+                            <li><a href="../../pages/resources.html#tools">Tools</a></li>
+                            <li><a href="../../pages/resources.html#talks">Talks &amp; Presentations</a></li>
+                            <li><a href="../../easm.html">EASM</a></li>
+                            <li><a href="../../skillscan.html">SkillScan</a></li>
+                            <li><a href="../../CI.html">Breach Intelligence</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="../../llms.txt">llms.txt</a></li>
+                    <li><a href="../../pages/careers.html">Careers</a></li>
+                    <li class="nav-cta"><a href="../../pages/contact.html">Get in touch</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <main>
+        <article class="article ai-pentesting-article helios-guide-article">
+            <div class="container">
+                <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../resources.html">Research</a></li><li aria-current="page">How to Use HELIOS: A Practical Guide to Threat-Modelling Space Data Centres</li></ol></nav>
+                <div class="article-meta"><span class="cat">Space Security Research</span><span class="dot">//</span><time datetime="2026-12-07">7 December 2026</time><span class="dot">//</span><span>Hands-on guide</span></div>
+                <h1>How to Use HELIOS: A Practical Guide to Threat-Modelling Space Data Centres</h1>
+                <p class="article-lead">Compute is leaving the planet. Orbital, lunar and eventually Martian data centres will run real workloads on hardware nobody can walk up to, over links that drop out every pass, with power and cooling margins measured in single-digit percentages. HELIOS is PCS's open threat framework for that world. This guide shows how to turn it from an interesting matrix into a working tool: scoping a threat model, reviewing a launch, writing supplier questions, choosing which defence to fund first, scoring readiness, running a tabletop, and automating the results.</p>
+                <div class="article-byline"><span class="avatar">VM</span><span>By <strong><a href="../authors/viral-maniar.html" rel="author">Viral Maniar</a></strong> &middot; Managing Director &amp; Principal Consultant</span></div>
+                <div class="prose">
+                    <p>Open <a href="../../helios.html">HELIOS</a> in another tab and follow along. Every example below uses a real filter or link that you can paste into your browser, and every count was checked against HELIOS v1.0. If a later version changes a number, the method still applies; the version shown on the HELIOS page tells you which data you are looking at.</p>
+                    <div class="callout"><p><strong>What HELIOS is — and is not.</strong> HELIOS is a defensive threat-modelling framework. Its 78 techniques are reasoned from spacecraft, operational-technology and cloud attack patterns; it is not a catalogue of observed incidents against space data centres, most of which do not exist yet. Severity, lifecycle and countermeasure mappings are PCS judgement for you to test against your own mission, not measurements.</p></div>
+
+                    <nav class="article-toc" aria-label="Article contents">
+                        <h2>In this article</h2>
+                        <ol>
+                            <li><a href="#market">Where the space data-centre market is heading</a></li>
+                            <li><a href="#basics">Space technology basics for security teams</a></li>
+                            <li><a href="#anatomy">The anatomy of HELIOS</a></li>
+                            <li><a href="#tour">A five-minute tour</a></li>
+                            <li><a href="#workflow">The HELIOS working loop</a></li>
+                            <li><a href="#example-thermal">Example 1: Threat-model a lunar facility's cooling</a></li>
+                            <li><a href="#example-launch">Example 2: Launch and transit readiness review</a></li>
+                            <li><a href="#example-supply">Example 3: Turn a tactic into supplier questions</a></li>
+                            <li><a href="#example-mars">Example 4: Mars, delay and DTN</a></li>
+                            <li><a href="#example-leverage">Example 5: Decide which defence to fund first</a></li>
+                            <li><a href="#example-readiness">Example 6: Score your readiness</a></li>
+                            <li><a href="#example-tabletop">Example 7: Run a tabletop from an attack chain</a></li>
+                            <li><a href="#example-soc">Example 8: Route findings to your SOC with the crosswalk</a></li>
+                            <li><a href="#example-automation">Example 9: Automate with the exports</a></li>
+                            <li><a href="#links">Deep-link cookbook</a></li>
+                            <li><a href="#practice">Good practice and limitations</a></li>
+                            <li><a href="#psc">How PCS can help</a></li>
+                            <li><a href="#upload">GitHub upload checklist</a></li>
+                        </ol>
+                    </nav>
+
+                    <h2 id="market">1. Where the space data-centre market is heading</h2>
+                    <p>For most of the space age, satellites collected data and sent it home; the computing happened on Earth. That division is starting to blur. Three pressures are pushing compute into orbit and beyond: the volume of data generated in space, the power and cooling limits of data centres on Earth, and demand for infrastructure that sits outside any single terrestrial jurisdiction or disaster zone.</p>
+                    <h3>What is already happening</h3>
+                    <ul>
+                        <li><strong>Commercial computing on a space station.</strong> Axiom Space reports that during its Ax-1 mission in 2022 it operated an AWS Snowcone edge device aboard the International Space Station and ran commercial AI inference in orbit. It now markets orbital data-centre nodes for in-orbit processing, storage and data sovereignty.</li>
+                        <li><strong>Data-centre-class GPUs in orbit.</strong> NVIDIA described Starcloud-1, a 60 kg satellite carrying an NVIDIA H100 GPU, as the first state-of-the-art data-centre GPU in space, planned for launch in November 2025. Starcloud's stated long-term ambition is a 5-gigawatt orbital data centre; its CEO's prediction that most new data centres will be built in space within a decade is a company claim, not an industry consensus.</li>
+                        <li><strong>Hyperscaler research.</strong> Google's Project Suncatcher, announced in November 2025, studies constellations of solar-powered satellites carrying TPUs and linked by free-space optical links in a dawn–dusk sun-synchronous orbit. Google says a solar panel in the right orbit can be up to eight times more productive than on Earth, and plans a learning mission with Planet to launch two prototype satellites by early 2027.</li>
+                        <li><strong>Lunar data storage.</strong> Lonestar markets space-based data storage and "data embassies", and states that it has flown four data centres to space, including two on the Moon.</li>
+                    </ul>
+                    <p>These are early demonstrations and stated ambitions, not proof of a mature market. Google itself lists thermal management, high-bandwidth ground communications and on-orbit reliability as significant remaining engineering challenges.</p>
+                    <h3>How the market is likely to evolve: a PCS outlook</h3>
+                    <p>The following horizons are PCS's interpretation of public announcements, not a forecast with dates or market sizes. They overlap, and some may never arrive at scale.</p>
+                    <figure class="diagram-figure helios-diagram">
+                        <svg viewBox="0 0 440 600" role="img" aria-labelledby="market-title market-desc">
+                            <title id="market-title">Four horizons for off-Earth compute</title>
+                            <desc id="market-desc">Horizon 1: edge processing of space-generated data. Horizon 2: orbital data vaults for sovereignty and recovery. Horizon 3: constellation-scale AI compute. Horizon 4: surface compute on the Moon and Mars. Each horizon adds attack surface: more tenants, more value and more autonomy.</desc>
+                            <defs><marker id="market-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#58f5a0"/></marker></defs>
+                            <g fill="#0a1710" stroke="#315b42"><rect x="30" y="20" width="380" height="105" rx="8"/><rect x="30" y="155" width="380" height="105" rx="8"/><rect x="30" y="290" width="380" height="105" rx="8"/><rect x="30" y="425" width="380" height="105" rx="8"/><rect x="30" y="555" width="380" height="35" rx="8" stroke="#58f5a0"/></g>
+                            <g fill="#dcece2" font-family="Inter, sans-serif" font-size="15" text-anchor="middle">
+                                <text x="220" y="50" fill="#E9C46A" font-size="13">HORIZON 1 · NOW</text><text x="220" y="76">Edge processing of space data</text><text x="220" y="102" font-size="13" fill="#9DB8A6">Filter and analyse imagery and radar in orbit</text>
+                                <text x="220" y="185" fill="#E9C46A" font-size="13">HORIZON 2 · EMERGING</text><text x="220" y="211">Orbital data vaults and nodes</text><text x="220" y="237" font-size="13" fill="#9DB8A6">Sovereignty, disaster recovery, key custody</text>
+                                <text x="220" y="320" fill="#E9C46A" font-size="13">HORIZON 3 · RESEARCH AND PROTOTYPES</text><text x="220" y="346">Constellation-scale AI compute</text><text x="220" y="372" font-size="13" fill="#9DB8A6">Solar-powered clusters linked by optical links</text>
+                                <text x="220" y="455" fill="#E9C46A" font-size="13">HORIZON 4 · LONG TERM</text><text x="220" y="481">Lunar and Martian surface compute</text><text x="220" y="507" font-size="13" fill="#9DB8A6">Supports operations where Earth is too far away</text>
+                                <text x="220" y="578" fill="#58f5a0" font-size="14">Each horizon: more tenants, more value, more autonomy</text>
+                            </g>
+                            <g stroke="#58f5a0" stroke-width="2" marker-end="url(#market-arrow)"><path d="M220 125V148"/><path d="M220 260V283"/><path d="M220 395V418"/><path d="M220 530V548"/></g>
+                        </svg>
+                        <figcaption class="diagram-caption">Figure 1: PCS outlook. Horizons are ordered by maturity, not by date, and are not a market forecast.</figcaption>
+                    </figure>
+                    <ol>
+                        <li><strong>Edge processing of space-generated data.</strong> The first sustainable use is processing data where it is collected. NVIDIA cites synthetic-aperture radar generating around 10 GB per second as a case for in-space inference: send down answers, not raw data.</li>
+                        <li><strong>Orbital vaults and sovereign nodes.</strong> Storage, key custody and disaster recovery for governments and regulated industries, sold on physical separation from terrestrial threats and on jurisdiction under the registering state.</li>
+                        <li><strong>Constellation-scale AI compute.</strong> If launch costs keep falling and thermal and reliability problems are solved, abundant solar power could make orbit attractive for energy-hungry AI training and inference. This is the horizon with the biggest claims and the most uncertainty.</li>
+                        <li><strong>Surface compute on the Moon and Mars.</strong> As crewed and robotic operations grow, local compute becomes a necessity rather than a choice: a Martian base cannot wait up to 22 minutes each way for Earth to make decisions.</li>
+                    </ol>
+                    <h3>What this means for security</h3>
+                    <p>Each horizon raises the stakes. Edge processing mostly risks one operator's data. Vaults concentrate high-value data and keys for many customers. Shared AI compute introduces multi-tenancy, hypervisors and accelerator drivers into spacecraft. Surface facilities add robots, habitats and crew. Throughout, the defining constraint stays the same: <strong>you cannot send an engineer to fix it</strong>. Security has to be designed in before launch, because almost nothing physical can be added afterwards. That is the gap HELIOS was built for.</p>
+
+                    <h2 id="basics">2. Space technology basics for security teams</h2>
+                    <p>You do not need to be a spacecraft engineer to use HELIOS, but a handful of concepts explain why so many techniques look different from their terrestrial equivalents. Each concept below maps to the HELIOS components and techniques it shapes.</p>
+                    <h3>Orbits and locations</h3>
+                    <ul>
+                        <li><strong>Low Earth orbit (LEO)</strong> — roughly up to 2,000 km altitude. A satellite circles Earth in about 90–100 minutes, so any one ground station sees it only for short <em>passes</em> of minutes at a time. Short passes create the "pass windows" attackers can time actions around (HEL-T001, HEL-T035).</li>
+                        <li><strong>Sun-synchronous orbit</strong> — a LEO orbit that keeps the same relationship to the Sun; a dawn–dusk variant keeps solar panels lit almost continuously, which is why Project Suncatcher proposes it.</li>
+                        <li><strong>Geostationary orbit (GEO)</strong> — about 35,786 km above the equator, where a satellite appears fixed in the sky. Continuous coverage from one ground station, but higher latency and harder physical access.</li>
+                        <li><strong>Cislunar space and Lagrange points</strong> — the region between Earth and the Moon, and points where gravity balances so a spacecraft can hold position with little fuel. HELIOS groups GEO with cislunar, and treats Lagrange points with deep space.</li>
+                        <li><strong>Planetary surfaces</strong> — lunar and Martian sites add dust, temperature extremes, long nights (a lunar night lasts about 14 Earth days) and the need for robots to build and maintain anything.</li>
+                    </ul>
+                    <h3>Distance, delay and contact</h3>
+                    <p>Radio and laser signals travel at the speed of light, so distance becomes delay: about 1.3 seconds one way to the Moon, and roughly 3 to 22 minutes one way to Mars depending on where the planets are in their orbits. Add intermittent contact, and real-time monitoring and response stop working. <strong>Delay-tolerant networking (DTN)</strong> handles this by storing data in "bundles" and forwarding them hop by hop when links are available — useful for missions, and a place for attackers to hide (HEL-T024, HEL-T054, HEL-T062, HEL-T068).</p>
+                    <h3>The three segments</h3>
+                    <ul>
+                        <li><strong>Space segment</strong> — the spacecraft or surface facility itself.</li>
+                        <li><strong>Ground segment</strong> — ground stations, mission operations centres, and the cloud and IT systems that plan and command missions. It is ordinary IT with extraordinary privilege, which is why HELIOS's <code>GND</code> component includes 13 techniques.</li>
+                        <li><strong>Link segment</strong> — the radio-frequency and optical links between them, plus links between spacecraft. <code>NET</code> covers these, alongside on-board networks.</li>
+                    </ul>
+                    <h3>Inside a spacecraft: bus and payload</h3>
+                    <p>A spacecraft has a <strong>bus</strong> — the platform that keeps it alive — and a <strong>payload</strong> — the equipment that does the mission. For a space data centre, the servers and storage are the payload. The bus includes:</p>
+                    <ul>
+                        <li><strong>Telemetry, tracking and command (TT&amp;C)</strong> and flight software — how operators send commands up and receive health data down. HELIOS component <code>TTC</code>.</li>
+                        <li><strong>Attitude determination and control (ADCS)</strong> — how the spacecraft knows and changes which way it points, which governs whether solar arrays see the Sun, radiators see deep space and antennas see Earth (HEL-T076).</li>
+                        <li><strong>Power</strong> — solar arrays (or nuclear sources on some missions) and batteries that carry the facility through eclipses. In LEO, a spacecraft can spend roughly 35 minutes of each orbit in Earth's shadow. HELIOS component <code>PWR</code>.</li>
+                        <li><strong>Thermal control</strong> — in a vacuum there is no air to carry heat away; it can only be radiated from radiator panels. Space is cold, but getting rid of heat is one of the hardest problems in orbital compute. HELIOS component <code>THM</code>.</li>
+                    </ul>
+                    <p>The boundary between bus and payload is one of the most important security boundaries in HELIOS: a compromise of the data centre must not be able to command attitude, propulsion or power (HEL-T029, countermeasure HEL-M02).</p>
+                    <h3>The environment fights back</h3>
+                    <p>Space radiation causes <strong>single-event upsets</strong> — random bit flips — and gradual damage that degrades electronics over a mission. Systems reboot more often, memory needs error correction, and anomalies are often blamed on "space weather". Attackers can hide behind the same explanation (HEL-T031, HEL-T038). Hardware is also hard to source: space-qualified, radiation-tolerant parts are scarce, which feeds supply-chain risk (HEL-T008).</p>
+                    <h3>Standards you will see in HELIOS</h3>
+                    <ul>
+                        <li><strong>CCSDS</strong> — the Consultative Committee for Space Data Systems publishes the protocols most missions use for telemetry and commands.</li>
+                        <li><strong>SDLS</strong> — CCSDS Space Data Link Security adds authentication and encryption to those links. It is the main named mitigation for command-link attacks (HEL-M01).</li>
+                        <li><strong>Bundle Protocol and BPsec</strong> — the DTN protocol (RFC 9171) and its security extension (RFC 9172), which authenticate and protect bundles end to end.</li>
+                    </ul>
+                    <div class="article-table-wrap" tabindex="0" role="region" aria-label="Space concepts mapped to HELIOS">
+                        <table class="article-table">
+                            <caption>From space concept to HELIOS filter</caption>
+                            <thead><tr><th scope="col">If you are concerned about…</th><th scope="col">Start with this HELIOS view</th></tr></thead>
+                            <tbody>
+                                <tr><td>Command links and flight software</td><td><a href="../../helios.html?comp=TTC"><code>?comp=TTC</code></a></td></tr>
+                                <tr><td>Heat rejection</td><td><a href="../../helios.html?comp=THM"><code>?comp=THM</code></a></td></tr>
+                                <tr><td>Eclipses and batteries</td><td><a href="../../helios.html?comp=PWR"><code>?comp=PWR</code></a></td></tr>
+                                <tr><td>Mission operations and ground IT</td><td><a href="../../helios.html?comp=GND"><code>?comp=GND</code></a></td></tr>
+                                <tr><td>Delay and DTN</td><td><a href="../../helios.html?q=dtn"><code>?q=dtn</code></a></td></tr>
+                                <tr><td>Robots on a planetary surface</td><td><a href="../../helios.html?comp=ROB"><code>?comp=ROB</code></a></td></tr>
+                                <tr><td>Crew and habitats</td><td><a href="../../helios.html?comp=HAB"><code>?comp=HAB</code></a></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>With those basics, the rest of HELIOS reads naturally: almost every technique exploits one of four facts — <strong>no physical access, intermittent contact, unforgiving physics, and a privileged ground segment</strong>.</p>
+
+                    <h2 id="anatomy">3. The anatomy of HELIOS</h2>
+                    <p>HELIOS follows the familiar MITRE ATT&amp;CK shape — tactics as stages of an attack, techniques as the ways each stage is achieved — and adds the dimensions that matter off-Earth. Every technique is tagged with where it lands, when in the mission it is possible, which environments it applies to, and which defences help break it.</p>
+                    <div class="article-table-wrap" tabindex="0" role="region" aria-label="HELIOS building blocks">
+                        <table class="article-table">
+                            <caption>HELIOS v1.0 building blocks</caption>
+                            <thead><tr><th scope="col">Element</th><th scope="col">Count</th><th scope="col">Identifier</th><th scope="col">What it answers</th></tr></thead>
+                            <tbody>
+                                <tr><td>Tactics</td><td>14</td><td><code>HEL-TA01</code>–<code>HEL-TA14</code></td><td>What is the attacker trying to achieve at this stage?</td></tr>
+                                <tr><td>Techniques</td><td>78</td><td><code>HEL-T001</code>–<code>HEL-T078</code></td><td>How exactly could they do it? Each has an example, detection and mitigation.</td></tr>
+                                <tr><td>Components</td><td>10</td><td><code>PWR</code>, <code>THM</code>, <code>CMP</code>, <code>NET</code>, <code>TTC</code>, <code>GND</code>, <code>ROB</code>, <code>HAB</code>, <code>PHY</code>, <code>TIME</code></td><td>Which part of the facility does it land on?</td></tr>
+                                <tr><td>Lifecycle phases</td><td>7</td><td><code>L1</code> Design &amp; Supply Chain – <code>L7</code> Decommissioning</td><td>When in the mission is it possible?</td></tr>
+                                <tr><td>Environments</td><td>5</td><td>LEO, GEO/Cislunar, Lunar, Mars, Deep Space</td><td>Where does it apply?</td></tr>
+                                <tr><td>Countermeasures</td><td>15</td><td><code>HEL-M01</code>–<code>HEL-M15</code></td><td>Which defence helps break it?</td></tr>
+                                <tr><td>Attack chains</td><td>4</td><td>Chains A–D</td><td>How do techniques combine into a facility loss?</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <figure class="diagram-figure helios-diagram">
+                        <svg viewBox="0 0 440 560" role="img" aria-labelledby="anatomy-title anatomy-desc">
+                            <title id="anatomy-title">How a HELIOS technique is described</title>
+                            <desc id="anatomy-desc">A technique sits in one tactic, is tagged with components, lifecycle phases and environments, links to one or more countermeasures, and receives a coverage status from your own assessment.</desc>
+                            <defs><marker id="anatomy-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#58f5a0"/></marker></defs>
+                            <g fill="#0a1710" stroke="#315b42"><rect x="30" y="20" width="380" height="70" rx="8"/><rect x="30" y="125" width="380" height="110" rx="8" stroke="#58f5a0"/><rect x="30" y="270" width="182" height="80" rx="8"/><rect x="228" y="270" width="182" height="80" rx="8"/><rect x="30" y="385" width="380" height="70" rx="8"/><rect x="30" y="485" width="380" height="60" rx="8"/></g>
+                            <g fill="#dcece2" font-family="Inter, sans-serif" font-size="15" text-anchor="middle">
+                                <text x="220" y="50">Tactic · HEL-TA14 Impact</text><text x="220" y="74" fill="#E9C46A" font-size="13">ATT&amp;CK TA0040 · SPARTA Impact</text>
+                                <text x="220" y="157" fill="#58f5a0">Technique · HEL-T072</text><text x="220" y="182">Thermal Runaway / Cooling Sabotage</text><text x="220" y="208" font-size="13" fill="#9DB8A6">Critical · example · detect · mitigate</text>
+                                <text x="121" y="302">Tags</text><text x="121" y="326" font-size="13" fill="#9DB8A6">THM · L5, L6 · all 5 envs</text>
+                                <text x="319" y="302">Countermeasures</text><text x="319" y="326" font-size="13" fill="#9DB8A6">HEL-M03 · HEL-M08</text>
+                                <text x="220" y="415">Your coverage status</text><text x="220" y="438" font-size="13" fill="#9DB8A6">Covered · Partial · Gap · Not assessed</text>
+                                <text x="220" y="521">Readiness score, exports, retest</text>
+                            </g>
+                            <g stroke="#58f5a0" stroke-width="2" marker-end="url(#anatomy-arrow)"><path d="M220 90V118"/><path d="M150 235V263"/><path d="M290 235V263"/><path d="M220 350V378"/><path d="M220 455V478"/></g>
+                        </svg>
+                        <figcaption class="diagram-caption">Figure 2: one technique, every dimension. Tags let you slice the matrix; countermeasures and your coverage status turn it into a plan.</figcaption>
+                    </figure>
+                    <p>Severity has an off-Earth meaning. <strong>Critical</strong> can lose the facility or spacecraft, or endanger crew. <strong>High</strong> can lose data, workloads or a whole subsystem with no on-site repair. <strong>Medium</strong> degrades service, leaks information or sets up a later Critical. HELIOS v1.0 has 18 Critical, 36 High and 24 Medium techniques.</p>
+
+                    <h2 id="tour">4. A five-minute tour</h2>
+                    <ol>
+                        <li><strong>Scan the swim lanes.</strong> The matrix opens with all 14 tactics as lanes, Reconnaissance to Impact. The coloured left edge of each card is its severity.</li>
+                        <li><strong>Select a lifecycle phase or component card.</strong> Selecting <em>L5 Operations</em> filters to 68 techniques; selecting it again clears the filter. Cards and dropdowns stay in sync.</li>
+                        <li><strong>Open a technique.</strong> The detail panel shows the description, a worked example, components, phases, ATT&amp;CK and SPARTA crosswalk, legacy ID, how to detect it, how to mitigate it, and its countermeasures.</li>
+                        <li><strong>Select a countermeasure in the panel.</strong> The matrix filters to every technique that countermeasure helps break — a fast way to see a defence's reach.</li>
+                        <li><strong>Switch to Heatmap.</strong> All 14 tactics appear side by side. Filters dim non-matching cells instead of hiding them, so you never lose context.</li>
+                        <li><strong>Set a coverage status.</strong> In the panel, mark the technique Covered, Partial or Gap and watch the readiness score update.</li>
+                        <li><strong>Copy the link.</strong> Both the panel and the filter bar can copy a URL that reproduces exactly what you see.</li>
+                    </ol>
+                    <p>Keyboard users can tab through every control; Escape closes the detail panel and returns focus to the card that opened it.</p>
+
+                    <h2 id="workflow">5. The HELIOS working loop</h2>
+                    <p>Every example in this guide is one pass through the same loop. You do not need all of it every time: a supplier review may stop at step 3; a board update may start at step 5.</p>
+                    <figure class="diagram-figure helios-diagram">
+                        <svg viewBox="0 0 440 640" role="img" aria-labelledby="loop-title loop-desc">
+                            <title id="loop-title">The HELIOS working loop</title>
+                            <desc id="loop-desc">Scope the mission, filter HELIOS to it, review techniques and chains, record coverage, prioritise by countermeasure leverage, exercise with a tabletop, export and assign work, then retest after change and return to scoping.</desc>
+                            <defs><marker id="loop-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#58f5a0"/></marker></defs>
+                            <g fill="#0a1710" stroke="#315b42">
+                                <rect x="40" y="15" width="360" height="56" rx="8"/><rect x="40" y="95" width="360" height="56" rx="8"/><rect x="40" y="175" width="360" height="56" rx="8"/><rect x="40" y="255" width="360" height="56" rx="8"/><rect x="40" y="335" width="360" height="56" rx="8"/><rect x="40" y="415" width="360" height="56" rx="8"/><rect x="40" y="495" width="360" height="56" rx="8"/><rect x="40" y="575" width="360" height="50" rx="8" stroke="#58f5a0"/>
+                            </g>
+                            <g fill="#dcece2" font-family="Inter, sans-serif" font-size="15" text-anchor="middle">
+                                <text x="220" y="48">1 · Scope: environment, components, phase</text>
+                                <text x="220" y="128">2 · Filter HELIOS and save the link</text>
+                                <text x="220" y="208">3 · Review techniques and attack chains</text>
+                                <text x="220" y="288">4 · Record Covered / Partial / Gap</text>
+                                <text x="220" y="368">5 · Prioritise by countermeasure leverage</text>
+                                <text x="220" y="448">6 · Exercise with a tabletop chain</text>
+                                <text x="220" y="528">7 · Export, assign owners, track</text>
+                                <text x="220" y="605" fill="#58f5a0">8 · Retest after every mission change</text>
+                            </g>
+                            <g stroke="#58f5a0" stroke-width="2" marker-end="url(#loop-arrow)"><path d="M220 71V88"/><path d="M220 151V168"/><path d="M220 231V248"/><path d="M220 311V328"/><path d="M220 391V408"/><path d="M220 471V488"/><path d="M220 551V568"/></g>
+                            <path d="M400 600 H425 V43 H408" fill="none" stroke="#58f5a0" stroke-width="1.5" stroke-dasharray="5 5" marker-end="url(#loop-arrow)"/>
+                        </svg>
+                        <figcaption class="diagram-caption">Figure 3: the loop. The dashed return line is the point: a threat model is current only until the next design change, software update or new tenant.</figcaption>
+                    </figure>
+
+                    <h2 id="example-thermal">6. Example 1: Threat-model a lunar facility's cooling</h2>
+                    <p><strong>Scenario.</strong> Your team is designing the thermal system for a lunar surface data centre. You want every way an attacker could interfere with heat rejection, before the design freezes.</p>
+                    <p><strong>Step 1 — scope with a link.</strong> Open <a href="../../helios.html?env=Lunar&amp;comp=THM"><code>helios.html?env=Lunar&amp;comp=THM</code></a>. HELIOS shows <strong>9 techniques</strong>, four of them Critical:</p>
+                    <div class="article-table-wrap" tabindex="0" role="region" aria-label="Lunar thermal techniques">
+                        <table class="article-table">
+                            <caption>Lunar surface × Thermal — HELIOS v1.0</caption>
+                            <thead><tr><th scope="col">ID</th><th scope="col">Technique</th><th scope="col">Severity</th><th scope="col">Countermeasures</th></tr></thead>
+                            <tbody>
+                                <tr><td>HEL-T003</td><td>Thermal &amp; Power Signature Fingerprinting</td><td>Medium</td><td>M08, M12</td></tr>
+                                <tr><td>HEL-T008</td><td>Counterfeit or Trojanised Hardware</td><td>Critical</td><td>M05</td></tr>
+                                <tr><td>HEL-T026</td><td>Thermal / Power Controller Logic Implant</td><td>Critical</td><td>M03, M08</td></tr>
+                                <tr><td>HEL-T034</td><td>Telemetry Spoofing &amp; Sensor Masking</td><td>Critical</td><td>M08</td></tr>
+                                <tr><td>HEL-T046</td><td>Thermal &amp; Power Load Mapping</td><td>Medium</td><td>M08, M12</td></tr>
+                                <tr><td>HEL-T055</td><td>Shared Power / Thermal Bus Abuse</td><td>High</td><td>M02</td></tr>
+                                <tr><td>HEL-T058</td><td>Thermal / RF Side-Channel Collection</td><td>Medium</td><td>M10, M11</td></tr>
+                                <tr><td>HEL-T064</td><td>Optical, Blink &amp; Thermal Modulation C2</td><td>Medium</td><td>M10</td></tr>
+                                <tr><td>HEL-T072</td><td>Thermal Runaway / Cooling Sabotage</td><td>Critical</td><td>M03, M08</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p><strong>Step 2 — read the most consequential entry.</strong> Open <a href="../../helios.html#HEL-T072">HEL-T072</a>. Its worked example: with flow telemetry spoofed (HEL-T034), a coolant pump is stopped at local noon on the lunar surface, and the facility thermal-trips before the ground's next contact. Notice that the example cites another technique — HELIOS entries are written to be read as connected attack steps, not isolated items.</p>
+                    <p><strong>Step 3 — turn entries into design requirements.</strong> Convert each Critical technique into a testable requirement your design review can accept or reject:</p>
+                    <pre><code class="language-text">REQ-THM-01 (HEL-T072, HEL-M03)
+  Thermal safety limits are enforced in non-networked logic or hardware.
+  Test: with the facility management network fully compromised in the
+  integration rig, commanded pump stop at maximum thermal load results
+  in automatic load-shed and safe-mode, not a thermal trip.
+
+REQ-THM-02 (HEL-T034, HEL-M08)
+  Coolant flow is measured by at least two independent sensor paths and
+  reconciled against electrical load (power in = heat out).
+  Test: freeze one flow sensor's reported value; disagreement triggers
+  local safe-mode within the agreed time, without ground contact.
+
+REQ-THM-03 (HEL-T026, HEL-M03/M08)
+  Controller setpoints are signed configuration, bounded by design-envelope
+  limits enforced below the network layer.
+  Test: an authenticated but out-of-envelope setpoint change is rejected
+  and logged as a security event.</code></pre>
+                    <p><strong>Step 4 — see how it fails as a chain.</strong> Scroll to <em>Chain B — Lunar night</em>. It reaches HEL-T072 through crew social engineering, a temporary network bridge, re-tasked rovers and spoofed telemetry. The chain names where it breaks: signed robot tasking with enforced keep-out zones, or independent thermal sensing with autonomous load-shed. Your REQ-THM-02 is exactly the second break point.</p>
+                    <p><strong>Step 5 — record and share.</strong> Mark the four Critical techniques as Gap until the requirements are verified, then paste the filtered link into your design-review ticket. Anyone who opens it sees the same nine techniques.</p>
+
+                    <h2 id="example-launch">7. Example 2: Launch and transit readiness review</h2>
+                    <p><strong>Scenario.</strong> A launch campaign starts in three months. Configuration is still settling and contact will be minimal. What must be true before the facility leaves the ground?</p>
+                    <p>Open <a href="../../helios.html?phase=L3"><code>helios.html?phase=L3</code></a>. HELIOS shows <strong>4 techniques</strong> possible during Launch &amp; Transit:</p>
+                    <ul>
+                        <li><strong>HEL-T004 Telemetry Eavesdropping &amp; Decoding</strong> (High) — is anything security-relevant in clear beacons?</li>
+                        <li><strong>HEL-T012 RF / Laser Link Spoofing &amp; Injection</strong> (Critical) — does the uplink reject unauthenticated frames from first contact?</li>
+                        <li><strong>HEL-T014 Exploited Telecommand Parser</strong> (Critical) — have the command and file-transfer parsers been fuzzed with flight-like inputs?</li>
+                        <li><strong>HEL-T017 Stowaway Device in Cargo or Payload</strong> (High) — have hosted payloads been isolated and their emissions verified?</li>
+                    </ul>
+                    <p>Four techniques is a small list, which is what makes it useful as a gate. Turn it into a launch-readiness checklist with an owner and evidence per line. Because the phase is short and largely uncontactable, anything not fixed before launch is likely to remain unfixed through commissioning.</p>
+                    <p>Repeat with <a href="../../helios.html?phase=L7"><code>?phase=L7</code></a> for decommissioning. Its 4 techniques — volatile-memory anti-forensics (HEL-T039), key extraction (HEL-T040), physical exfiltration via return cargo (HEL-T069), and compute and storage destruction (HEL-T074) — belong in the design review now, not at end of life. Key destruction that works with an unresponsive facility has to be designed in.</p>
+
+                    <h2 id="example-supply">8. Example 3: Turn a tactic into supplier questions</h2>
+                    <p><strong>Scenario.</strong> Procurement is choosing a compute-sled vendor and wants security questions that matter in space, not a generic questionnaire.</p>
+                    <p>Filter to the <em>Supply Chain &amp; Development</em> lane (search <a href="../../helios.html?q=HEL-TA02"><code>HEL-TA02</code></a>). Its six techniques, HEL-T006 to HEL-T011, map naturally to questions with evidence requests:</p>
+                    <div class="article-table-wrap" tabindex="0" role="region" aria-label="Supplier questions">
+                        <table class="article-table">
+                            <caption>Supplier questions derived from HEL-TA02</caption>
+                            <thead><tr><th scope="col">Technique</th><th scope="col">Question</th><th scope="col">Acceptable evidence</th></tr></thead>
+                            <tbody>
+                                <tr><td>HEL-T006 Compromised Flight or Server Firmware</td><td>How is BMC and controller firmware verified on the device, and can it be reflashed from a known-good image without trusting the installed one?</td><td>Signed-firmware design, measured-boot attestation sample, recovery procedure</td></tr>
+                                <tr><td>HEL-T007 Poisoned Golden Image / Update Package</td><td>Where are images signed, and is verification performed on the node before activation?</td><td>HSM-backed signing description, node-side verification test result</td></tr>
+                                <tr><td>HEL-T008 Counterfeit or Trojanised Hardware</td><td>Are space-grade parts bought through authorised channels? How are brokered lots sampled?</td><td>Trusted-parts list, lot sampling and chain-of-custody records</td></tr>
+                                <tr><td>HEL-T009 Build Pipeline &amp; SBOM Tampering</td><td>Is the SBOM generated from the built artefact? Are builds reproducible?</td><td>Artefact-derived SBOM, reproducible-build comparison</td></tr>
+                                <tr><td>HEL-T010 Poisoned AI Model or Training Data</td><td>Are models and datasets signed, and can a model override hard safety limits?</td><td>Model signing process, architecture showing interlocks below the model</td></tr>
+                                <tr><td>HEL-T011 Compromised Spares &amp; Servicing Kit</td><td>How are spares sealed, stored and attested before joining the live system?</td><td>Tamper-evidence procedure, post-install attestation step</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>The worked example in each HELIOS entry is useful in negotiation: it makes an abstract risk concrete without accusing anyone. A supplier who cannot answer HEL-T006's reflash question has told you something important regardless of their certifications.</p>
+
+                    <h2 id="example-mars">9. Example 4: Mars, delay and DTN</h2>
+                    <p><strong>Scenario.</strong> Your architecture team is planning a Martian surface node that relays through orbiters using delay-tolerant networking (DTN). Nobody on Earth can respond in real time.</p>
+                    <p>Start with a keyword. <a href="../../helios.html?q=dtn"><code>?q=dtn</code></a> searches names, descriptions, examples, detection and mitigation text, and returns <strong>7 techniques</strong>: HEL-T024, T033, T036, T039, T054, T062 and T068 — persistence in bundle queues, long-lived tokens, log destruction in store-and-forward buffers, volatile anti-forensics, bundle hopping, store-and-forward C2, and exfiltration via relay queues.</p>
+                    <p>Then broaden by environment and component: <a href="../../helios.html?env=Mars&amp;comp=NET&amp;sev=High"><code>?env=Mars&amp;comp=NET&amp;sev=High</code></a> shows <strong>12 High-severity networking techniques</strong> on Mars. Switch to the heatmap to see how they spread: across eight tactics, with pairs in Initial Access, Defense Evasion, Command &amp; Control and Exfiltration. That pattern tells you delay matters most to how an attacker hides, stays in contact and moves data.</p>
+                    <p>Two cross-checks are worth running:</p>
+                    <ul>
+                        <li><a href="../../helios.html?q=bpsec"><code>?q=bpsec</code></a> returns the three techniques where Bundle Protocol Security (BPsec) is the named mitigation: HEL-T054, T062 and T068.</li>
+                        <li><a href="../../helios.html?q=sdls"><code>?q=sdls</code></a> returns three where CCSDS Space Data Link Security is named: HEL-T004, T012 and T042.</li>
+                    </ul>
+                    <p>The design implication is the one HELIOS repeats throughout: <strong>detection that assumes a live connection fails at Mars delay</strong>. Requirements should cover on-board detection, tamper-evident logs that leave first, and autonomous safe-mode — countermeasure HEL-M07.</p>
+
+                    <h2 id="example-leverage">10. Example 5: Decide which defence to fund first</h2>
+                    <p><strong>Scenario.</strong> You have budget for one major engineering investment this year. Which defence breaks the most of the worst attack paths?</p>
+                    <p>Scroll to <em>Countermeasure leverage</em>. HELIOS ranks the 15 countermeasures by how many Critical techniques each addresses, then by total techniques. The top of the v1.0 table:</p>
+                    <figure class="diagram-figure helios-diagram">
+                        <svg viewBox="0 0 440 330" role="img" aria-labelledby="lev-title lev-desc">
+                            <title id="lev-title">Critical techniques addressed by the top six countermeasures</title>
+                            <desc id="lev-desc">HEL-M03 addresses 6 Critical techniques, HEL-M08 5, HEL-M01 3, HEL-M04 3, HEL-M02 2 and HEL-M06 2.</desc>
+                            <g font-family="Inter, sans-serif" font-size="13" fill="#dcece2">
+                                <text x="20" y="44">M03 Safety interlocks</text><rect x="190" y="30" width="210" height="20" rx="4" fill="#58f5a0"/><text x="408" y="45" fill="#58f5a0" font-family="JetBrains Mono, monospace">6</text>
+                                <text x="20" y="94">M08 Independent sensing</text><rect x="190" y="80" width="175" height="20" rx="4" fill="#58f5a0" opacity="0.85"/><text x="373" y="95" fill="#58f5a0" font-family="JetBrains Mono, monospace">5</text>
+                                <text x="20" y="144">M01 Command auth</text><rect x="190" y="130" width="105" height="20" rx="4" fill="#58f5a0" opacity="0.7"/><text x="303" y="145" fill="#58f5a0" font-family="JetBrains Mono, monospace">3</text>
+                                <text x="20" y="194">M04 Signed &amp; attested</text><rect x="190" y="180" width="105" height="20" rx="4" fill="#58f5a0" opacity="0.7"/><text x="303" y="195" fill="#58f5a0" font-family="JetBrains Mono, monospace">3</text>
+                                <text x="20" y="244">M02 Segmentation</text><rect x="190" y="230" width="70" height="20" rx="4" fill="#58f5a0" opacity="0.55"/><text x="268" y="245" fill="#58f5a0" font-family="JetBrains Mono, monospace">2</text>
+                                <text x="20" y="294">M06 Ground identity</text><rect x="190" y="280" width="70" height="20" rx="4" fill="#58f5a0" opacity="0.55"/><text x="268" y="295" fill="#58f5a0" font-family="JetBrains Mono, monospace">2</text>
+                            </g>
+                        </svg>
+                        <figcaption class="diagram-caption">Figure 4: Critical techniques addressed per countermeasure, top six of 15 in HELIOS v1.0. HEL-M02 has the widest total reach (13 techniques) but fewer Critical ones.</figcaption>
+                    </figure>
+                    <p>Select the <strong>HEL-M03 Independent Physical Safety Interlocks</strong> row, then set severity to Critical — or open <a href="../../helios.html?sev=Critical&amp;cm=HEL-M03"><code>?sev=Critical&amp;cm=HEL-M03</code></a>. Six Critical techniques appear: controller logic implants (HEL-T026), autonomy interlock bypass (T032), thermal runaway (T072), battery destruction (T073), orbital perturbation (T075), and airlock and habitat interface sabotage (T077). Every one is an attack that turns a software compromise into physical loss. A non-networked limit is the control that keeps software from being the last line of defence.</p>
+                    <p>Leverage is a starting point, not the answer. A countermeasure you already have scores no new value; one that is impractical for your platform cannot be bought. Combine leverage with your own coverage (Example 6) — the automation in Example 9 ranks countermeasures by the Critical gaps <em>you</em> still have open.</p>
+
+                    <h2 id="example-readiness">11. Example 6: Score your readiness</h2>
+                    <p><strong>Scenario.</strong> A lunar operator completes a first-pass assessment of the Critical techniques plus one High ground-identity technique.</p>
+                    <div class="article-table-wrap" tabindex="0" role="region" aria-label="Example assessment">
+                        <table class="article-table">
+                            <caption>Illustrative first-pass assessment</caption>
+                            <thead><tr><th scope="col">Status</th><th scope="col">Techniques</th></tr></thead>
+                            <tbody>
+                                <tr><td>Covered (6)</td><td>HEL-T006, T007, T012, T013, T018 (all Critical), T041 (High)</td></tr>
+                                <tr><td>Partial (5)</td><td>HEL-T014, T023, T029, T034, T050 (all Critical)</td></tr>
+                                <tr><td>Gap (6)</td><td>HEL-T026, T032, T040, T072, T073, T077 (all Critical)</td></tr>
+                                <tr><td>Not assessed (61)</td><td>Everything else</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>HELIOS reports <strong>16% weighted readiness, 17 of 78 assessed, and 13 Critical techniques not yet covered</strong>. Here is the arithmetic, so you can explain it to anyone who asks:</p>
+                    <pre><code class="language-text">Weights: Critical 3, High 2, Medium 1
+Total possible = 18×3 + 36×2 + 24×1 = 150
+
+Covered:  5 Critical × 3 × 1.0  = 15.0
+          1 High     × 2 × 1.0  =  2.0
+Partial:  5 Critical × 3 × 0.5  =  7.5
+Gap and not assessed            =  0.0
+                         Earned = 24.5
+
+Readiness = 24.5 / 150 = 16.3% → 16%</code></pre>
+                    <p>Two design choices are deliberate. Unassessed techniques count as uncovered, so the score cannot be inflated by assessing only what you are good at. And Partial earns half credit, so "we have a plan" is visibly different from "we have tested it". The 13 open Critical techniques comprise 6 Gap, 5 Partial and 2 never assessed (HEL-T008 and HEL-T075) — the last two are easy to miss without the list HELIOS shows under the score.</p>
+                    <p><strong>Save your work.</strong> Statuses live only in your browser's local storage and are never sent to PCS. Use <em>Export coverage (JSON)</em> to keep a copy or share it; a colleague uses <em>Import coverage</em> to load it. The file looks like this:</p>
+                    <pre><code class="language-json">{
+  "framework": "HELIOS",
+  "version": "1.0",
+  "exportedAt": "2026-12-07T00:00:00.000Z",
+  "coverage": {
+    "HEL-T012": "covered",
+    "HEL-T014": "partial",
+    "HEL-T072": "gap"
+  }
+}</code></pre>
+                    <p>Import accepts only HELIOS exports up to 1 MB, ignores unknown technique IDs and invalid statuses, and tells you how many were accepted. Importing replaces the browser's current statuses, so export first if you need both. <em>Export coverage (CSV)</em> produces one row per technique for spreadsheets and ticketing tools.</p>
+                    <div class="callout"><p><strong>Use the score for prioritisation, not assurance.</strong> It reflects what someone marked, not what was tested. Attach evidence to every Covered status in your own records, and treat the number as a conversation starter for risk owners rather than a certification.</p></div>
+
+                    <h2 id="example-tabletop">12. Example 7: Run a tabletop from an attack chain</h2>
+                    <p>HELIOS's four chains are ready-made tabletop scripts. Each step opens a technique with detection and mitigation guidance, and each chain names its break points. Here is a 90-minute exercise built on <strong>Chain D — Lockout: ransoming a facility nobody can visit</strong>.</p>
+                    <div class="article-table-wrap" tabindex="0" role="region" aria-label="Tabletop script">
+                        <table class="article-table">
+                            <caption>Tabletop script for Chain D</caption>
+                            <thead><tr><th scope="col">Inject</th><th scope="col">HELIOS step</th><th scope="col">Questions for the room</th></tr></thead>
+                            <tbody>
+                                <tr><td>T+0: SOC sees a successful login to the ops portal from an unusual ASN on a contractor account.</td><td>HEL-T041 Ground Operator Credential Harvesting</td><td>Does this account have MFA? Who can revoke it right now, and how long does that take?</td></tr>
+                                <tr><td>T+2h: The same identity starts a session on an operator workstation.</td><td>HEL-T013 Ground Station / Mission Ops Compromise</td><td>Which commands could this workstation send? Does the facility enforce an on-board allow-list regardless of ground trust?</td></tr>
+                                <tr><td>T+1d: A new "backup automation" API key appears in the control plane.</td><td>HEL-T025 Hidden Account in the Mission Control Plane</td><td>Would you notice? Is every key mapped to an owner and a ticket?</td></tr>
+                                <tr><td>T+5d: Operators restore from last night's snapshot after anomalies.</td><td>HEL-T028 Backup, Snapshot &amp; Golden-Image Poisoning</td><td>Is any recovery point anchored before the intrusion? Has a restore ever been tested against this case?</td></tr>
+                                <tr><td>T+6d: Ground systems are encrypted and on-board overrides are locked. A ransom note arrives.</td><td>HEL-T078 Ransom &amp; Coercive Denial of the Facility</td><td>Do you have an independent emergency command path? When was it last exercised? Who decides on payment?</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>Close by asking where the chain would have broken in <em>your</em> environment. HELIOS names two break points — phishing-resistant MFA with no exemptions at step 1, and a tested lifeboat command path at step 5. If the room cannot point to evidence for either, record HEL-T041 and HEL-T078 as Gap and assign owners before the session ends.</p>
+                    <p>For a hardware-and-physics exercise, use Chain A (the two-year orbital takeover). For crewed facilities, use Chain B. For data-loss scenarios without physical damage, use Chain C on Mars.</p>
+
+                    <h2 id="example-soc">13. Example 8: Route findings to your SOC with the crosswalk</h2>
+                    <p>Most security operations teams already organise detections by MITRE ATT&amp;CK. The HELIOS crosswalk maps each tactic to its closest ATT&amp;CK Enterprise tactic and, where one exists, the closest SPARTA tactic, so findings can land in existing queues without a new taxonomy.</p>
+                    <div class="article-table-wrap" tabindex="0" role="region" aria-label="Crosswalk examples">
+                        <table class="article-table">
+                            <caption>Selected crosswalk rows (PCS mapping)</caption>
+                            <thead><tr><th scope="col">HELIOS tactic</th><th scope="col">ATT&amp;CK</th><th scope="col">SPARTA</th><th scope="col">Example routing</th></tr></thead>
+                            <tbody>
+                                <tr><td>HEL-TA03 Initial Access</td><td>TA0001</td><td>Initial Access</td><td>HEL-T013 alerts join existing ground IT initial-access detections</td></tr>
+                                <tr><td>HEL-TA02 Supply Chain &amp; Development</td><td>TA0042 Resource Development</td><td>Resource Development</td><td>Closest fit only: route to supply-chain risk, not the SOC</td></tr>
+                                <tr><td>HEL-TA08 Credential Access</td><td>TA0006</td><td>No direct equivalent</td><td>HEL-T041 maps cleanly to identity detections</td></tr>
+                                <tr><td>HEL-TA14 Impact</td><td>TA0040</td><td>Impact</td><td>HEL-T072/T073 need on-board detection; ground SOC receives delayed evidence</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>Two cautions. First, these are PCS's closest-tactic mappings, not endorsed by MITRE or The Aerospace Corporation, and they are tactic-level only — verify technique equivalence case by case. Second, a crosswalk does not make a ground SOC able to detect a space-segment attack in time. Many HELIOS Impact techniques complete between contacts; the crosswalk tells you where the evidence belongs once it arrives.</p>
+
+                    <h2 id="example-automation">14. Example 9: Automate with the exports</h2>
+                    <p>The page offers four downloads, all generated in your browser:</p>
+                    <ul>
+                        <li><strong>Framework JSON</strong> (<code>helios-v1.0.json</code>) — tactics, techniques, components, phases, environments, countermeasures, chains and crosswalks.</li>
+                        <li><strong>Techniques CSV</strong> (<code>helios-v1.0-techniques.csv</code>) — one row per technique, ready for spreadsheets or import into a GRC tool.</li>
+                        <li><strong>Coverage JSON and CSV</strong> (<code>helios-coverage-YYYY-MM-DD.*</code>) — your assessment.</li>
+                    </ul>
+                    <p>This dependency-free Node.js script (Node 18 or newer) combines the framework and a coverage export to compute the same readiness score as the page, then ranks countermeasures by the Critical gaps <em>you</em> still have open:</p>
+                    <pre><code class="language-javascript">// helios-gap-report.mjs
+import { readFileSync } from "node:fs";
+
+const [frameworkPath, coveragePath] = process.argv.slice(2);
+const framework = JSON.parse(readFileSync(frameworkPath, "utf8"));
+const { framework: name, coverage } = JSON.parse(readFileSync(coveragePath, "utf8"));
+if (name !== "HELIOS") throw new Error("Not a HELIOS coverage export");
+
+const weight = { Critical: 3, High: 2, Medium: 1 };
+const credit = { covered: 1, partial: 0.5 };
+let earned = 0;
+let possible = 0;
+const criticalGaps = [];
+
+for (const t of framework.techniques) {
+  const status = coverage[t.id] ?? "unassessed";
+  possible += weight[t.severity];
+  earned += weight[t.severity] * (credit[status] ?? 0);
+  if (t.severity === "Critical" &amp;&amp; status !== "covered") criticalGaps.push({ ...t, status });
+}
+
+console.log(`Weighted readiness: ${Math.round((100 * earned) / possible)}%`);
+console.log(`Critical techniques not covered: ${criticalGaps.length}`);
+
+const names = Object.fromEntries(framework.countermeasures.map((m) =&gt; [m.id, m.name]));
+const leverage = new Map();
+for (const t of criticalGaps) {
+  for (const id of t.countermeasures) leverage.set(id, (leverage.get(id) ?? 0) + 1);
+}
+console.log("Countermeasures that address the most open Critical gaps:");
+for (const [id, count] of [...leverage].sort((a, b) =&gt; b[1] - a[1] || a[0].localeCompare(b[0]))) {
+  console.log(`  ${id}  ${names[id]}: ${count}`);
+}</code></pre>
+                    <pre><code class="language-powershell">node .\helios-gap-report.mjs .\helios-v1.0.json .\helios-coverage-2026-12-07.json</code></pre>
+                    <p>Run against the Example 6 assessment, it prints:</p>
+                    <pre><code class="language-text">Weighted readiness: 16%
+Critical techniques not covered: 13
+Countermeasures that address the most open Critical gaps:
+  HEL-M03  Independent Physical Safety Interlocks: 6
+  HEL-M08  Independent Sensing &amp; Physics Plausibility: 5
+  HEL-M02  Bus/Payload Segmentation &amp; Hardware Gateways: 2
+  HEL-M01  Authenticated Command &amp; Link Integrity: 1
+  HEL-M04  Signed &amp; Attested Code, Firmware, Images and Models: 1
+  HEL-M05  Supply-Chain &amp; Parts Assurance: 1
+  HEL-M06  Ground-Segment Hardening &amp; Identity: 1
+  HEL-M09  Hardware Key Custody &amp; Per-Node Keys: 1
+  HEL-M13  Robotics &amp; Autonomy Governance: 1
+  HEL-M14  Resilient Recovery &amp; Lifeboat Commanding: 1</code></pre>
+                    <p>That output is the investment case for this operator: physical interlocks and independent sensing address 11 of the 13 open Critical gaps between them, because the operator's existing strengths are in command authentication and ground identity. Run it monthly and keep the outputs to show the trend.</p>
+                    <p>If you prefer spreadsheets, PowerShell can summarise the coverage CSV directly:</p>
+                    <pre><code class="language-powershell">Import-Csv .\helios-coverage-2026-12-07.csv |
+  Where-Object { $_.severity -eq 'Critical' -and $_.status -ne 'Covered' } |
+  Group-Object status | Select-Object Name, Count</code></pre>
+                    <pre><code class="language-text">Name         Count
+----         -----
+Gap              6
+Not assessed     2
+Partial          5</code></pre>
+                    <p>CSV exports prefix any cell beginning with <code>=</code>, <code>+</code>, <code>-</code> or <code>@</code> with an apostrophe, so text from the framework cannot be interpreted as a spreadsheet formula.</p>
+
+                    <h2 id="links">15. Deep-link cookbook</h2>
+                    <p>Every filter is stored in the URL, and every technique has its own anchor. Paste these into tickets, reports, slide decks or chat.</p>
+                    <div class="article-table-wrap" tabindex="0" role="region" aria-label="Deep-link examples">
+                        <table class="article-table">
+                            <caption>Verified links for HELIOS v1.0</caption>
+                            <thead><tr><th scope="col">Purpose</th><th scope="col">Link</th><th scope="col">Result</th></tr></thead>
+                            <tbody>
+                                <tr><td>Open one technique</td><td><a href="../../helios.html#HEL-T012"><code>helios.html#HEL-T012</code></a></td><td>Detail panel for RF / Laser Link Spoofing &amp; Injection</td></tr>
+                                <tr><td>Lunar thermal scope</td><td><a href="../../helios.html?env=Lunar&amp;comp=THM"><code>?env=Lunar&amp;comp=THM</code></a></td><td>9 techniques</td></tr>
+                                <tr><td>Launch gate</td><td><a href="../../helios.html?phase=L3"><code>?phase=L3</code></a></td><td>4 techniques</td></tr>
+                                <tr><td>Decommissioning review</td><td><a href="../../helios.html?phase=L7"><code>?phase=L7</code></a></td><td>4 techniques</td></tr>
+                                <tr><td>Critical ground-segment risks</td><td><a href="../../helios.html?comp=GND&amp;sev=Critical"><code>?comp=GND&amp;sev=Critical</code></a></td><td>HEL-T013 and HEL-T050</td></tr>
+                                <tr><td>What interlocks protect</td><td><a href="../../helios.html?sev=Critical&amp;cm=HEL-M03"><code>?sev=Critical&amp;cm=HEL-M03</code></a></td><td>6 Critical techniques</td></tr>
+                                <tr><td>Delay-tolerant networking</td><td><a href="../../helios.html?q=dtn"><code>?q=dtn</code></a></td><td>7 techniques</td></tr>
+                                <tr><td>Coverage heatmap</td><td><a href="../../helios.html?view=heatmap&amp;colour=coverage"><code>?view=heatmap&amp;colour=coverage</code></a></td><td>Whole matrix coloured by your statuses</td></tr>
+                                <tr><td>Filtered view with a technique open</td><td><a href="../../helios.html?sev=High&amp;phase=L3#HEL-T012"><code>?sev=High&amp;phase=L3#HEL-T012</code></a></td><td>Two High L3 techniques, HEL-T012 open</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>Parameters are <code>q</code> (search), <code>env</code>, <code>sev</code>, <code>phase</code>, <code>comp</code>, <code>cm</code>, <code>view</code> (<code>lanes</code> or <code>heatmap</code>) and <code>colour</code> (<code>severity</code> or <code>coverage</code>). Unknown values are ignored rather than applied, so a mistyped link shows the full matrix instead of an empty one. Coverage statuses are never put in the URL; links share a view, not your assessment.</p>
+
+                    <h2 id="practice">16. Good practice and limitations</h2>
+                    <ul>
+                        <li><strong>Scope before you filter.</strong> Write down the environment, components and phases in scope first. Filtering without a scope tends to drift toward the most interesting techniques rather than the most relevant.</li>
+                        <li><strong>Record why, not just what.</strong> HELIOS stores a status, not your reasoning or evidence. Keep evidence in your own system and reference HELIOS IDs.</li>
+                        <li><strong>Cite the version.</strong> IDs and mappings may change between versions. Each technique also carries its legacy <code>SDC-</code> ID from the original PCS draft for traceability.</li>
+                        <li><strong>Challenge the severities.</strong> A Medium technique in a generic facility may be Critical in yours — for example, side-channel collection where you host competing tenants. Record your own rating alongside HELIOS's.</li>
+                        <li><strong>Do not treat the matrix as complete.</strong> HELIOS is reasoned, not observed. Add mission-specific techniques to your own register and tell us about them.</li>
+                        <li><strong>Keep the assessment private.</strong> A coverage export is a map of your weaknesses. Handle it like a penetration test report.</li>
+                        <li><strong>Understand browser storage.</strong> Clearing site data, private browsing, or a different browser means a different (empty) assessment. If storage is blocked, HELIOS warns you to export before leaving.</li>
+                    </ul>
+
+                    <h2 id="psc">17. How PCS can help</h2>
+                    <p>HELIOS is free to use. If you want help applying it, PCS can run a scoped engagement around your mission: mapping your actual architecture to HELIOS components, facilitating the coverage assessment with evidence, building tabletop exercises from the attack chains, testing the ground segment and integration rigs that command your facility, and producing a prioritised, retestable roadmap. Explore our <a href="../services.html#offensive">offensive security</a>, <a href="../services.html#defensive">defensive security</a> and <a href="../services.html#training">training</a> services, or <a href="../contact.html">request a HELIOS assessment</a>.</p>
+
+                    <h2 id="upload">18. GitHub upload checklist</h2>
+                    <p>This guide is a static article. Upload these files to the website repository, preserving their paths:</p>
+                    <ul>
+                        <li><code>pages/blog/how-to-use-helios-space-data-centre-threat-framework.html</code> — this guide</li>
+                        <li><code>assets/js/helios.js</code> — search now includes detection and mitigation text, so the SDLS and BPsec examples work</li>
+                        <li><code>helios.html</code> — script version bumped so browsers load the updated search</li>
+                        <li><code>assets/css/blog.css</code> — diagram styles for this guide</li>
+                        <li><code>pages/resources.html</code> — blog card for this guide</li>
+                        <li><code>pages/authors/viral-maniar.html</code> — published-research entry</li>
+                        <li><code>feed.xml</code>, <code>sitemap.xml</code>, <code>llms.txt</code> — discovery indexes</li>
+                    </ul>
+                    <p>If HELIOS itself is not yet live, also upload <code>assets/css/helios.css</code> and <code>assets/js/helios-data.js</code>. The diagrams in this article are inline SVG, so there are no image files.</p>
+
+                    <h2 id="references">References</h2>
+                    <ol class="article-sources">
+                        <li><a href="../../helios.html">HELIOS — High-orbit, Extraterrestrial &amp; Lunar Infrastructure Offensive Security matrix</a>, Preemptive Cyber Security, v1.0, 7 December 2026.</li>
+                        <li><a href="https://research.google/blog/exploring-a-space-based-scalable-ai-infrastructure-system-design/" target="_blank" rel="noopener noreferrer">Google Research: Exploring a space-based, scalable AI infrastructure system design (Project Suncatcher)</a>, 4 November 2025.</li>
+                        <li><a href="https://blogs.nvidia.com/blog/starcloud/" target="_blank" rel="noopener noreferrer">NVIDIA: Starcloud and the first data-centre-class GPU in space</a>.</li>
+                        <li><a href="https://www.axiomspace.com/orbital-data-center" target="_blank" rel="noopener noreferrer">Axiom Space: Orbital Data Centers</a>.</li>
+                        <li><a href="https://lonestar.space/" target="_blank" rel="noopener noreferrer">Lonestar: space-based data storage and StarVault</a>. Market sources accessed 7 December 2026; capability statements are the companies' own.</li>
+                        <li><a href="https://attack.mitre.org/tactics/enterprise/" target="_blank" rel="noopener noreferrer">MITRE ATT&amp;CK Enterprise tactics</a> — source of the tactic identifiers used in the HELIOS crosswalk.</li>
+                        <li><a href="https://sparta.aerospace.org/" target="_blank" rel="noopener noreferrer">SPARTA — Space Attack Research and Tactic Analysis</a>, The Aerospace Corporation.</li>
+                        <li><a href="https://public.ccsds.org/Pubs/355x0b2.pdf" target="_blank" rel="noopener noreferrer">CCSDS 355.0-B — Space Data Link Security Protocol</a>.</li>
+                        <li><a href="https://www.rfc-editor.org/rfc/rfc9171" target="_blank" rel="noopener noreferrer">RFC 9171 — Bundle Protocol Version 7</a> and <a href="https://www.rfc-editor.org/rfc/rfc9172" target="_blank" rel="noopener noreferrer">RFC 9172 — Bundle Protocol Security (BPSec)</a>.</li>
+                    </ol>
+
+                    <h2>Start with one filter</h2>
+                    <p>You do not need a programme to begin. Pick the component you are most worried about, filter HELIOS to it, read the Critical entries, and write one testable requirement. Then copy the link and send it to the person who owns that system. That single conversation is the first pass through the loop — and the point at which a matrix becomes a defence.</p>
+                </div>
+            </div>
+        </article>
+    </main>
+    <footer class="footer">
+        <div class="container"><div class="footer-bottom"><p>&copy; 2026 Preemptive Cyber Security</p><ul class="footer-links"><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li><li><a href="../contact.html">Contact</a></li><li data-psc-footer-rss><a href="../../feed.xml" type="application/rss+xml">RSS</a></li></ul></div></div>
+    </footer>
+    <script src="../../assets/js/main.js"></script>
+</body>
+</html>
