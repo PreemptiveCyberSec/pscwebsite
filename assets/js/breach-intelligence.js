@@ -296,6 +296,31 @@
         return cell;
     }
 
+    function safeSourceUrl(value) {
+        try {
+            const url = new URL(value);
+            return url.protocol === "https:" && !url.hostname.endsWith(".onion") ? url : null;
+        } catch {
+            return null;
+        }
+    }
+
+    function createSummaryCell(record) {
+        const cell = createCell(record.summary);
+        const url = record.sourceUrl ? safeSourceUrl(record.sourceUrl) : null;
+        if (url) {
+            const link = document.createElement("a");
+            link.className = "ci-source-link";
+            link.href = url.href;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = `${url.hostname.replace(/^www\./, "")} ↗`;
+            link.setAttribute("aria-label", `Source for ${record.organisation}: ${url.hostname} (opens in a new tab)`);
+            cell.append(link);
+        }
+        return cell;
+    }
+
     function renderRows() {
         const matching = filteredRecords();
         const pageCount = Math.max(1, Math.ceil(matching.length / pageSize));
@@ -311,7 +336,7 @@
                 createCell(record.location),
                 createCell(record.organisation),
                 createCell(record.industry),
-                createCell(record.summary),
+                createSummaryCell(record),
             );
 
             const statusCell = document.createElement("td");
