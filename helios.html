@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HELIOS — Space Data Centre Threat Framework | Preemptive Cyber Security</title>
+    <meta name="description" content="HELIOS maps 78 attack techniques across 14 tactics for orbital, lunar, Martian and deep-space data centres, with ATT&amp;CK and SPARTA crosswalks, 15 countermeasures, and a coverage self-assessment.">
+    <meta name="theme-color" content="#030806">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <link rel="canonical" href="https://preemptivecybersec.com/helios.html">
+    <link rel="alternate" type="application/rss+xml" title="PSC Security Research" href="https://preemptivecybersec.com/feed.xml">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="HELIOS — Every way a space data centre can be attacked, in one matrix">
+    <meta property="og:description" content="78 techniques, 14 tactics, 15 countermeasures and 4 attack chains for off-Earth compute. Explore the matrix, self-assess your coverage, and export the open dataset.">
+    <meta property="og:url" content="https://preemptivecybersec.com/helios.html">
+    <meta property="og:site_name" content="Preemptive Cyber Security">
+    <meta property="og:image" content="https://preemptivecybersec.com/assets/images/social/preemptive-cyber-security.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Preemptive Cyber Security — Know the Unknown">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="HELIOS — Every way a space data centre can be attacked, in one matrix">
+    <meta name="twitter:description" content="78 techniques, 14 tactics, 15 countermeasures and 4 attack chains for off-Earth compute, from PCS.">
+    <meta name="twitter:image" content="https://preemptivecybersec.com/assets/images/social/preemptive-cyber-security.png">
+    <meta name="twitter:image:alt" content="Preemptive Cyber Security — Know the Unknown">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://api.fontshare.com">
+    <link href="https://api.fontshare.com/v2/css?f[]=sentient@400,500,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/animations.css">
+    <link rel="stylesheet" href="assets/css/helios.css?v=20261207">
+    <script type="application/ld+json" data-psc-structured-data>
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebPage",
+                "@id": "https://preemptivecybersec.com/helios.html#webpage",
+                "url": "https://preemptivecybersec.com/helios.html",
+                "name": "HELIOS — High-orbit, Extraterrestrial & Lunar Infrastructure Offensive Security matrix",
+                "description": "A MITRE ATT&CK-style threat framework for orbital, lunar, Martian and deep-space data centres, with 78 techniques, 14 tactics, 15 countermeasures and four worked attack chains.",
+                "inLanguage": "en",
+                "datePublished": "2026-12-07",
+                "author": {
+                    "@type": "Person",
+                    "@id": "https://preemptivecybersec.com/pages/authors/viral-maniar.html#person",
+                    "name": "Viral Maniar",
+                    "url": "https://preemptivecybersec.com/pages/authors/viral-maniar.html"
+                },
+                "publisher": {"@id": "https://preemptivecybersec.com/#organization"}
+            },
+            {
+                "@type": "BreadcrumbList",
+                "@id": "https://preemptivecybersec.com/helios.html#breadcrumb",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://preemptivecybersec.com/"},
+                    {"@type": "ListItem", "position": 2, "name": "Resources", "item": "https://preemptivecybersec.com/pages/resources.html"},
+                    {"@type": "ListItem", "position": 3, "name": "HELIOS", "item": "https://preemptivecybersec.com/helios.html"}
+                ]
+            }
+        ]
+    }
+    </script>
+</head>
+<body class="helios-page">
+    <nav class="navbar" aria-label="Main navigation">
+        <div class="container">
+            <div class="nav-wrapper">
+                <a href="index.html" class="logo" aria-label="Preemptive Cyber Security home">
+                        <span class="logo-mark"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="21.5" stroke-width="1.5"/><g stroke-width="1"><ellipse cx="24" cy="24" rx="19" ry="7.5"/><ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(30 24 24)"/><ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(90 24 24)"/><ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(120 24 24)"/><ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(150 24 24)"/></g><circle cx="24" cy="24" r="2.8" fill="currentColor" stroke="none"/></svg></span>
+                        <span class="logo-word">
+                            <span class="logo-name">Preemptive <em>Cyber Security</em></span>
+                            <span class="logo-tag">Know the Unknown</span>
+                        </span>
+                    </a>
+                <button class="hamburger" id="hamburger" type="button" aria-label="Menu" aria-controls="nav-menu" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <ul class="nav-menu" id="nav-menu">
+                    <li><a href="pages/services.html">Services</a></li>
+                    <li><a href="pages/about.html">About</a></li>
+                    <li><a href="pages/team.html">Team</a></li>
+                    <li class="nav-dropdown">
+                        <a href="pages/resources.html" class="nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Resources<svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+                        <ul class="nav-dropdown-menu">
+                            <li><a href="pages/resources.html#blog">Blog</a></li>
+                            <li><a href="pages/resources.html#tools">Tools</a></li>
+                            <li><a href="pages/resources.html#talks">Talks &amp; Presentations</a></li>
+                            <li><a href="easm.html">EASM</a></li>
+                            <li><a href="skillscan.html">SkillScan</a></li>
+                            <li><a href="CI.html">Breach Intelligence</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="llms.txt">llms.txt</a></li>
+                    <li><a href="pages/careers.html">Careers</a></li>
+                    <li class="nav-cta"><a href="pages/contact.html">Get in touch</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <main class="helios-shell">
+        <div class="container">
+            <nav class="helios-breadcrumbs" aria-label="Breadcrumb">
+                <ol><li><a href="index.html">Home</a></li><li><a href="pages/resources.html#tools">Resources</a></li><li aria-current="page">HELIOS</li></ol>
+            </nav>
+
+            <header class="hx-hero">
+                <div>
+                    <span class="eyebrow">PCS Research // Space infrastructure threat framework</span>
+                    <h1><span class="gradient-text">HELIOS</span></h1>
+                    <p class="hx-expansion">High-orbit, Extraterrestrial &amp; Lunar Infrastructure Offensive Security matrix</p>
+                    <p class="hx-lede">A data centre in orbit or on another world is still servers, storage, power and cooling — but every layer sits on a spacecraft or a surface station. It is commanded over <strong>delay-tolerant, interceptable links</strong>, runs with <strong>no thermal or power margin to waste</strong>, and <strong>cannot be physically reached</strong> when something goes wrong. HELIOS maps how it can be attacked — and which defences break the most attack paths.</p>
+                    <div class="hx-envs" aria-label="Environments covered">
+                        <span class="hx-pill">LEO Orbital</span><span class="hx-pill">GEO / Cislunar</span><span class="hx-pill">Lunar Surface</span><span class="hx-pill">Martian Surface</span><span class="hx-pill">Deep Space / Lagrange</span>
+                    </div>
+                    <div class="hx-actions">
+                        <a class="hx-btn primary" href="#matrix">Explore the matrix</a>
+                        <a class="hx-btn" href="#readiness">Self-assess coverage</a>
+                        <button class="hx-btn" type="button" id="hxHeroDownload">Download dataset (JSON)</button>
+                    </div>
+                </div>
+                <div class="hx-stats" aria-label="Framework coverage">
+                    <div class="hx-stat"><strong>14</strong><span>Tactics</span></div>
+                    <div class="hx-stat"><strong id="hxStatTechniques">78</strong><span>Techniques</span></div>
+                    <div class="hx-stat"><strong id="hxStatCritical">18</strong><span>Critical techniques</span></div>
+                    <div class="hx-stat"><strong id="hxStatCm">15</strong><span>Countermeasures</span></div>
+                    <div class="hx-stat"><strong>10</strong><span>Components</span></div>
+                    <div class="hx-stat"><strong>7</strong><span>Lifecycle phases</span></div>
+                    <div class="hx-stat"><strong>5</strong><span>Environments</span></div>
+                    <div class="hx-stat"><strong id="hxStatChains">4</strong><span>Attack chains</span></div>
+                    <div class="hx-version">HELIOS v1.0 · Published 7 December 2026 · By <a href="pages/authors/viral-maniar.html">Viral Maniar</a>, PCS</div>
+                </div>
+            </header>
+
+            <section class="hx-section" aria-labelledby="whats-new">
+                <div class="hx-head"><div><span class="hx-kicker">Why HELIOS</span><h2 id="whats-new">A threat matrix you can act on, not just read</h2><p>HELIOS extends our original space data-centre threat model into a defender's working tool. Six improvements make it usable in threat modelling, procurement reviews and tabletop exercises.</p></div></div>
+                <div class="hx-grid-3">
+                    <article class="hx-panel"><span class="hx-num">01 · Crosswalked</span><h3>Speaks ATT&amp;CK and SPARTA</h3><p>Every tactic maps to its closest MITRE ATT&amp;CK Enterprise tactic and, where one exists, the closest Aerospace SPARTA tactic — so findings travel into existing SOC and space-security programmes.</p></article>
+                    <article class="hx-panel"><span class="hx-num">02 · Defensive layer</span><h3>15 countermeasures, ranked by leverage</h3><p>Each technique links to HELIOS countermeasures. The leverage table shows which single investments break the most Critical attack paths.</p></article>
+                    <article class="hx-panel"><span class="hx-num">03 · Self-assessment</span><h3>Score your readiness</h3><p>Mark each technique Covered, Partial or Gap. HELIOS weights by severity, highlights uncovered Critical techniques, and exports results as JSON or CSV.</p></article>
+                    <article class="hx-panel"><span class="hx-num">04 · Navigator heatmap</span><h3>See the whole matrix at once</h3><p>Switch to a 14-column heatmap coloured by severity or by your coverage. Filters dim rather than hide, so gaps stay in context.</p></article>
+                    <article class="hx-panel"><span class="hx-num">05 · Shareable</span><h3>Link to any technique or view</h3><p>Every technique has a permanent anchor, and filters are kept in the URL. Paste a precise view into a ticket, report or chat.</p></article>
+                    <article class="hx-panel"><span class="hx-num">06 · Open data</span><h3>Export the full framework</h3><p>Download all techniques, tactics, crosswalks, countermeasures and chains as JSON or CSV for your own tooling. Legacy IDs are preserved for traceability.</p></article>
+                </div>
+            </section>
+
+            <section class="hx-section" aria-labelledby="how-to-read">
+                <div class="hx-head"><div><span class="hx-kicker">Start here</span><h2 id="how-to-read">How to read HELIOS</h2></div></div>
+                <div class="hx-grid-3">
+                    <article class="hx-panel"><span class="hx-num">Tactics are swim lanes</span><h3>Top to bottom is the attack</h3><p>Each of the 14 lanes is one stage of an intrusion, from Reconnaissance to Impact. Real attacks touch several lanes. Open any technique for a worked example, detection idea, mitigation and countermeasures.</p></article>
+                    <article class="hx-panel"><span class="hx-num">Tagged twice</span><h3>Component × lifecycle phase</h3><p>Space systems fail at seams terrestrial frameworks miss: a technique may only be possible during Launch &amp; Transit, or only against the thermal or TT&amp;C component. Slice the matrix to the system — and the moment — you defend.</p></article>
+                    <article class="hx-panel"><span class="hx-num">Off-Earth severity</span><h3>Critical means the facility or crew</h3><p><strong>Critical</strong> can lose the facility, the spacecraft or endanger crew. <strong>High</strong> can lose data, workloads or a subsystem with no on-site repair. <strong>Medium</strong> degrades service, leaks information or sets up a later Critical.</p></article>
+                </div>
+            </section>
+
+            <section class="hx-section" aria-labelledby="phases-heading">
+                <div class="hx-head"><div><span class="hx-kicker">Lifecycle phases — select to filter</span><h2 id="phases-heading">Attacks land at every phase of the mission</h2><p>A space data centre is attackable years before launch and long after its last customer. Decommissioning is a phase, not an afterthought.</p></div></div>
+                <div class="hx-phases" id="hxPhases"></div>
+            </section>
+
+            <section class="hx-section" aria-labelledby="components-heading">
+                <div class="hx-head"><div><span class="hx-kicker">Component attack surface — select to filter</span><h2 id="components-heading">Not just compute</h2><p>Power, thermal and pointing are cyber targets off-Earth: stop the radiators and the servers cook; starve the batteries and the facility dies every eclipse.</p></div></div>
+                <div class="hx-comps" id="hxComps"></div>
+            </section>
+        </div>
+
+        <div class="hx-controls" id="matrix">
+            <div class="container">
+                <div class="hx-controls-row">
+                    <label class="visually-hidden" for="hxSearch">Search techniques</label>
+                    <input class="hx-input" id="hxSearch" type="search" placeholder="Search IDs, names, components, countermeasures… e.g. thermal, DTN, SDLS" maxlength="120" autocomplete="off">
+                    <label class="visually-hidden" for="hxEnvSelect">Environment</label>
+                    <select class="hx-select" id="hxEnvSelect"></select>
+                    <label class="visually-hidden" for="hxSevSelect">Severity</label>
+                    <select class="hx-select" id="hxSevSelect"><option value="">All severities</option><option>Critical</option><option>High</option><option>Medium</option></select>
+                    <label class="visually-hidden" for="hxPhaseSelect">Lifecycle phase</label>
+                    <select class="hx-select" id="hxPhaseSelect"></select>
+                    <label class="visually-hidden" for="hxCompSelect">Component</label>
+                    <select class="hx-select" id="hxCompSelect"></select>
+                    <label class="visually-hidden" for="hxCmSelect">Countermeasure</label>
+                    <select class="hx-select" id="hxCmSelect"></select>
+                </div>
+                <div class="hx-controls-row">
+                    <span class="hx-toggle-label">View</span>
+                    <div class="hx-toggle" role="group" aria-label="Matrix view"><button class="hx-btn" type="button" data-view="lanes" aria-pressed="true">Swim lanes</button><button class="hx-btn" type="button" data-view="heatmap" aria-pressed="false">Heatmap</button></div>
+                    <div class="hx-toggle" id="hxColourToggle" role="group" aria-label="Heatmap colouring" hidden><button class="hx-btn" type="button" data-colour="severity" aria-pressed="true">By severity</button><button class="hx-btn" type="button" data-colour="coverage" aria-pressed="false">By coverage</button></div>
+                    <button class="hx-btn" type="button" id="hxReset">Reset filters</button>
+                    <button class="hx-btn" type="button" id="hxShareView">Copy link to this view</button>
+                </div>
+                <div class="hx-result" id="hxResult" aria-live="polite"></div>
+            </div>
+        </div>
+
+        <div class="container">
+            <section class="hx-section" aria-labelledby="matrix-heading" style="padding-top:28px">
+                <div class="hx-head"><div><span class="hx-kicker">The matrix</span><h2 id="matrix-heading">14 tactics · 78 techniques</h2><p>Select any technique to open its full entry, set your coverage, and link it to others.</p></div><div class="hx-legend" id="hxLegend" hidden></div></div>
+                <div id="hxLanes"></div>
+                <div class="hx-heatmap-wrap" id="hxHeatmapWrap" tabindex="0" role="region" aria-label="HELIOS heatmap, scroll horizontally" hidden><div class="hx-heatmap" id="hxHeatmap"></div></div>
+                <div class="hx-empty" id="hxEmpty" hidden>No techniques match those filters. Clear the search or choose a broader filter.</div>
+            </section>
+
+            <section class="hx-section" id="readiness" aria-labelledby="readiness-heading">
+                <div class="hx-head"><div><span class="hx-kicker">Self-assessment</span><h2 id="readiness-heading">How ready is your mission?</h2><p>Open any technique and mark it Covered, Partial or Gap. The readiness score weights Critical ×3, High ×2 and Medium ×1; Partial earns half credit and unassessed techniques count as uncovered.</p></div></div>
+                <div class="hx-readiness">
+                    <div class="hx-panel hx-score">
+                        <span>Weighted readiness</span>
+                        <strong id="hxScore">0%</strong>
+                        <div class="hx-bar" id="hxBar" aria-hidden="true"></div>
+                        <span id="hxAssessed">0 of 78 assessed</span>
+                    </div>
+                    <div class="hx-panel">
+                        <div class="hx-cov-counts" id="hxCovCounts"></div>
+                        <h3 id="hxGapTitle">Critical techniques not yet covered</h3>
+                        <ul class="hx-gaps" id="hxGaps"></ul>
+                        <div class="hx-actions">
+                            <button class="hx-btn" type="button" id="hxCovExport">Export coverage (JSON)</button>
+                            <button class="hx-btn" type="button" id="hxCovExportCsv">Export coverage (CSV)</button>
+                            <button class="hx-btn" type="button" id="hxCovImport">Import coverage</button>
+                            <button class="hx-btn" type="button" id="hxCovClear">Clear</button>
+                            <input class="hx-file" type="file" id="hxCovFile" accept="application/json,.json" tabindex="-1" aria-hidden="true">
+                        </div>
+                        <p class="hx-note" style="margin-top:14px">Your statuses stay in this browser's local storage and are never sent to PCS. The score is a prioritisation aid for discussion, not an assurance rating or certification.</p>
+                        <p class="hx-note" id="hxStorageNote" hidden>This browser blocked local storage: statuses will be lost when you leave. Export before closing the page.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="hx-section" aria-labelledby="countermeasures-heading">
+                <div class="hx-head"><div><span class="hx-kicker">Defensive layer</span><h2 id="countermeasures-heading">Countermeasure leverage</h2><p>Ranked by Critical techniques addressed, then total techniques. Select a row to filter the matrix to the techniques it helps break.</p></div><div class="hx-actions"><button class="hx-btn" type="button" id="hxExportJson">Framework JSON</button><button class="hx-btn" type="button" id="hxExportCsv">Techniques CSV</button></div></div>
+                <div class="hx-table-wrap" tabindex="0" role="region" aria-label="Countermeasure leverage table">
+                    <table class="hx-table"><thead><tr><th scope="col">ID</th><th scope="col">Countermeasure</th><th scope="col">Techniques</th><th scope="col">Critical</th></tr></thead><tbody id="hxCmTable"></tbody></table>
+                </div>
+            </section>
+
+            <section class="hx-section" aria-labelledby="crosswalk-heading">
+                <div class="hx-head"><div><span class="hx-kicker">Interoperability</span><h2 id="crosswalk-heading">Tactic crosswalk</h2><p>Closest-equivalent mappings by PCS to help route HELIOS findings into existing programmes. They are not endorsed by MITRE or The Aerospace Corporation, and technique-level equivalence should be verified case by case.</p></div></div>
+                <div class="hx-table-wrap" tabindex="0" role="region" aria-label="Tactic crosswalk table">
+                    <table class="hx-table"><thead><tr><th scope="col">HELIOS</th><th scope="col">Tactic and purpose</th><th scope="col">MITRE ATT&amp;CK Enterprise</th><th scope="col">Aerospace SPARTA</th><th scope="col">Techniques</th></tr></thead><tbody id="hxCrosswalk"></tbody></table>
+                </div>
+            </section>
+
+            <section class="hx-section" aria-labelledby="chains-heading">
+                <div class="hx-head"><div><span class="hx-kicker">Worked examples</span><h2 id="chains-heading">Four end-to-end attack chains</h2><p>Single techniques rarely lose a facility; chains do. Each step opens the technique it uses, and each chain names where it breaks.</p></div></div>
+                <div class="hx-chains" id="hxChains"></div>
+            </section>
+
+            <section class="hx-section" aria-labelledby="defence-heading">
+                <div class="hx-head"><div><span class="hx-kicker">Defence priorities</span><h2 id="defence-heading">If you defend nothing else, defend these seams</h2></div></div>
+                <div class="hx-defence">
+                    <div class="hx-def"><span class="hx-tick" aria-hidden="true">✓</span><div><h3>Authenticate every telecommand, end to end</h3><p>CCSDS SDLS or equivalent on the command path, with keys that never touch the ground network in plaintext. Most Initial Access and Execution techniques die here (HEL-M01).</p></div></div>
+                    <div class="hx-def"><span class="hx-tick" aria-hidden="true">✓</span><div><h3>Separate the spacecraft bus from the payload</h3><p>TT&amp;C, attitude control and propulsion must survive a fully compromised data-centre payload. Use hardware-enforced, allow-listed gateways — never a shared flat network (HEL-M02).</p></div></div>
+                    <div class="hx-def"><span class="hx-tick" aria-hidden="true">✓</span><div><h3>Treat power and thermal as security systems</h3><p>Independent, non-networked limits on battery depth-of-discharge, coolant flow and radiator pointing. Software must not be able to cook or freeze the facility (HEL-M03).</p></div></div>
+                    <div class="hx-def"><span class="hx-tick" aria-hidden="true">✓</span><div><h3>Sign everything that flies</h3><p>Verified boot, signed golden images, signed AI models and authenticated DTN bundles — checked on the spacecraft, because the ground segment is itself a target (HEL-M04).</p></div></div>
+                    <div class="hx-def"><span class="hx-tick" aria-hidden="true">✓</span><div><h3>Design for the pass window and the delay</h3><p>Detection that assumes real-time telemetry fails between LEO passes and completely at Mars delay. Log on board, alert locally, and allow autonomous safe-mode without asking Earth (HEL-M07).</p></div></div>
+                    <div class="hx-def"><span class="hx-tick" aria-hidden="true">✓</span><div><h3>Plan decommissioning on day one</h3><p>Key destruction, data sanitisation and passivation that work with a hostile or unresponsive facility — otherwise every retired node remains a live, unpatched target (HEL-M14).</p></div></div>
+                </div>
+            </section>
+
+            <section class="hx-section" aria-labelledby="cite-heading">
+                <div class="hx-head"><div><span class="hx-kicker">Use and cite</span><h2 id="cite-heading">Bring HELIOS into your programme</h2><p>Use HELIOS in threat models, supplier questionnaires and tabletop exercises. When you reference it, cite the version so mappings remain traceable.</p></div></div>
+                <div class="hx-cite">
+                    <pre id="hxCiteText">Maniar, V. (2026). HELIOS: High-orbit, Extraterrestrial &amp; Lunar Infrastructure Offensive Security matrix (v1.0). Preemptive Cyber Security. https://preemptivecybersec.com/helios.html</pre>
+                    <div class="hx-actions"><button class="hx-btn" type="button" id="hxCopyCite">Copy citation</button><a class="hx-btn primary" href="pages/contact.html">Request a HELIOS assessment</a></div>
+                </div>
+            </section>
+
+            <section class="hx-section" aria-labelledby="scope-heading">
+                <div class="hx-grid-3">
+                    <article class="hx-panel"><span class="hx-num">Scope</span><h3 id="scope-heading">What HELIOS covers</h3><p>Orbital (LEO, GEO/cislunar), Lunar surface, Martian surface and deep-space/Lagrange data centres, including the ground segment that commands or services them. Terrestrial-only attacks appear only where they pivot into the space segment.</p></article>
+                    <article class="hx-panel"><span class="hx-num">Honest gaps</span><h3>Reasoned, not observed</h3><p>HELIOS is a defensive threat-modelling framework, not a catalogue of observed incidents. Techniques are reasoned from spacecraft, OT and cloud attack patterns. Severity, phase and countermeasure mappings are PCS judgement — test them against your own mission architecture.</p></article>
+                    <article class="hx-panel"><span class="hx-num">Identifiers</span><h3>HEL-T, HEL-TA and HEL-M</h3><p>HELIOS identifiers are PCS's own. They are styled on, but are not, MITRE ATT&amp;CK or SPARTA identifiers. Each technique keeps its original SDC identifier as a legacy ID.</p></article>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div class="hx-scrim" id="hxScrim"></div>
+    <aside class="hx-drawer" id="hxDrawer" role="dialog" aria-modal="true" aria-label="Technique detail" aria-hidden="true">
+        <div class="hx-drawer-top">
+            <button class="hx-btn" type="button" id="hxCopyLink">Copy link</button>
+            <button class="hx-btn" type="button" id="hxDrawerClose">Close ✕</button>
+        </div>
+        <div id="hxDrawerBody"></div>
+    </aside>
+    <div class="hx-toast" id="hxToast" role="status" aria-live="polite"></div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand"><a href="index.html" class="logo"><span class="logo-word"><span class="logo-name">Preemptive <em>Cyber Security</em></span><span class="logo-tag">Know the Unknown</span></span></a><p>360-degree protection against cyber threats. Offensive security, defensive operations, and training.</p></div>
+                <div><h4>Company</h4><ul><li><a href="pages/about.html">About</a></li><li><a href="pages/team.html">Team</a></li><li><a href="pages/contact.html">Contact</a></li></ul></div>
+                <div><h4>Services</h4><ul><li><a href="pages/services.html#offensive">Offensive Security</a></li><li><a href="pages/services.html#defensive">Defensive Security</a></li><li><a href="pages/services.html#ai">AI Security</a></li></ul></div>
+                <div><h4>Resources</h4><ul><li><a href="pages/resources.html#blog">Blog</a></li><li><a href="easm.html">EASM</a></li><li><a href="skillscan.html">SkillScan</a></li><li><a href="CI.html">Breach Intelligence</a></li><li><a href="helios.html">HELIOS</a></li></ul></div>
+            </div>
+            <div class="footer-bottom"><p>&copy; 2026 Preemptive Cyber Security</p><ul class="footer-links"><li><a href="pages/privacy.html">Privacy</a></li><li><a href="pages/terms.html">Terms</a></li><li><a href="pages/cookies.html">Cookies</a></li><li data-psc-footer-rss><a href="feed.xml" type="application/rss+xml">RSS</a></li></ul></div>
+        </div>
+    </footer>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/helios-data.js?v=20261207" defer></script>
+    <script src="assets/js/helios.js?v=20261207" defer></script>
+</body>
+</html>
