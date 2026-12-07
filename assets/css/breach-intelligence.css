@@ -610,6 +610,19 @@
     font-weight: 500;
 }
 
+.ci-source-link {
+    display: block;
+    width: fit-content;
+    margin-top: 8px;
+    font: 0.72rem var(--font-mono);
+    overflow-wrap: anywhere;
+}
+
+.ci-source-link:focus-visible {
+    outline: 2px solid var(--neon);
+    outline-offset: 2px;
+}
+
 .ci-table a {
     color: var(--neon);
     text-decoration: none;
