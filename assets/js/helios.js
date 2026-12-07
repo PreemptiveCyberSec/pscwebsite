@@ -136,7 +136,7 @@
         var q = state.q.trim().toLowerCase();
         if (q) {
             var tac = tacticById[t.tactic].tactic;
-            var hay = [t.id, t.legacyId, t.name, t.description, t.example, tac.name, tac.attack.name,
+            var hay = [t.id, t.legacyId, t.tactic, t.name, t.description, t.example, t.detection, t.mitigation, tac.name, tac.attack.id, tac.attack.name,
                 t.components.map(function (c) { return c + " " + compById[c].name; }).join(" "),
                 t.phases.map(function (p) { return phaseById[p].name; }).join(" "),
                 t.countermeasures.map(function (m) { return m + " " + cmById[m].name; }).join(" ")].join(" ").toLowerCase();
