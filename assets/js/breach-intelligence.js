@@ -239,15 +239,17 @@
         const yearRecords = selectedYearRecords();
         const referenceOnly = elements.scope.value === "reference";
         const countsByMonth = new Map(monthNames.map((name, index) => [index + 1, { label: name, count: 0 }]));
+        const unknownMonth = { label: "Month not specified", count: 0 };
         const countsByIndustry = new Map();
 
         for (const record of yearRecords) {
             const month = recordMonth(record);
             if (month !== null) countsByMonth.get(month).count += 1;
+            else unknownMonth.count += 1;
             countsByIndustry.set(record.industry, (countsByIndustry.get(record.industry) || 0) + 1);
         }
 
-        drawBars(elements.monthChart, [...countsByMonth.values()], { referenceOnly, showZeros: true });
+        drawBars(elements.monthChart, [...countsByMonth.values(), ...(unknownMonth.count ? [unknownMonth] : [])], { referenceOnly, showZeros: true });
         drawBars(
             elements.industryChart,
             [...countsByIndustry.entries()]
@@ -269,7 +271,7 @@
         setText(elements.stats.peak, peak?.label || "—");
         setText(elements.stats.peakNote, peak ? `${peak.count} record${peak.count === 1 ? "" : "s"} in this collection` : "No month-level records");
         setText(elements.stats.totalNote, `${elements.year.value}${elements.year.value === "2026" ? " year-to-date" : ""} · current source filter`);
-        setText(elements.monthCaption, `Monthly records for ${elements.year.value}${elements.year.value === "2026" ? " year-to-date" : ""}; charts follow the source filter.`);
+        setText(elements.monthCaption, `Monthly records for ${elements.year.value}${elements.year.value === "2026" ? " year-to-date" : ""}; charts follow the source filter.${unknownMonth.count ? ` ${unknownMonth.count} record${unknownMonth.count === 1 ? " has" : "s have"} no specified month.` : ""}`);
     }
 
     function filteredRecords() {
@@ -379,7 +381,7 @@
         }
         records = dataset.records;
         for (const record of records) {
-            if (!record.id || !/^\d{4}-\d{2}(?:-\d{2})?$/.test(record.date)
+            if (!record.id || !/^\d{4}(?:-(?:0[1-9]|1[0-2])(?:-\d{2})?)?$/.test(record.date)
                 || !record.organisation || !record.location || !record.industry
                 || !record.summary || !Object.hasOwn(recordStatuses, record.recordType)) {
                 throw new Error(`Incident data contains an invalid record (${record.id || "unknown id"})`);
