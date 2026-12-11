@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-07",
+  "asOf": "2026-12-11",
   "coverageStart": 2000,
   "coverageEnd": 2026,
   "actorClaimSummary": {
@@ -17228,6 +17228,210 @@
       "recordType": "public",
       "sourceLabel": "cyberdaily.au; Actor claim: Qilin",
       "sourceUrl": "https://www.cyberdaily.au/security/14349-exclusive-bathurst-rsl-says-cyber-incident-contained-after-qilin-ransomware-attack"
+    },
+    {
+      "id": "sourced-2026-12-b6ec2f5050e63b6384a6",
+      "date": "2026-12-11",
+      "dateLabel": "11 December 2026 (reported)",
+      "location": "Australia (national)",
+      "organisation": "Attorney-General's Department",
+      "industry": "Government & Public Sector",
+      "summary": "Publicly reported unauthorised-access incident involving Attorney-General's Department, per cyberdaily.au. Incident type: Unauthorised Access; source-rated severity: High.",
+      "recordType": "public",
+      "sourceLabel": "cyberdaily.au",
+      "sourceUrl": "https://www.cyberdaily.au/security/14568-federal-a-g-s-department-hit-by-cyber-attack"
+    },
+    {
+      "id": "sourced-2026-12-78cbbd1578ee93f13ee9",
+      "date": "2026-12-11",
+      "dateLabel": "11 December 2026 (reported)",
+      "location": "QLD, Australia",
+      "organisation": "Queensland Department of Justice",
+      "industry": "Government & Public Sector",
+      "summary": "Publicly reported phishing incident involving Queensland Department of Justice, per cyberdaily.au. Incident type: Phishing; source-rated severity: High.",
+      "recordType": "public",
+      "sourceLabel": "cyberdaily.au",
+      "sourceUrl": "https://www.cyberdaily.au/security/14572-hacked-queensland-s-department-of-justice-becomes-latest-cyber-attack-victim"
+    },
+    {
+      "id": "sourced-2026-12-c0d56f0d09b6be967c00",
+      "date": "2026-12-11",
+      "dateLabel": "11 December 2026 (reported)",
+      "location": "Australia (national)",
+      "organisation": "Mind Australia",
+      "industry": "Healthcare",
+      "summary": "Publicly reported ransomware incident involving Mind Australia, per cyberdaily.au. Incident type: Ransomware; source-rated severity: High. Reporting names 2027 Dataleaks as the claimed actor; the claim is not independently verified.",
+      "recordType": "public",
+      "sourceLabel": "cyberdaily.au; Actor claim: 2027 Dataleaks",
+      "sourceUrl": "https://www.cyberdaily.au/security/14565-mind-australia-confirms-cyber-investigation-underway-in-wake-of-ransomware-claims"
+    },
+    {
+      "id": "sourced-2026-12-7f98ee90e08ec2058153",
+      "date": "2026-12-10",
+      "dateLabel": "10 December 2026 (reported)",
+      "location": "Australia (national)",
+      "organisation": "Bunnings",
+      "industry": "Retail & E-Commerce",
+      "summary": "Publicly reported data breach involving Bunnings, per sbs.com.au. Incident type: Data breach; source-rated severity: High.",
+      "recordType": "public",
+      "sourceLabel": "sbs.com.au",
+      "sourceUrl": "https://www.sbs.com.au/news/article/bunnings-hit-by-cyber-attack-with-70-000-customer-and-supplier-details-accessed/5fs3sa7bq"
+    },
+    {
+      "id": "sourced-2026-12-4df4629dec68947e8aa1",
+      "date": "2026-12-10",
+      "dateLabel": "10 December 2026 (reported)",
+      "location": "Australia (national)",
+      "organisation": "4WD Supacentre / Adventure Kings",
+      "industry": "Retail & E-Commerce",
+      "summary": "Publicly reported data leak or misconfiguration involving 4WD Supacentre / Adventure Kings, per theguardian.com. Incident type: Data Leak / Misconfiguration; source-rated severity: High.",
+      "recordType": "public",
+      "sourceLabel": "theguardian.com",
+      "sourceUrl": "https://www.theguardian.com/australia-news/2026/dec/10/tony-burke-warns-of-new-era-of-cyber-attacks-as-woolworths-online-shopping-outage-enters-third-day"
+    },
+    {
+      "id": "sourced-2026-12-f3d8c8913d68590e946e",
+      "date": "2026-12-10",
+      "dateLabel": "10 December 2026 (reported)",
+      "location": "Australia (national)",
+      "organisation": "Boost Juice",
+      "industry": "Retail & E-Commerce",
+      "summary": "Publicly reported data breach involving Boost Juice, per theguardian.com. Incident type: Data breach; source-rated severity: High.",
+      "recordType": "public",
+      "sourceLabel": "theguardian.com",
+      "sourceUrl": "https://www.theguardian.com/australia-news/2026/dec/10/tony-burke-warns-of-new-era-of-cyber-attacks-as-woolworths-online-shopping-outage-enters-third-day"
+    },
+    {
+      "id": "sourced-2026-12-c133c1c507faa41b4986",
+      "date": "2026-12-10",
+      "dateLabel": "10 December 2026 (reported)",
+      "location": "Australia (national)",
+      "organisation": "McPherson's",
+      "industry": "Retail & E-Commerce",
+      "summary": "Publicly reported cyber intrusion involving McPherson's, per theguardian.com. Incident type: Cyber Intrusion; source-rated severity: High.",
+      "recordType": "public",
+      "sourceLabel": "theguardian.com",
+      "sourceUrl": "https://www.theguardian.com/australia-news/2026/dec/10/tony-burke-warns-of-new-era-of-cyber-attacks-as-woolworths-online-shopping-outage-enters-third-day"
+    },
+    {
+      "id": "sourced-2026-12-a31416792f3a76a7924d",
+      "date": "2026-12-10",
+      "dateLabel": "10 December 2026 (reported)",
+      "location": "Australia (national)",
+      "organisation": "Crown Resorts",
+      "industry": "Hospitality & Tourism",
+      "summary": "Publicly reported supply-chain attack involving Crown Resorts, per theguardian.com. Incident type: Supply Chain Attack; source-rated severity: High.",
+      "recordType": "public",
+      "sourceLabel": "theguardian.com",
+      "sourceUrl": "https://www.theguardian.com/australia-news/2026/dec/10/tony-burke-warns-of-new-era-of-cyber-attacks-as-woolworths-online-shopping-outage-enters-third-day"
+    },
+    {
+      "id": "sourced-2026-12-b4e51ebc4c7b401e9546",
+      "date": "2026-12-10",
+      "dateLabel": "10 December 2026 (reported)",
+      "location": "Australia (national)",
+      "organisation": "TFE Hotels",
+      "industry": "Hospitality & Tourism",
+      "summary": "Publicly reported supply-chain attack involving TFE Hotels, per theguardian.com. Incident type: Supply Chain Attack; source-rated severity: High.",
+      "recordType": "public",
+      "sourceLabel": "theguardian.com",
+      "sourceUrl": "https://www.theguardian.com/australia-news/2026/dec/10/tony-burke-warns-of-new-era-of-cyber-attacks-as-woolworths-online-shopping-outage-enters-third-day"
+    },
+    {
+      "id": "sourced-2026-12-5f4c6da0e04f816264e3",
+      "date": "2026-12-10",
+      "dateLabel": "10 December 2026 (reported)",
+      "location": "Australia (national)",
+      "organisation": "Megaport",
+      "industry": "Technology",
+      "summary": "Publicly reported unauthorised-access incident involving Megaport, per theguardian.com. Incident type: Unauthorised Access; source-rated severity: High.",
+      "recordType": "public",
+      "sourceLabel": "theguardian.com",
+      "sourceUrl": "https://www.theguardian.com/australia-news/2026/dec/10/tony-burke-warns-of-new-era-of-cyber-attacks-as-woolworths-online-shopping-outage-enters-third-day"
+    },
+    {
+      "id": "sourced-2026-12-1e7a711c9500acdb54f6",
+      "date": "2026-12-10",
+      "dateLabel": "10 December 2026 (reported)",
+      "location": "Australia (national)",
+      "organisation": "PetSure",
+      "industry": "Insurance",
+      "summary": "Publicly reported data breach involving PetSure, per theguardian.com. Incident type: Data breach; source-rated severity: High.",
+      "recordType": "public",
+      "sourceLabel": "theguardian.com",
+      "sourceUrl": "https://www.theguardian.com/australia-news/2026/dec/10/tony-burke-warns-of-new-era-of-cyber-attacks-as-woolworths-online-shopping-outage-enters-third-day"
+    },
+    {
+      "id": "sourced-2026-12-b5d9667bb2ddbf5a1cab",
+      "date": "2026-12-10",
+      "dateLabel": "10 December 2026 (reported)",
+      "location": "VIC, Australia",
+      "organisation": "Cabrini Health",
+      "industry": "Healthcare",
+      "summary": "Publicly reported data breach involving Cabrini Health, per theguardian.com. Incident type: Data breach; source-rated severity: High.",
+      "recordType": "public",
+      "sourceLabel": "theguardian.com",
+      "sourceUrl": "https://www.theguardian.com/australia-news/2026/dec/10/tony-burke-warns-of-new-era-of-cyber-attacks-as-woolworths-online-shopping-outage-enters-third-day"
+    },
+    {
+      "id": "sourced-2026-12-fcccef21a256fa318924",
+      "date": "2026-12-09",
+      "dateLabel": "9 December 2026 (reported)",
+      "location": "Australia (national)",
+      "organisation": "Australia Post",
+      "industry": "Government & Public Sector",
+      "summary": "Publicly reported unauthorised-access incident involving Australia Post, per cyberdaily.au. Incident type: Unauthorised Access; source-rated severity: Critical.",
+      "recordType": "public",
+      "sourceLabel": "cyberdaily.au",
+      "sourceUrl": "https://www.cyberdaily.au/security/14551-australia-post-discloses-cyber-attack-employee-customer-data-compromised"
+    },
+    {
+      "id": "sourced-2026-12-f7a5800e0e7e2f7c3349",
+      "date": "2026-12-09",
+      "dateLabel": "9 December 2026 (reported)",
+      "location": "Australia (national)",
+      "organisation": "NAB",
+      "industry": "Finance & Insurance",
+      "summary": "Publicly reported ddos involving NAB, per abc.net.au. Incident type: DDoS; source-rated severity: High.",
+      "recordType": "public",
+      "sourceLabel": "abc.net.au",
+      "sourceUrl": "https://www.abc.net.au/news/2026-12-09/nab-online-banking-down-with-company-racing-to-restore-services/107481196"
+    },
+    {
+      "id": "sourced-2026-12-f12f586a16fdf2f0f5b5",
+      "date": "2026-12-09",
+      "dateLabel": "9 December 2026 (reported)",
+      "location": "Australia (national)",
+      "organisation": "4Cyte Pathology",
+      "industry": "Healthcare",
+      "summary": "Publicly reported unauthorised-access incident involving 4Cyte Pathology, per cyberdaily.au. Incident type: Unauthorised Access; source-rated severity: High. Reporting names 2027 Dataleaks as the claimed actor; the claim is not independently verified.",
+      "recordType": "public",
+      "sourceLabel": "cyberdaily.au; Actor claim: 2027 Dataleaks",
+      "sourceUrl": "https://www.cyberdaily.au/security/14556-exclusive-4cyte-pathology-investigating-data-breach-hacker-claims-lab-data-exposed"
+    },
+    {
+      "id": "sourced-2026-12-c5197aa7b4a834b950ae",
+      "date": "2026-12-09",
+      "dateLabel": "9 December 2026 (reported)",
+      "location": "Australia (national)",
+      "organisation": "Estia Health",
+      "industry": "Healthcare",
+      "summary": "Publicly reported ransomware incident involving Estia Health, per cyberdaily.au. Incident type: Ransomware; source-rated severity: High. Reporting names 2027 Dataleaks as the claimed actor; the claim is not independently verified.",
+      "recordType": "public",
+      "sourceLabel": "cyberdaily.au; Actor claim: 2027 Dataleaks",
+      "sourceUrl": "https://www.cyberdaily.au/security/14553-exclusive-estia-health-regis-healthcare-investigating-data-breaches-as-cyber-extortionist-lists-8-aussie-healthcare-providers"
+    },
+    {
+      "id": "sourced-2026-12-2768c70aec97198581ea",
+      "date": "2026-12-09",
+      "dateLabel": "9 December 2026 (reported)",
+      "location": "Australia (national)",
+      "organisation": "Endeavour Group",
+      "industry": "Retail & E-Commerce",
+      "summary": "Publicly reported supply-chain attack involving Endeavour Group, per smartcompany.com.au. Incident type: Supply Chain Attack; source-rated severity: High.",
+      "recordType": "public",
+      "sourceLabel": "smartcompany.com.au",
+      "sourceUrl": "https://www.smartcompany.com.au/information-technology/one-week-18-businesses-customer-records-list-of-australia-cyber-breach-attack/"
     }
   ],
   "csvImport": {
@@ -17279,12 +17483,12 @@
   },
   "sourcedImport": {
     "sourceFile": "incidents-sourced.csv",
-    "sourceRows": 60,
-    "uniqueOrganisationMonths": 58,
-    "mergedWithExisting": 16,
+    "sourceRows": 77,
+    "uniqueOrganisationMonths": 75,
+    "mergedWithExisting": 58,
     "dateRange": [
       "2026-10-04",
-      "2026-12-04"
+      "2026-12-11"
     ],
     "verification": "public media or organisation reports supplied with citation URLs; not independently verified",
     "actorHandling": "named groups are recorded as unverified actor claims; human error, insider and AI-agent entries as reported causes"
