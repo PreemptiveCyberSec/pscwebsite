@@ -41,6 +41,10 @@
     };
     let records = [];
     let currentPage = 1;
+    const timelinePageSize = 24;
+    const timelineMonth = document.getElementById("timeline-month");
+    const timelineMore = document.getElementById("timeline-more");
+    let timelineLimit = timelinePageSize;
 
     function recordMonth(record) {
         const month = Number(record.date.slice(5, 7));
@@ -49,6 +53,154 @@
 
     function sourceScopeMatches(record) {
         return elements.scope.value === "all" || record.recordType === elements.scope.value;
+    }
+
+    function australiaLinked(record) {
+        return !/^(?:International\b|Not stated$)/i.test(record.location)
+            && /Australia|\b(?:NSW|VIC|QLD|WA|SA|TAS|ACT|NT|Victoria|Queensland|Tasmania|Northern Territory|Sydney|Melbourne|Canberra|Perth|Geelong|Darwin|Hobart)\b/i.test(record.location);
+    }
+
+    function monthLabel(month) {
+        return month === null ? "Month not specified" : monthNames[month - 1];
+    }
+
+    function renderAustraliaHeatmap(firstYear, lastYear, asOf) {
+        const linked = records.filter(australiaLinked);
+        const counts = new Map();
+        for (const record of linked) {
+            const key = `${record.date.slice(0, 4)}:${recordMonth(record) ?? "unknown"}`;
+            counts.set(key, (counts.get(key) || 0) + 1);
+        }
+        const maximum = Math.max(1, ...counts.values());
+        const head = document.getElementById("australia-heatmap-head");
+        const body = document.getElementById("australia-heatmap-rows");
+        const header = document.createElement("tr");
+        for (const label of ["Year", ...monthNames.map(name => name.slice(0, 3)), "Unspecified", "Total"]) {
+            const cell = document.createElement("th");
+            cell.scope = "col";
+            cell.textContent = label;
+            header.append(cell);
+        }
+        head.replaceChildren(header);
+        body.replaceChildren();
+        for (let year = lastYear; year >= firstYear; year -= 1) {
+            const row = document.createElement("tr");
+            const label = document.createElement("th");
+            label.scope = "row";
+            label.textContent = `${year}${String(year) === asOf.slice(0, 4) ? " YTD" : ""}`;
+            row.append(label);
+            let total = 0;
+            for (const month of [...monthNames.map((_, index) => index + 1), null]) {
+                const value = String(month ?? "unknown");
+                const count = counts.get(`${year}:${value}`) || 0;
+                total += count;
+                const cell = document.createElement("td");
+                const button = document.createElement("button");
+                button.type = "button";
+                button.textContent = String(count);
+                button.dataset.year = String(year);
+                button.dataset.month = value;
+                button.dataset.count = String(count);
+                button.dataset.tone = count >= maximum / 3 ? "bright" : "dim";
+                button.style.setProperty("--heat", count ? String(0.16 + 0.7 * Math.sqrt(count / maximum)) : "0");
+                const description = `${year}, ${monthLabel(month)}: ${count} Australian-linked record${count === 1 ? "" : "s"}. Show timeline.`;
+                button.setAttribute("aria-label", description);
+                button.title = description;
+                button.addEventListener("click", () => {
+                    elements.year.value = String(year);
+                    timelineMonth.value = value;
+                    refresh();
+                    document.getElementById("australia-timeline-heading").scrollIntoView({ block: "start" });
+                });
+                cell.append(button);
+                row.append(cell);
+            }
+            row.append(createCell(total));
+            body.append(row);
+        }
+        setText(document.getElementById("australia-heatmap-caption"),
+            `${linked.length.toLocaleString("en-AU")} Australian-linked records · all sources · through ${asOf} · brightest cell: ${maximum} records`);
+    }
+
+    function renderAustraliaTimeline() {
+        const yearRecords = selectedYearRecords().filter(australiaLinked);
+        const matching = yearRecords.filter(record => !timelineMonth.value
+            || String(recordMonth(record) ?? "unknown") === timelineMonth.value)
+            .sort((left, right) => (recordMonth(left) ?? 13) - (recordMonth(right) ?? 13)
+                || left.date.localeCompare(right.date) || left.organisation.localeCompare(right.organisation));
+        const visible = matching.slice(0, timelineLimit);
+        const container = document.getElementById("australia-timeline");
+        container.replaceChildren();
+        setText(document.getElementById("australia-timeline-heading"), `${elements.year.value} · Australian-linked timeline`);
+        setText(document.getElementById("australia-timeline-summary"),
+            matching.length ? `Showing ${visible.length} of ${matching.length} Australian-linked records · ${yearRecords.length} in this year and source selection.`
+                : "No Australian-linked records match this year, source and timeline month. This does not establish that no incidents occurred.");
+        const groups = new Map();
+        for (const record of visible) {
+            const month = recordMonth(record);
+            if (!groups.has(month)) groups.set(month, []);
+            groups.get(month).push(record);
+        }
+        for (const [month, monthRecords] of groups) {
+            const section = document.createElement("section");
+            section.className = "ci-timeline-month";
+            const heading = document.createElement("h4");
+            heading.textContent = monthLabel(month);
+            const list = document.createElement("ol");
+            list.className = "ci-timeline-cards";
+            for (const record of monthRecords) {
+                const item = document.createElement("li");
+                item.className = "ci-timeline-card";
+                item.dataset.recordType = record.recordType;
+                item.dataset.recordId = record.id;
+                const monogram = document.createElement("span");
+                monogram.className = "ci-org-monogram";
+                monogram.setAttribute("aria-hidden", "true");
+                monogram.textContent = record.organisation.split(/\s+/).slice(0, 2).map(word => word[0]).join("").toUpperCase();
+                const date = document.createElement("p");
+                date.className = "ci-timeline-date";
+                date.textContent = record.dateLabel;
+                const name = document.createElement("h5");
+                name.textContent = record.organisation;
+                const meta = document.createElement("p");
+                meta.className = "ci-timeline-meta";
+                meta.textContent = `${record.industry} · ${record.location}`;
+                const status = recordStatuses[record.recordType];
+                const badge = document.createElement("span");
+                badge.className = `ci-status-badge ${status.className}`.trim();
+                badge.textContent = status.label;
+                const preview = document.createElement("p");
+                preview.className = "ci-timeline-preview";
+                preview.textContent = record.summary;
+                const details = document.createElement("details");
+                const summary = document.createElement("summary");
+                summary.textContent = "Incident details & source";
+                const description = document.createElement("div");
+                description.className = "ci-timeline-description";
+                const text = document.createElement("p");
+                text.textContent = record.summary;
+                description.append(text);
+                const url = record.sourceUrl ? safeSourceUrl(record.sourceUrl) : null;
+                const source = document.createElement(url ? "a" : "p");
+                source.textContent = record.sourceLabel || "No source citation supplied";
+                if (url) {
+                    source.href = url.href;
+                    source.target = "_blank";
+                    source.rel = "noopener noreferrer";
+                }
+                description.append(source);
+                details.append(summary, description);
+                item.append(monogram, date, name, meta, badge, preview, details);
+                list.append(item);
+            }
+            section.append(heading, list);
+            container.append(section);
+        }
+        timelineMore.hidden = visible.length >= matching.length;
+        for (const button of document.querySelectorAll("#australia-heatmap button")) {
+            button.setAttribute("aria-pressed", String(button.dataset.year === elements.year.value
+                && button.dataset.month === timelineMonth.value));
+        }
     }
 
     function selectedYearRecords() {
@@ -368,8 +520,10 @@
 
     function refresh() {
         currentPage = 1;
+        timelineLimit = timelinePageSize;
         updateChartsAndStats();
         renderRows();
+        renderAustraliaTimeline();
     }
 
     async function initialize() {
@@ -399,6 +553,9 @@
         setText(elements.coverage, `Historical view: ${firstYear}–${lastYear}`);
         elements.month.replaceChildren(new Option("All months", ""));
         monthNames.forEach((name, index) => elements.month.add(new Option(name, String(index + 1))));
+        timelineMonth.replaceChildren(new Option("All months", ""));
+        monthNames.forEach((name, index) => timelineMonth.add(new Option(name, String(index + 1))));
+        timelineMonth.add(new Option("Month not specified", "unknown"));
         setText(elements.asOf, `Dataset date: ${dataset.asOf}`);
         elements.status.removeAttribute("data-state");
         elements.status.dataset.state = "ready";
@@ -406,6 +563,7 @@
         const registerReports = records.filter((record) => record.recordType === "reported").length;
         setText(elements.status, `${records.length} records loaded · ${actorClaims} actor-claim records · ${registerReports} unverified register reports.`);
         renderOverview();
+        renderAustraliaHeatmap(firstYear, lastYear, dataset.asOf);
         refresh();
     }
 
@@ -413,6 +571,14 @@
     elements.scope.addEventListener("change", refresh);
     elements.month.addEventListener("change", refresh);
     elements.industry.addEventListener("change", refresh);
+    timelineMonth.addEventListener("change", () => {
+        timelineLimit = timelinePageSize;
+        renderAustraliaTimeline();
+    });
+    timelineMore.addEventListener("click", () => {
+        timelineLimit += timelinePageSize;
+        renderAustraliaTimeline();
+    });
     elements.search.addEventListener("input", () => {
         currentPage = 1;
         renderRows();
