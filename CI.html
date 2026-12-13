@@ -30,7 +30,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/animations.css">
-    <link rel="stylesheet" href="assets/css/breach-intelligence.css?v=20261211-sourced">
+    <link rel="stylesheet" href="assets/css/breach-intelligence.css?v=20261214-visuals">
     <script type="application/ld+json" data-psc-structured-data>
     {
         "@context": "https://schema.org",
@@ -155,6 +155,33 @@
                 </div>
             </section>
 
+            <section class="ci-australia-view" aria-labelledby="australia-view-heading">
+                <div class="ci-panel-heading">
+                    <div><span class="ci-overline">Australia // Connected history</span><h2 id="australia-view-heading">Explore the Australian footprint</h2></div>
+                    <span class="ci-panel-unit">2000–2026 · 2026 YTD</span>
+                </div>
+                <p class="ci-chart-caption">Australian operations and impacts, based on recorded locations or Australia source tags—not headquarters. International and unstated locations are excluded. Tags do not independently confirm Australian impact; source-status labels remain unchanged.</p>
+                <h3>Year × month activity</h3>
+                <p class="ci-chart-caption">All years and record types. Select a cell to explore its timeline. Numbers are retained records, not unique or confirmed breaches. Colour uses a square-root scale to reveal quieter years; zero means no records in this collection.</p>
+                <div class="ci-heatmap-scroll" tabindex="0" role="region" aria-label="Scrollable Australian year and month record counts">
+                    <table class="ci-heatmap" id="australia-heatmap">
+                        <caption id="australia-heatmap-caption">Loading Australian-linked records</caption>
+                        <thead id="australia-heatmap-head"></thead>
+                        <tbody id="australia-heatmap-rows"></tbody>
+                    </table>
+                </div>
+                <div class="ci-timeline-heading">
+                    <div><span class="ci-overline">Organisation stories // Selected year</span><h3 id="australia-timeline-heading">Australian-linked timeline</h3></div>
+                    <label class="ci-filter-field" for="timeline-month">Timeline month
+                        <select id="timeline-month"><option value="">All months</option></select>
+                    </label>
+                </div>
+                <p class="ci-chart-caption">Follows the historical year and record-source selection. This timeline has its own month filter; the existing charts and table keep their current scope. Dates may be incident, reporting or disclosure dates. Monograms identify organisations, not official logos.</p>
+                <p id="australia-timeline-summary" class="ci-timeline-summary" role="status" aria-live="polite"></p>
+                <div id="australia-timeline" class="ci-timeline"></div>
+                <button id="timeline-more" type="button" class="ci-timeline-more" hidden>Show more records</button>
+            </section>
+
             <h2 class="ci-selected-heading">Selected year</h2>
             <section class="ci-stat-grid" aria-label="Selected year summary">
                 <article class="ci-stat-card"><span class="ci-stat-label">Records in view</span><strong id="stat-total">—</strong><span id="stat-total-note">Selected year and source scope</span></article>
@@ -248,6 +275,7 @@
                     <p>Records for the same normalized organisation, calendar year and month are normally merged, including reviewed name aliases. Entries in different months or years may remain separate, even when they concern the same underlying event. Anonymous image references also require matching locations before merging. The 2016 and 2017 updates include user-supplied reports that have not been independently verified. The 2016 Census and Red Cross reports were merged with existing entries; the Bureau of Meteorology report was merged with existing 2015 records, so its supplied 2016 confirmation date does not add a 2016 record. The 2016 Medicare dataset publication and 2017 research disclosure are related milestones, as are the overlapping national WannaCry and Northern Territory reports. Two entries dated to the 2016–2017 reporting period are shown under 2017, the end of that period, with their month unspecified; their incident year is not established. Ranges spanning months are charted under the first listed month. Counts therefore describe retained records, not unique incidents.</p>
                     <p>The archive import covers 394 incident documents. Their linked pages supply disclosure dates, sectors, summaries and source references; explicit dispute notes are retained. Archive reports remain attributed and are not treated as independently verified merely because the archive links to another source. Dates can differ from the underlying incident date, and unknown locations are not inferred from an organisation's name.</p>
                     <p>The register was reviewed through 14 December 2026. The latest additions cover David Jones, the Tasmanian Government, QRIDA, Yurika and Origin's 1Bill platform, using public reporting dates. The Tasmanian Government said no personal data was compromised. Follow-up reports on Queensland Justice and Woolworths enrich existing records without adding duplicate counts. This review does not establish that every Australian incident has been publicly reported or captured.</p>
+                    <p>The Australian footprint heatmap and timeline include records with Australian locations or source-country tags and exclude international or unstated locations. This is a geographic/source-tag filter, not verification of Australian ownership or affected individuals. The heatmap includes all record types; the timeline follows the year and source selection and has its own month filter. Year-only dates have a separate unspecified-month column. The original overview, charts and table are unchanged in scope.</p>
                     <p>Charts count records in this page's dataset only. They are not OAIC Notifiable Data Breaches totals, a measure of all Australian cyberattacks, or a ranking of organizational risk. The 2026 selection is year-to-date through 14 December 2026.</p>
                     <a href="https://www.oaic.gov.au/privacy/notifiable-data-breaches/notifiable-data-breaches-publications" target="_blank" rel="noopener noreferrer">Read OAIC Notifiable Data Breaches publications ↗</a>
                 </div>
@@ -267,6 +295,6 @@
         </div>
     </footer>
     <script src="assets/js/main.js"></script>
-    <script src="assets/js/breach-intelligence.js?v=20261214" defer></script>
+    <script src="assets/js/breach-intelligence.js?v=20261214-visuals" defer></script>
 </body>
 </html>
