@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-11",
+  "asOf": "2026-12-14",
   "coverageStart": 2000,
   "coverageEnd": 2026,
   "actorClaimSummary": {
@@ -17176,10 +17176,10 @@
       "location": "Australia (national)",
       "organisation": "Woolworths Group",
       "industry": "Retail & E-Commerce",
-      "summary": "Publicly reported data breach involving Woolworths Group, per insideretail.com.au. Incident type: Data breach; source-rated severity: High.",
+      "summary": "Publicly reported data breach involving Woolworths Group, per insideretail.com.au. Incident type: Data breach; source-rated severity: High. Also publicly reported by abc.net.au. Update, 14 December 2026: ABC reported that Woolworths estimated approximately A$180 million in lost sales so far, including about A$140 million in Australian food sales between 8 and 13 December. Online shopping remained unavailable and distribution centre and store operations were disrupted. In-store Everyday Rewards dollars had resumed, but the company had not provided a timetable for full restoration. This updates the retained December record rather than adding another record for the continuing disruption. Original report: https://insideretail.com.au/digital/security/database-of-14-million-woolworths-customers-accessed-by-hackers-202612",
       "recordType": "public",
-      "sourceLabel": "insideretail.com.au",
-      "sourceUrl": "https://insideretail.com.au/digital/security/database-of-14-million-woolworths-customers-accessed-by-hackers-202612"
+      "sourceLabel": "insideretail.com.au; abc.net.au",
+      "sourceUrl": "https://www.abc.net.au/news/2026-12-14/asx-markets-business-live-news/107494624"
     },
     {
       "id": "sourced-2026-12-f57a6c452cb068adcdaf",
@@ -17692,10 +17692,10 @@
       "location": "QLD, Australia",
       "organisation": "Queensland Department of Justice",
       "industry": "Government & Public Sector",
-      "summary": "Publicly reported phishing incident involving Queensland Department of Justice, per cyberdaily.au. Incident type: Phishing; source-rated severity: High.",
+      "summary": "Publicly reported phishing incident involving Queensland Department of Justice, per cyberdaily.au. Incident type: Phishing; source-rated severity: High. Also publicly reported by abc.net.au. Update, 12 December 2026: ABC reported that an attacker impersonating IT support through Microsoft Teams obtained a staff member's screen access and log-on details. The minister said 11,300 documents had been accessed, with 81 per cent analysed; confidential information concerning at least 12 victims or witnesses had been identified. The department said there was no evidence so far of access to Births, Deaths and Marriages, Office of Fair Trading or worker-screening data. QRIDA and Yurika were separately reported incidents and are recorded separately. Original report: https://www.cyberdaily.au/security/14572-hacked-queensland-s-department-of-justice-becomes-latest-cyber-attack-victim",
       "recordType": "public",
-      "sourceLabel": "cyberdaily.au",
-      "sourceUrl": "https://www.cyberdaily.au/security/14572-hacked-queensland-s-department-of-justice-becomes-latest-cyber-attack-victim"
+      "sourceLabel": "cyberdaily.au; abc.net.au",
+      "sourceUrl": "https://www.abc.net.au/news/2026-12-12/victims-witnesses-information-accessed-justice-dept-scam/107492478"
     },
     {
       "id": "sourced-2026-12-c0d56f0d09b6be967c00",
@@ -17876,6 +17876,66 @@
       "recordType": "public",
       "sourceLabel": "smartcompany.com.au",
       "sourceUrl": "https://www.smartcompany.com.au/information-technology/one-week-18-businesses-customer-records-list-of-australia-cyber-breach-attack/"
+    },
+    {
+      "id": "sourced-2026-12-e6c85f105b566ea8b077",
+      "date": "2026-12-14",
+      "dateLabel": "14 December 2026 (reported)",
+      "location": "Australia (national)",
+      "organisation": "Origin Energy / 1Bill",
+      "industry": "Energy & utilities",
+      "summary": "Publicly reported unauthorised-access incident involving Origin Energy / 1Bill, per abc.net.au. Incident type: Unauthorised Access; source-rated severity: Not stated. On 14 December, Origin said it was investigating unauthorised access to customer systems at its wholly owned 1Bill subsidiary, which provides bill management, utility connections and price comparison services. The platform operates its own standalone app and systems. The extent of access and affected data remained under investigation. This is a separate disclosure from Origin's July customer-data breach; no affected-customer total was established in this report.",
+      "recordType": "public",
+      "sourceLabel": "abc.net.au",
+      "sourceUrl": "https://www.abc.net.au/news/2026-12-14/asx-markets-business-live-news/107494624"
+    },
+    {
+      "id": "sourced-2026-12-54bc60c598918165b58b",
+      "date": "2026-12-12",
+      "dateLabel": "12 December 2026 (reported)",
+      "location": "TAS, Australia",
+      "organisation": "Tasmanian Government (internal ICT system)",
+      "industry": "Government & Public Sector",
+      "summary": "Publicly reported cyber intrusion involving Tasmanian Government (internal ICT system), per abc.net.au. Incident type: Cyber Intrusion; source-rated severity: Not stated. Science Minister Felix Ellis said an internal ICT system supporting routine technology functions was affected overnight on Friday, 11 December, and promptly isolated. The affected department was not disclosed. A government spokesperson said no personal data had been compromised; the minister said services were not disrupted and the public needed to take no action. The record uses the 12 December reporting date and does not classify the incident as a confirmed personal-data breach.",
+      "recordType": "public",
+      "sourceLabel": "abc.net.au",
+      "sourceUrl": "https://www.abc.net.au/news/2026-12-12/tasmanian-government-cyber-attack/107493074"
+    },
+    {
+      "id": "sourced-2026-12-d16fd006f19a9e918a7c",
+      "date": "2026-12-12",
+      "dateLabel": "12 December 2026 (reported)",
+      "location": "QLD, Australia",
+      "organisation": "Queensland Rural and Industry Development Authority (QRIDA)",
+      "industry": "Government & Public Sector",
+      "summary": "Publicly reported unauthorised-access incident involving Queensland Rural and Industry Development Authority (QRIDA), per abc.net.au. Incident type: Unauthorised Access; source-rated severity: Not stated. The Queensland minister said QRIDA's grant application portal was attacked and 12 individual profiles were accessed without authorisation. Those affected had been contacted. This was reported separately from the Department of Justice phishing incident. The record uses the 12 December public reporting date; the exact intrusion date was not established.",
+      "recordType": "public",
+      "sourceLabel": "abc.net.au",
+      "sourceUrl": "https://www.abc.net.au/news/2026-12-12/victims-witnesses-information-accessed-justice-dept-scam/107492478"
+    },
+    {
+      "id": "sourced-2026-12-1b103deec9c40222b821",
+      "date": "2026-12-12",
+      "dateLabel": "12 December 2026 (reported)",
+      "location": "QLD, Australia",
+      "organisation": "Yurika / Energy Queensland",
+      "industry": "Energy & utilities",
+      "summary": "Publicly reported unauthorised-access incident involving Yurika / Energy Queensland, per abc.net.au. Incident type: Unauthorised Access; source-rated severity: Not stated. On Saturday, 12 December, an energy-meter platform used by Yurika, an Energy Queensland subsidiary, was taken offline after unauthorised third-party access. The minister said further information would be provided as it became available. The report did not establish the data exposed or number of people affected. This was a separate incident from the Department of Justice and QRIDA reports.",
+      "recordType": "public",
+      "sourceLabel": "abc.net.au",
+      "sourceUrl": "https://www.abc.net.au/news/2026-12-12/victims-witnesses-information-accessed-justice-dept-scam/107492478"
+    },
+    {
+      "id": "sourced-2026-12-d35ab74e44b7e61b4393",
+      "date": "2026-12-11",
+      "dateLabel": "11 December 2026 (reported)",
+      "location": "Australia (national)",
+      "organisation": "David Jones",
+      "industry": "Retail & E-Commerce",
+      "summary": "Publicly reported data breach involving David Jones, per itnews.com.au. Incident type: Data breach; source-rated severity: Not stated. The retailer disclosed late on 11 December that a customer information system had been breached. Accessed information included names, email and postal addresses, telephone numbers, dates of birth, historical purchases and Rewards program information. David Jones said it had taken containment measures and engaged external investigators. As precautions, it required account password resets and suspended in-store redemption of emailed Rewards vouchers; online and app voucher redemption continued. The report did not establish an affected-customer total.",
+      "recordType": "public",
+      "sourceLabel": "itnews.com.au",
+      "sourceUrl": "https://www.itnews.com.au/news/david-jones-customer-information-system-breached-631063"
     }
   ],
   "csvImport": {
@@ -17927,12 +17987,12 @@
   },
   "sourcedImport": {
     "sourceFile": "incidents-sourced.csv",
-    "sourceRows": 77,
-    "uniqueOrganisationMonths": 75,
-    "mergedWithExisting": 58,
+    "sourceRows": 84,
+    "uniqueOrganisationMonths": 80,
+    "mergedWithExisting": 75,
     "dateRange": [
       "2026-10-04",
-      "2026-12-11"
+      "2026-12-14"
     ],
     "verification": "public media or organisation reports supplied with citation URLs; not independently verified",
     "actorHandling": "named groups are recorded as unverified actor claims; human error, insider and AI-agent entries as reported causes"
