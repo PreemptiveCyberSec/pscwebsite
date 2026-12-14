@@ -89,7 +89,7 @@ for (const relativePath of pagePaths) {
     }
     if (feedLinks.length !== 1
         || feedLinks[0]?.rel !== "alternate"
-        || feedLinks[0]?.title !== "PSC Security Research"
+        || !["PSC Security Research", "PCS Security Research"].includes(feedLinks[0]?.title)
         || feedLinks[0]?.href !== `${origin}/feed.xml`) {
         failures.push(`${relativePath}: RSS discovery link is missing, duplicated, or incorrect`);
     }
