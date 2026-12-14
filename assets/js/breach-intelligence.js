@@ -57,7 +57,7 @@
 
     function australiaLinked(record) {
         return !/^(?:International\b|Not stated$)/i.test(record.location)
-            && /Australia|\b(?:NSW|VIC|QLD|WA|SA|TAS|ACT|NT|Victoria|Queensland|Tasmania|Northern Territory|Sydney|Melbourne|Canberra|Perth|Geelong|Darwin|Hobart)\b/i.test(record.location);
+            && /Australia|\b(?:NSW|VIC|QLD|WA|SA|TAS|ACT|NT|New South Wales|Victoria|Queensland|Tasmania|Northern Territory|Sydney|Melbourne|Canberra|Perth|Geelong|Darwin|Hobart)\b/i.test(record.location);
     }
 
     function monthLabel(month) {
@@ -65,9 +65,8 @@
     }
 
     function renderAustraliaHeatmap(firstYear, lastYear, asOf) {
-        const linked = records.filter(australiaLinked);
         const counts = new Map();
-        for (const record of linked) {
+        for (const record of records) {
             const key = `${record.date.slice(0, 4)}:${recordMonth(record) ?? "unknown"}`;
             counts.set(key, (counts.get(key) || 0) + 1);
         }
@@ -119,11 +118,11 @@
             body.append(row);
         }
         setText(document.getElementById("australia-heatmap-caption"),
-            `${linked.length.toLocaleString("en-AU")} Australian-linked records · all sources · through ${asOf} · brightest cell: ${maximum} records`);
+            `${records.length.toLocaleString("en-AU")} Australian-linked records · all sources · through ${asOf} · brightest cell: ${maximum} records`);
     }
 
     function renderAustraliaTimeline() {
-        const yearRecords = selectedYearRecords().filter(australiaLinked);
+        const yearRecords = selectedYearRecords();
         const matching = yearRecords.filter(record => !timelineMonth.value
             || String(recordMonth(record) ?? "unknown") === timelineMonth.value)
             .sort((left, right) => (recordMonth(left) ?? 13) - (recordMonth(right) ?? 13)
@@ -533,13 +532,13 @@
         if (!dataset || !Array.isArray(dataset.records) || typeof dataset.asOf !== "string") {
             throw new Error("Incident data file has an invalid structure");
         }
-        records = dataset.records;
-        for (const record of records) {
+        for (const record of dataset.records) {
             if (!record.id || !/^\d{4}(?:-(?:0[1-9]|1[0-2])(?:-\d{2})?)?$/.test(record.date)
                 || !record.organisation || !record.location || !record.industry
                 || !record.summary || !Object.hasOwn(recordStatuses, record.recordType)) {
                 throw new Error(`Incident data contains an invalid record (${record.id || "unknown id"})`);
             }
+            records = dataset.records.filter(australiaLinked);
         }
         const recordYears = records.map((record) => Number(record.date.slice(0, 4)));
         const firstYear = Math.min(dataset.coverageStart, ...recordYears);
@@ -561,7 +560,8 @@
         elements.status.dataset.state = "ready";
         const actorClaims = records.filter((record) => record.recordType === "actor-claimed").length;
         const registerReports = records.filter((record) => record.recordType === "reported").length;
-        setText(elements.status, `${records.length} records loaded · ${actorClaims} actor-claim records · ${registerReports} unverified register reports.`);
+        const excluded = dataset.records.length - records.length;
+        setText(elements.status, `${records.length} Australian-linked records shown · ${excluded} international or unclassified records excluded from this view · ${actorClaims} actor-claim records · ${registerReports} unverified register reports.`);
         renderOverview();
         renderAustraliaHeatmap(firstYear, lastYear, dataset.asOf);
         refresh();
