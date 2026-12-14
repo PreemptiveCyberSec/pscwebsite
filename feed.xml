@@ -6,7 +6,34 @@
     <description>Defensive security research from Preemptive Cyber Security.</description>
     <language>en</language>
     <atom:link href="https://preemptivecybersec.com/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Mon, 07 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>AI Red Teaming: Understand the Failures, Build the Defenses, Prove the Fixes</title>
+      <link>https://preemptivecybersec.com/pages/blog/ai-red-teaming-prompt-injection-defenses-projects.html</link>
+      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/ai-red-teaming-prompt-injection-defenses-projects.html</guid>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Preemptive Cyber Security Research</dc:creator>
+      <category>AI Security</category>
+      <description>Learn how AI systems fail, safely test prompt injection and tool misuse, build layered defenses, and measure fixes through practical red teaming projects.</description>
+    </item>
+    <item>
+      <title>Australia&apos;s Cyberpocalypse: Why Boards Must Rethink Security, Budgets and Business Resilience</title>
+      <link>https://preemptivecybersec.com/pages/blog/australia-cyberpocalypse-ai-board-ciso-cio-strategy.html</link>
+      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/australia-cyberpocalypse-ai-board-ciso-cio-strategy.html</guid>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Preemptive Cyber Security</dc:creator>
+      <category>Cyber Resilience</category>
+      <description>Explore Australia&apos;s recent cyber incidents, AI-accelerated threats and practical priorities for boards, CISOs and CIOs on prevention, budgets and resilience.</description>
+    </item>
+    <item>
+      <title>CMDERS: Continuous Multi-Domain Exposure &amp; Resilience Simulation</title>
+      <link>https://preemptivecybersec.com/pages/blog/cmders-continuous-multi-domain-exposure-resilience-simulation.html</link>
+      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/cmders-continuous-multi-domain-exposure-resilience-simulation.html</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Viral Maniar</dc:creator>
+      <category>Exposure Management</category>
+      <description>CMDERS unifies exposure management, attack-path analysis, control validation and resilience testing across identity, cloud, OT, AI and suppliers, with a runnable worked example.</description>
+    </item>
     <item>
       <title>How to Use HELIOS: A Practical Guide to Threat-Modelling Space Data Centres</title>
       <link>https://preemptivecybersec.com/pages/blog/how-to-use-helios-space-data-centre-threat-framework.html</link>
@@ -429,33 +456,6 @@
       <dc:creator>Mike Chen</dc:creator>
       <category>Windows Defense · Reverse Engineering</category>
       <description>Understand position-independent C artifacts through defensive reverse engineering, memory forensics, and resilient detections.</description>
-    </item>
-    <item>
-      <title>Custom Userland Primitives: Detect the Invariants</title>
-      <link>https://preemptivecybersec.com/pages/blog/custom-userland-primitives-defense.html</link>
-      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/custom-userland-primitives-defense.html</guid>
-      <pubDate>Sat, 05 Sep 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Mike Chen</dc:creator>
-      <category>Windows Defense · Detection Design</category>
-      <description>A defender&apos;s taxonomy for custom userland injection primitives based on access, placement, execution, and effects.</description>
-    </item>
-    <item>
-      <title>Ghost Files: File Names, Handles, and Section Lifetime</title>
-      <link>https://preemptivecybersec.com/pages/blog/ghost-files-defense.html</link>
-      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/ghost-files-defense.html</guid>
-      <pubDate>Sat, 05 Sep 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Mike Chen</dc:creator>
-      <category>Windows Defense · File Forensics</category>
-      <description>Understand Windows delete-pending files, section objects, forensic timelines, and defensive monitoring for ghost-file behaviors.</description>
-    </item>
-    <item>
-      <title>KernelCallbackTable Injection: Validating GUI Callback Integrity</title>
-      <link>https://preemptivecybersec.com/pages/blog/kernel-callback-table-injection-defense.html</link>
-      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/kernel-callback-table-injection-defense.html</guid>
-      <pubDate>Sat, 05 Sep 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Mike Chen</dc:creator>
-      <category>Windows Defense · GUI Callbacks</category>
-      <description>Defensive analysis of KernelCallbackTable injection, GUI callback provenance, process memory, and resilient detection.</description>
     </item>
   </channel>
 </rss>
