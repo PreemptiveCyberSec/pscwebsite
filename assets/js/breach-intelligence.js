@@ -55,11 +55,6 @@
         return elements.scope.value === "all" || record.recordType === elements.scope.value;
     }
 
-    function australiaLinked(record) {
-        return !/^(?:International\b|Not stated$)/i.test(record.location)
-            && /Australia|\b(?:NSW|VIC|QLD|WA|SA|TAS|ACT|NT|New South Wales|Victoria|Queensland|Tasmania|Northern Territory|Sydney|Melbourne|Canberra|Perth|Geelong|Darwin|Hobart)\b/i.test(record.location);
-    }
-
     function monthLabel(month) {
         return month === null ? "Month not specified" : monthNames[month - 1];
     }
@@ -118,7 +113,7 @@
             body.append(row);
         }
         setText(document.getElementById("australia-heatmap-caption"),
-            `${records.length.toLocaleString("en-AU")} Australian-linked records · all sources · through ${asOf} · brightest cell: ${maximum} records`);
+            `${records.length.toLocaleString("en-AU")} collection records · all sources · through ${asOf} · brightest cell: ${maximum} records`);
     }
 
     function renderAustraliaTimeline() {
@@ -130,10 +125,10 @@
         const visible = matching.slice(0, timelineLimit);
         const container = document.getElementById("australia-timeline");
         container.replaceChildren();
-        setText(document.getElementById("australia-timeline-heading"), `${elements.year.value} · Australian-linked timeline`);
+        setText(document.getElementById("australia-timeline-heading"), `${elements.year.value} · Collection timeline`);
         setText(document.getElementById("australia-timeline-summary"),
-            matching.length ? `Showing ${visible.length} of ${matching.length} Australian-linked records · ${yearRecords.length} in this year and source selection.`
-                : "No Australian-linked records match this year, source and timeline month. This does not establish that no incidents occurred.");
+            matching.length ? `Showing ${visible.length} of ${matching.length} collection records · ${yearRecords.length} in this year and source selection.`
+                : "No collection records match this year, source and timeline month. This does not establish that no incidents occurred.");
         const groups = new Map();
         for (const record of visible) {
             const month = recordMonth(record);
@@ -538,8 +533,8 @@
                 || !record.summary || !Object.hasOwn(recordStatuses, record.recordType)) {
                 throw new Error(`Incident data contains an invalid record (${record.id || "unknown id"})`);
             }
-            records = dataset.records.filter(australiaLinked);
         }
+        records = dataset.records;
         const recordYears = records.map((record) => Number(record.date.slice(0, 4)));
         const firstYear = Math.min(dataset.coverageStart, ...recordYears);
         const lastYear = Math.max(dataset.coverageEnd, ...recordYears);
@@ -560,8 +555,7 @@
         elements.status.dataset.state = "ready";
         const actorClaims = records.filter((record) => record.recordType === "actor-claimed").length;
         const registerReports = records.filter((record) => record.recordType === "reported").length;
-        const excluded = dataset.records.length - records.length;
-        setText(elements.status, `${records.length} Australian-linked records shown · ${excluded} international or unclassified records excluded from this view · ${actorClaims} actor-claim records · ${registerReports} unverified register reports.`);
+        setText(elements.status, `${records.length} records loaded · ${actorClaims} actor-claim records · ${registerReports} unverified register reports.`);
         renderOverview();
         renderAustraliaHeatmap(firstYear, lastYear, dataset.asOf);
         refresh();
