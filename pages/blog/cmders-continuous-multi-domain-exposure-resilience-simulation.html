@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CMDERS: Continuous Multi-Domain Exposure &amp; Resilience Simulation | Preemptive Cyber Security</title>
+    <meta name="description" content="CMDERS unifies exposure management, attack-path analysis, control validation and resilience testing across identity, cloud, OT, AI and suppliers, with a runnable worked example.">
+    <meta name="theme-color" content="#030806">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <link rel="canonical" href="https://preemptivecybersec.com/pages/blog/cmders-continuous-multi-domain-exposure-resilience-simulation.html">
+    <link rel="alternate" type="application/rss+xml" title="PSC Security Research" href="https://preemptivecybersec.com/feed.xml">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="CMDERS: Continuous Multi-Domain Exposure &amp; Resilience Simulation | Preemptive Cyber Security">
+    <meta property="og:description" content="CMDERS unifies exposure management, attack-path analysis, control validation and resilience testing across identity, cloud, OT, AI and suppliers, with a runnable worked example.">
+    <meta property="og:url" content="https://preemptivecybersec.com/pages/blog/cmders-continuous-multi-domain-exposure-resilience-simulation.html">
+    <meta property="og:site_name" content="Preemptive Cyber Security">
+    <meta property="og:image" content="https://preemptivecybersec.com/assets/images/social/preemptive-cyber-security.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Preemptive Cyber Security — Know the Unknown">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="CMDERS: Continuous Multi-Domain Exposure &amp; Resilience Simulation | Preemptive Cyber Security">
+    <meta name="twitter:description" content="CMDERS unifies exposure management, attack-path analysis, control validation and resilience testing across identity, cloud, OT, AI and suppliers, with a runnable worked example.">
+    <meta name="twitter:image" content="https://preemptivecybersec.com/assets/images/social/preemptive-cyber-security.png">
+    <meta name="twitter:image:alt" content="Preemptive Cyber Security — Know the Unknown">
+    <meta property="article:published_time" content="2026-12-07">
+    <meta property="article:modified_time" content="2026-12-07">
+    <meta property="article:author" content="https://preemptivecybersec.com/pages/authors/viral-maniar.html">
+    <meta property="article:section" content="Exposure Management">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://api.fontshare.com">
+    <link href="https://api.fontshare.com/v2/css?f[]=sentient@400,500,600&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/animations.css">
+    <link rel="stylesheet" href="../../assets/css/blog.css">
+    <script type="application/ld+json" data-psc-structured-data>
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "BlogPosting",
+                "@id": "https://preemptivecybersec.com/pages/blog/cmders-continuous-multi-domain-exposure-resilience-simulation.html#article",
+                "mainEntityOfPage": "https://preemptivecybersec.com/pages/blog/cmders-continuous-multi-domain-exposure-resilience-simulation.html",
+                "headline": "CMDERS: Continuous Multi-Domain Exposure & Resilience Simulation",
+                "description": "CMDERS unifies exposure management, attack-path analysis, control validation and resilience testing across identity, cloud, OT, AI and suppliers, with a runnable worked example.",
+                "image": "https://preemptivecybersec.com/assets/images/social/preemptive-cyber-security.png",
+                "datePublished": "2026-12-07",
+                "dateModified": "2026-12-07",
+                "author": {
+                    "@type": "Person",
+                    "@id": "https://preemptivecybersec.com/pages/authors/viral-maniar.html#person",
+                    "name": "Viral Maniar",
+                    "url": "https://preemptivecybersec.com/pages/authors/viral-maniar.html"
+                },
+                "publisher": {"@id": "https://preemptivecybersec.com/#organization"},
+                "articleSection": "Exposure Management",
+                "inLanguage": "en"
+            },
+            {
+                "@type": "BreadcrumbList",
+                "@id": "https://preemptivecybersec.com/pages/blog/cmders-continuous-multi-domain-exposure-resilience-simulation.html#breadcrumb",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://preemptivecybersec.com/"},
+                    {"@type": "ListItem", "position": 2, "name": "Research", "item": "https://preemptivecybersec.com/pages/resources.html"},
+                    {"@type": "ListItem", "position": 3, "name": "CMDERS: Continuous Multi-Domain Exposure & Resilience Simulation", "item": "https://preemptivecybersec.com/pages/blog/cmders-continuous-multi-domain-exposure-resilience-simulation.html"}
+                ]
+            }
+        ]
+    }
+    </script>
+</head>
+<body>
+    <nav class="navbar" aria-label="Main navigation">
+        <div class="container">
+            <div class="nav-wrapper">
+                <a href="../../index.html" class="logo" aria-label="Preemptive Cyber Security home">
+                        <span class="logo-mark"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="21.5" stroke-width="1.5"/><g stroke-width="1"><ellipse cx="24" cy="24" rx="19" ry="7.5"/><ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(30 24 24)"/><ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(90 24 24)"/><ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(120 24 24)"/><ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(150 24 24)"/></g><circle cx="24" cy="24" r="2.8" fill="currentColor" stroke="none"/></svg></span>
+                        <span class="logo-word">
+                            <span class="logo-name">Preemptive <em>Cyber Security</em></span>
+                            <span class="logo-tag">Know the Unknown</span>
+                        </span>
+                    </a>
+                <button class="hamburger" id="hamburger" type="button" aria-label="Menu" aria-controls="nav-menu" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <ul class="nav-menu" id="nav-menu">
+                    <li><a href="../../pages/services.html">Services</a></li>
+                    <li><a href="../../pages/about.html">About</a></li>
+                    <li><a href="../../pages/team.html">Team</a></li>
+                    <li class="nav-dropdown">
+                        <a href="../../pages/resources.html" class="nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Resources<svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+                        <ul class="nav-dropdown-menu">
+                            <li><a href="../../pages/resources.html#blog">Blog</a></li>
+                            <li><a href="../../pages/resources.html#tools">Tools</a></li>
+                            <li><a href="../../pages/resources.html#talks">Talks &amp; Presentations</a></li>
+                            <li><a href="../../easm.html">EASM</a></li>
+                            <li><a href="../../skillscan.html">SkillScan</a></li>
+                            <li><a href="../../CI.html">Breach Intelligence</a></li>
+                            <li><a href="../../helios.html">HELIOS</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="../../llms.txt">llms.txt</a></li>
+                    <li><a href="../../pages/careers.html">Careers</a></li>
+                    <li class="nav-cta"><a href="../../pages/contact.html">Get in touch</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <main>
+        <article class="article ai-pentesting-article cmders-article">
+            <div class="container">
+                <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../resources.html">Research</a></li><li aria-current="page">CMDERS: Continuous Multi-Domain Exposure &amp; Resilience Simulation</li></ol></nav>
+                <div class="article-meta"><span class="cat">Exposure Management</span><span class="dot">//</span><time datetime="2026-12-07">7 December 2026</time><span class="dot">//</span><span>Framework and build guide</span></div>
+                <h1>CMDERS: Continuous Multi-Domain Exposure &amp; Resilience Simulation</h1>
+                <p class="article-lead">Attackers do not respect the boundaries of your security tools. A phishing email becomes a stolen identity, the identity becomes a cloud administrator, the administrator deletes backups, and the outage lands on a business service owned by someone who never saw a security alert. Each step lives in a different team's dashboard. CMDERS is a way to see — and rehearse — the whole chain continuously: which paths exist across every domain, which controls actually work, and whether the business recovers within the time it can tolerate.</p>
+                <div class="article-byline"><span class="avatar">VM</span><span>By <strong><a href="../authors/viral-maniar.html" rel="author">Viral Maniar</a></strong> &middot; Managing Director &amp; Principal Consultant</span></div>
+                <div class="prose">
+                    <p>Most organisations already do pieces of this. They run vulnerability scans, maybe an attack-path tool for Active Directory, an annual penetration test, a breach-and-attack-simulation product on endpoints, and a disaster-recovery test once a year. Each produces a report. Few of those reports talk to each other, and almost none answer the question a board actually asks: <em>if this goes wrong, how bad is it, and how fast do we recover?</em></p>
+                    <p>This article introduces <strong>Continuous Multi-Domain Exposure &amp; Resilience Simulation (CMDERS)</strong>, a term coined by Preemptive Cyber Security for an operating discipline that joins those pieces into one evidence-led loop. It builds on established practices — continuous threat exposure management, attack-path analysis, breach and attack simulation, threat-led testing, chaos engineering and business-continuity testing — rather than replacing them. The value is in the connections.</p>
+                    <div class="callout"><p><strong>Definition.</strong> CMDERS is the continuous practice of modelling an organisation's assets, identities, dependencies and business services across every domain; simulating how attacks and failures would propagate through them; validating the controls on those paths safely; and measuring whether critical services would stay within their impact tolerances — then using the results to fix the cheapest, highest-leverage weaknesses first and re-testing to prove the fix.</p></div>
+                    <div class="callout"><p><strong>A new system category, coined by Preemptive Cyber Security.</strong> CMDERS is a category PCS is defining, and our team is actively building a CMDERS product. Vendors serve individual pieces — exposure management, attack-path analysis, breach and attack simulation, resilience testing — but, to our knowledge, none yet offers them as one integrated, multi-domain system measured against business recovery tolerances. We are proud of our team for taking this on, because it comes directly from the real cyber and AI challenges our customers bring to us. This article explains the approach openly; the product will follow.</p></div>
+
+                    <nav class="article-toc" aria-label="Article contents">
+                        <h2>In this article</h2>
+                        <ol>
+                            <li><a href="#why">Why point-in-time security fails</a></li>
+                            <li><a href="#what">CMDERS, word by word</a></li>
+                            <li><a href="#relation">How CMDERS relates to what you already do</a></li>
+                            <li><a href="#domains">The nine domains</a></li>
+                            <li><a href="#loop">The CMDERS loop</a></li>
+                            <li><a href="#architecture">Reference architecture</a></li>
+                            <li><a href="#simulations">Four kinds of simulation</a></li>
+                            <li><a href="#example">Worked example: one model, three answers</a></li>
+                            <li><a href="#metrics">Metrics that matter</a></li>
+                            <li><a href="#safety">Safety, governance and rules of engagement</a></li>
+                            <li><a href="#regulation">Regulatory alignment</a></li>
+                            <li><a href="#maturity">Maturity model</a></li>
+                            <li><a href="#roadmap">A 90-day starting roadmap</a></li>
+                            <li><a href="#pitfalls">Pitfalls to avoid</a></li>
+                            <li><a href="#psc">How PCS can help</a></li>
+                        </ol>
+                    </nav>
+
+                    <h2 id="why">1. Why point-in-time security fails</h2>
+                    <p>Three changes have made traditional, periodic assessment insufficient on its own.</p>
+                    <h3>The attack surface changes daily</h3>
+                    <p>Cloud resources are created by pipelines, SaaS integrations are approved by business users, AI agents receive new tool permissions, and suppliers connect remotely. An annual penetration test describes an environment that may no longer exist by the time the report is read. A clean result in March says little about a misconfigured role created in April.</p>
+                    <h3>Real attacks cross domains</h3>
+                    <p>Modern intrusions chain small weaknesses across boundaries: a person, an endpoint, an identity provider, a SaaS mailbox, a cloud control plane, an operational-technology network. Each team can truthfully report that its own domain is "mostly fine" while the chain between them is wide open. Tools organised by domain cannot see risk that only exists in the joins.</p>
+                    <h3>Prevention is not the whole job</h3>
+                    <p>Regulators and boards increasingly ask about resilience — the ability to keep critical services within tolerable disruption and recover — not just whether an attack can be stopped. Recovery depends on things security tools rarely model: backup integrity, restore order, identity dependencies, supplier response times and manual workarounds. An organisation can have excellent preventive controls and still breach its recovery tolerance after one successful step.</p>
+                    <p>CMDERS responds to all three: <strong>continuous</strong> because the environment changes, <strong>multi-domain</strong> because attacks cross boundaries, and <strong>resilience</strong>-focused because prevention will sometimes fail.</p>
+
+                    <h2 id="what">2. CMDERS, word by word</h2>
+                    <div class="article-table-wrap" tabindex="0" role="region" aria-label="CMDERS components">
+                        <table class="article-table">
+                            <caption>What each word commits you to</caption>
+                            <thead><tr><th scope="col">Word</th><th scope="col">Commitment</th><th scope="col">What it rules out</th></tr></thead>
+                            <tbody>
+                                <tr><td>Continuous</td><td>The model and its results refresh on a cadence tied to change: new assets, identities, integrations, releases and threat intelligence.</td><td>An annual assessment treated as current all year.</td></tr>
+                                <tr><td>Multi-Domain</td><td>People, identity, endpoints, network, cloud, SaaS, applications, OT, AI systems and third parties are modelled in one connected graph.</td><td>Separate tools producing unconnected findings per team.</td></tr>
+                                <tr><td>Exposure</td><td>Exploitable, reachable conditions that lead to something the business values — not every vulnerability or misconfiguration.</td><td>Ranking by CVSS score alone, without reachability or impact.</td></tr>
+                                <tr><td>Resilience</td><td>Measuring whether critical services stay within impact tolerance and recover in time, assuming some attacks succeed.</td><td>Treating "no successful path" as the only acceptable result.</td></tr>
+                                <tr><td>Simulation</td><td>Safely rehearsing attacks and failures in models, controlled emulation and recovery drills, then validating the result.</td><td>Assuming a control works because it is configured or documented.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h2 id="relation">3. How CMDERS relates to what you already do</h2>
+                    <p>CMDERS is deliberately additive. Most of its inputs come from practices you may already run; what changes is that their outputs feed one model and one set of business-level measures.</p>
+                    <div class="article-table-wrap" tabindex="0" role="region" aria-label="Related practices">
+                        <table class="article-table">
+                            <caption>Existing practices and what CMDERS adds</caption>
+                            <thead><tr><th scope="col">Practice</th><th scope="col">What it does well</th><th scope="col">What CMDERS adds</th></tr></thead>
+                            <tbody>
+                                <tr><td>Continuous threat exposure management (CTEM, a programme model popularised by Gartner)</td><td>A repeating cycle of scoping, discovery, prioritisation, validation and mobilisation.</td><td>An explicit multi-domain graph and resilience measures, so prioritisation includes recovery, not only exploitability.</td></tr>
+                                <tr><td>Attack-path analysis</td><td>Finds chains to critical assets, often within one domain such as directory services or cloud.</td><td>Paths that cross domains, weighted by fix effort, with chokepoints calculated across all of them.</td></tr>
+                                <tr><td>Breach and attack simulation (BAS)</td><td>Safely emulates techniques to test whether controls block or detect them.</td><td>Ties each validation result to a step on a real path, so a detection gap is prioritised by what it exposes.</td></tr>
+                                <tr><td>Red teaming and threat-led penetration testing</td><td>Realistic, human-led adversary emulation with creative judgement.</td><td>A continuous baseline between engagements, and a model that turns red-team findings into regression tests.</td></tr>
+                                <tr><td>Chaos engineering</td><td>Deliberately injects failures to build confidence in system behaviour under stress.</td><td>Security-driven failure scenarios, such as a compromised identity provider or deleted backups.</td></tr>
+                                <tr><td>Business continuity and disaster-recovery testing</td><td>Proves restore procedures and continuity plans.</td><td>Recovery scenarios derived from realistic attack paths, measured against service tolerances.</td></tr>
+                                <tr><td>Tabletop exercises</td><td>Rehearse decisions, communication and escalation.</td><td>Scenarios grounded in paths that currently exist, with evidence instead of hypotheticals.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>If you already run a CTEM programme, CMDERS is best read as a way to give its <em>validation</em> stage more depth and to extend its scope from exposure to resilience.</p>
+
+                    <h2 id="domains">4. The nine domains</h2>
+                    <p>A domain is a part of the environment with its own owners, tooling and failure modes. The value of CMDERS comes from modelling the edges between them, so a domain is in scope when an attack or failure can enter, cross or end there.</p>
+                    <div class="article-table-wrap" tabindex="0" role="region" aria-label="CMDERS domains">
+                        <table class="article-table">
+                            <caption>Domains, typical exposures and safe simulation methods</caption>
+                            <thead><tr><th scope="col">Domain</th><th scope="col">Typical cross-domain exposures</th><th scope="col">Safe simulation method</th></tr></thead>
+                            <tbody>
+                                <tr><td>People and process</td><td>Phishing, help-desk MFA resets, approval fatigue, unclear escalation</td><td>Authorised phishing simulation, help-desk verification tests, tabletop exercises</td></tr>
+                                <tr><td>Identity</td><td>Standing privileged roles, token theft, federation trust, service accounts</td><td>Graph analysis of entitlements; emulation in test tenants; sign-in detection tests</td></tr>
+                                <tr><td>Endpoint</td><td>Credential reuse, local admin, unmanaged devices</td><td>Benign technique emulation on dedicated test hosts</td></tr>
+                                <tr><td>Network</td><td>Flat segments, permissive IT/OT rules, exposed management interfaces</td><td>Rule-set path analysis; controlled reachability probes</td></tr>
+                                <tr><td>Cloud</td><td>Over-privileged roles, public storage, deletable backups, cross-account trust</td><td>Policy simulation and configuration analysis; restore drills</td></tr>
+                                <tr><td>SaaS and applications</td><td>Broken authorisation, risky OAuth grants, exposed APIs</td><td>API authorisation testing in non-production; integration reviews</td></tr>
+                                <tr><td>Operational technology</td><td>Remote vendor access, flat control networks, legacy protocols</td><td>Model and replica-based analysis only; passive monitoring; never active tests on live control systems without the asset owner and safety engineer</td></tr>
+                                <tr><td>AI systems and agents</td><td>Prompt injection, over-scoped tool connectors, data leakage through inference</td><td>Agent red-teaming in sandboxes; tool-permission reviews; <a href="honey-canary-tokens-ai-inference-agents.html">honeytoken tripwires</a></td></tr>
+                                <tr><td>Third parties and supply chain</td><td>Shared vendor accounts, managed-service access, compromised software updates</td><td>Access mapping, contract and evidence review, joint exercises</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>Some organisations will need more. A space operator might add the space segment using <a href="../../helios.html">HELIOS</a>; a hospital might add medical devices. The principle is the same: model the joins.</p>
+
+                    <h2 id="loop">5. The CMDERS loop</h2>
+                    <p>CMDERS runs as a loop with six stages. Each turn should be small enough to complete in weeks, not quarters.</p>
+                    <figure class="diagram-figure cmders-diagram">
+                        <svg viewBox="0 0 440 600" role="img" aria-labelledby="loop-title loop-desc">
+                            <title id="loop-title">The CMDERS loop</title>
+                            <desc id="loop-desc">Six stages: Model critical services and dependencies; Discover exposures across domains; Simulate attack and failure paths; Validate controls on those paths safely; Measure against impact tolerances; Mobilise owners to fix the cheapest chokepoints; then re-run.</desc>
+                            <defs><marker id="loop-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#58f5a0"/></marker></defs>
+                            <g fill="#0a1710" stroke="#315b42">
+                                <rect x="40" y="15" width="360" height="72" rx="8"/><rect x="40" y="112" width="360" height="72" rx="8"/><rect x="40" y="209" width="360" height="72" rx="8"/><rect x="40" y="306" width="360" height="72" rx="8"/><rect x="40" y="403" width="360" height="72" rx="8"/><rect x="40" y="500" width="360" height="72" rx="8" stroke="#58f5a0"/>
+                            </g>
+                            <g fill="#dcece2" font-family="Inter, sans-serif" font-size="15" text-anchor="middle">
+                                <text x="220" y="45">1 · Model</text><text x="220" y="68" font-size="13" fill="#9DB8A6">Critical services, tolerances, dependencies</text>
+                                <text x="220" y="142">2 · Discover</text><text x="220" y="165" font-size="13" fill="#9DB8A6">Exposures and trust edges in every domain</text>
+                                <text x="220" y="239">3 · Simulate</text><text x="220" y="262" font-size="13" fill="#9DB8A6">Attack and failure propagation through the graph</text>
+                                <text x="220" y="336">4 · Validate</text><text x="220" y="359" font-size="13" fill="#9DB8A6">Safely test the controls on the paths found</text>
+                                <text x="220" y="433">5 · Measure</text><text x="220" y="456" font-size="13" fill="#9DB8A6">Paths, chokepoints, detection, recovery vs tolerance</text>
+                                <text x="220" y="530" fill="#58f5a0">6 · Mobilise and re-test</text><text x="220" y="553" font-size="13" fill="#9DB8A6">Fix cheapest chokepoints; prove the fix held</text>
+                            </g>
+                            <g stroke="#58f5a0" stroke-width="2" marker-end="url(#loop-arrow)"><path d="M220 87V105"/><path d="M220 184V202"/><path d="M220 281V299"/><path d="M220 378V396"/><path d="M220 475V493"/></g>
+                            <path d="M400 536 H425 V51 H408" fill="none" stroke="#58f5a0" stroke-width="1.5" stroke-dasharray="5 5" marker-end="url(#loop-arrow)"/>
+                        </svg>
+                        <figcaption class="diagram-caption">Figure 1: the CMDERS loop. The dashed return is triggered by change — a release, new integration, new threat intelligence or a fix — not only by the calendar.</figcaption>
+                    </figure>
+                    <ol>
+                        <li><strong>Model.</strong> Start with the business, not the network. List critical services, their impact tolerances (the maximum disruption the organisation can accept) and the components they depend on. Crown jewels are the assets whose compromise or loss breaches those tolerances.</li>
+                        <li><strong>Discover.</strong> Collect assets, identities, entitlements, network reachability, integrations and supplier access from each domain's authoritative source. Record trust edges — "X can act as or reach Y" — not just inventories.</li>
+                        <li><strong>Simulate.</strong> Compute how an attacker or failure could move from realistic entry points to crown jewels, and how disruption would propagate to services.</li>
+                        <li><strong>Validate.</strong> For the steps on those paths, safely test whether controls prevent or detect them. A path made of validated-undetected steps is worse than one with a working detection.</li>
+                        <li><strong>Measure.</strong> Express results in a small set of stable metrics that owners and executives can track over time.</li>
+                        <li><strong>Mobilise and re-test.</strong> Assign the highest-leverage fixes to accountable owners, then re-run the same scenarios to prove the change worked and has not regressed.</li>
+                    </ol>
+
+                    <h2 id="architecture">6. Reference architecture</h2>
+                    <p>CMDERS does not require one product. It requires a shared model, a set of simulation capabilities that write their results back to it, and a safety layer that controls anything touching live systems.</p>
+                    <figure class="diagram-figure cmders-diagram">
+                        <svg viewBox="0 0 440 660" role="img" aria-labelledby="arch-title arch-desc">
+                            <title id="arch-title">CMDERS reference architecture</title>
+                            <desc id="arch-desc">Domain connectors feed an exposure graph and service model. A scenario library drives four simulation engines through a safety controller. Results flow into a metrics store and then into owners' workflows, with re-test results returning to the graph.</desc>
+                            <defs><marker id="arch-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#58f5a0"/></marker></defs>
+                            <g fill="#0a1710" stroke="#315b42">
+                                <rect x="25" y="15" width="390" height="80" rx="8"/>
+                                <rect x="25" y="125" width="390" height="80" rx="8" stroke="#58f5a0"/>
+                                <rect x="25" y="235" width="190" height="70" rx="8"/><rect x="225" y="235" width="190" height="70" rx="8"/>
+                                <rect x="25" y="335" width="190" height="62" rx="8"/><rect x="225" y="335" width="190" height="62" rx="8"/><rect x="25" y="407" width="190" height="62" rx="8"/><rect x="225" y="407" width="190" height="62" rx="8"/>
+                                <rect x="25" y="500" width="390" height="62" rx="8"/>
+                                <rect x="25" y="590" width="390" height="55" rx="8"/>
+                            </g>
+                            <g fill="#dcece2" font-family="Inter, sans-serif" font-size="14" text-anchor="middle">
+                                <text x="220" y="45">Domain connectors</text><text x="220" y="70" font-size="12" fill="#9DB8A6">Identity · cloud · endpoint · network · SaaS · OT · AI · suppliers</text>
+                                <text x="220" y="155" fill="#58f5a0">Exposure graph + service model</text><text x="220" y="180" font-size="12" fill="#9DB8A6">Nodes, trust edges, fix effort, tolerances</text>
+                                <text x="120" y="265">Scenario library</text><text x="120" y="287" font-size="12" fill="#9DB8A6">ATT&amp;CK-mapped, failures</text>
+                                <text x="320" y="265">Safety controller</text><text x="320" y="287" font-size="12" fill="#9DB8A6">Scope, approval, kill switch</text>
+                                <text x="120" y="363">Attack-path engine</text><text x="120" y="383" font-size="12" fill="#9DB8A6">graph analysis</text>
+                                <text x="320" y="363">Control validation</text><text x="320" y="383" font-size="12" fill="#9DB8A6">safe emulation</text>
+                                <text x="120" y="435">Resilience engine</text><text x="120" y="455" font-size="12" fill="#9DB8A6">failure and recovery</text>
+                                <text x="320" y="435">Business impact</text><text x="320" y="455" font-size="12" fill="#9DB8A6">service dependencies</text>
+                                <text x="220" y="528">Metrics store and evidence</text><text x="220" y="548" font-size="12" fill="#9DB8A6">Trends, regressions, audit trail</text>
+                                <text x="220" y="615">Owners' workflow: tickets, risk register, board reporting</text>
+                            </g>
+                            <g stroke="#58f5a0" stroke-width="2" marker-end="url(#arch-arrow)"><path d="M220 95V118"/><path d="M120 205V228"/><path d="M320 205V228"/><path d="M220 469V493"/><path d="M220 562V583"/></g>
+                            <path d="M25 617 H10 V165 H18" fill="none" stroke="#58f5a0" stroke-width="1.5" stroke-dasharray="5 5" marker-end="url(#arch-arrow)"/>
+                        </svg>
+                        <figcaption class="diagram-caption">Figure 2: reference architecture. Anything that touches a live system passes through the safety controller; graph-only simulations do not need to.</figcaption>
+                    </figure>
+                    <ul>
+                        <li><strong>Domain connectors</strong> read from authoritative sources with read-only credentials: identity providers, cloud APIs, endpoint management, firewall rule sets, SaaS admin APIs, CMDB, supplier registers and AI agent tool catalogues.</li>
+                        <li><strong>The exposure graph and service model</strong> is the heart of CMDERS — a living digital twin of how things can reach and act on each other, plus which business services depend on which components. Each edge carries attributes such as the technique, its latest validation outcome and the effort required to remove it.</li>
+                        <li><strong>The scenario library</strong> holds attack scenarios mapped to MITRE ATT&amp;CK, failure scenarios (provider outage, backup loss, identity-provider compromise) and recovery procedures.</li>
+                        <li><strong>The safety controller</strong> enforces scope, approvals, time windows, rate limits and a kill switch for any active test. It is the difference between a programme and an incident.</li>
+                        <li><strong>Simulation engines</strong> are described in the next section. Some are graph computations; some are controlled actions; all write results back to the graph.</li>
+                        <li><strong>The metrics store</strong> keeps every run, so trends and regressions are visible and evidence is available for audit.</li>
+                        <li><strong>Workflow integration</strong> turns findings into owned tickets and risk entries, and closes them only when a re-test passes.</li>
+                    </ul>
+
+                    <h2 id="simulations">7. Four kinds of simulation</h2>
+                    <h3>7.1 Attack-path simulation</h3>
+                    <p>A pure computation over the graph: from realistic entry points (a phished user, an internet-facing API, a supplier connection, a help-desk call), which sequences of steps reach crown jewels? It is safe because nothing is executed. Its outputs are path counts, the domains each path crosses, and — most useful — <strong>chokepoints</strong>: the smallest or cheapest set of steps whose removal breaks every path. In graph terms this is a weighted minimum cut, and it turns "hundreds of findings" into "these five fixes".</p>
+                    <h3>7.2 Control validation</h3>
+                    <p>For steps on real paths, emulate the technique safely and record whether it was <em>prevented</em>, <em>detected</em> or <em>missed</em>. Use benign emulation on dedicated test assets, test tenants or replicas, and prefer read-only checks where they give the same answer. The result updates the edge: a path built from validated-missed steps has no detection opportunity at all.</p>
+                    <h3>7.3 Resilience simulation</h3>
+                    <p>Assume a step succeeds and ask what happens next. Inject failures — in models first, then in controlled drills: lose the identity provider, encrypt a database, delete snapshots, cut a supplier connection. Measure detection time, containment time, restore time and data loss. Chaos-engineering principles apply: start with a hypothesis about steady state, limit the blast radius, and run in production only when you have confidence and an abort path.</p>
+                    <h3>7.4 Business-impact simulation</h3>
+                    <p>Propagate component impact to business services through the dependency model and compare predicted recovery with each service's tolerance. This is where security results become business results: "customer billing would be unavailable for an estimated 96 hours against a tolerance of 24" is a sentence an executive can act on.</p>
+
+                    <h2 id="example">8. Worked example: one model, three answers</h2>
+                    <p>The following is a deliberately small, synthetic model of a fictional energy retailer, implemented in a dependency-free script you can run and modify. Download <a href="../../examples/cmders-sim.mjs" download>cmders-sim.mjs</a> and <a href="../../examples/cmders-sim.test.mjs" download>its tests</a>; they need Node.js 18 or newer and nothing else.</p>
+                    <p>The model has 14 components across nine domains, four entry points (a phished user, a help-desk call, a vendor VPN and a public API), three crown jewels (billing database, cloud backups and the SCADA HMI) and two business services. Each step records the latest safe validation outcome and a relative <em>fix effort</em> — 1 for a configuration change, up to 10 for something that cannot be fully eliminated, such as phishing.</p>
+                    <figure class="diagram-figure cmders-diagram">
+                        <svg viewBox="0 0 440 470" role="img" aria-labelledby="graph-title graph-desc">
+                            <title id="graph-title">Synthetic multi-domain attack graph</title>
+                            <desc id="graph-desc">Entry points: phished user, help desk, vendor VPN and public API. The phished user reaches a workstation, which reaches the identity provider and a jump host. The help desk reaches the identity provider. The identity provider reaches Microsoft 365 and a cloud admin role. Microsoft 365 reaches an AI agent, which reaches the billing database. The cloud admin reaches backups and the billing database. The jump host and vendor VPN reach the OT historian, which reaches the SCADA HMI. The public API reaches the billing database. Five highlighted chokepoint edges break every path.</desc>
+                            <defs><marker id="g-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#5C7263"/></marker><marker id="g-cut" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#FF6B6B"/></marker></defs>
+                            <g font-family="Inter, sans-serif" font-size="12" text-anchor="middle">
+                                <g fill="#0a1710" stroke="#E9C46A"><rect x="10" y="20" width="92" height="34" rx="6"/><rect x="118" y="20" width="92" height="34" rx="6"/><rect x="226" y="20" width="92" height="34" rx="6"/><rect x="334" y="20" width="96" height="34" rx="6"/></g>
+                                <g fill="#E9C46A"><text x="56" y="42">Phished user</text><text x="164" y="42">Help desk</text><text x="272" y="42">Vendor VPN</text><text x="382" y="42">Public API</text></g>
+                                <g fill="#0a1710" stroke="#315b42"><rect x="10" y="110" width="92" height="34" rx="6"/><rect x="118" y="110" width="92" height="34" rx="6"/><rect x="10" y="200" width="92" height="34" rx="6"/><rect x="118" y="200" width="92" height="34" rx="6"/><rect x="226" y="200" width="92" height="34" rx="6"/><rect x="118" y="290" width="92" height="34" rx="6"/><rect x="226" y="110" width="92" height="34" rx="6"/></g>
+                                <g fill="#dcece2"><text x="56" y="132">Workstation</text><text x="164" y="132">Identity (IdP)</text><text x="56" y="222">Jump host</text><text x="164" y="222">Microsoft 365</text><text x="272" y="222">Cloud admin</text><text x="164" y="312">AI agent</text><text x="272" y="132">OT historian</text></g>
+                                <g fill="#0a1710" stroke="#FF6B6B"><rect x="226" y="380" width="92" height="34" rx="6"/><rect x="334" y="380" width="96" height="34" rx="6"/><rect x="334" y="110" width="96" height="34" rx="6"/></g>
+                                <g fill="#FF6B6B"><text x="272" y="402">Billing DB</text><text x="382" y="402">Backups</text><text x="382" y="132">SCADA HMI</text></g>
+                            </g>
+                            <g stroke="#5C7263" stroke-width="1.5" fill="none" marker-end="url(#g-arrow)">
+                                <path d="M56 54V104"/><path d="M102 127H112"/><path d="M164 54V104"/><path d="M56 144V194"/><path d="M164 144V194"/><path d="M164 234V284"/><path d="M318 127H328"/><path d="M296 234L370 376"/><path d="M272 234V374"/>
+                            </g>
+                            <g stroke="#FF6B6B" stroke-width="2.5" fill="none" stroke-dasharray="6 4" marker-end="url(#g-cut)">
+                                <path d="M90 200L222 142"/><path d="M272 54V104"/><path d="M200 324L250 376"/><path d="M430 37H436V368H300V374"/><path d="M190 144L262 196"/>
+                            </g>
+                        </svg>
+                        <figcaption class="diagram-caption">Figure 3: the synthetic graph. Red dashed edges are the cheapest cut the script finds. Cloud admin → Billing DB stays solid because cutting Identity → Cloud admin upstream already blocks it.</figcaption>
+                    </figure>
+                    <p>Run it:</p>
+                    <pre><code class="language-powershell">node --test .\examples\cmders-sim.test.mjs
+node .\examples\cmders-sim.mjs</code></pre>
+                    <p>The output (unchanged from an actual run):</p>
+                    <pre><code class="language-text">== Baseline ==
+Attack paths to crown jewels: 9
+Paths with no detection opportunity: 3
+Most domains crossed by one path: 6
+Cheapest fixes that break every path: 5 steps, total effort 8
+  - jump-host -&gt; ot-historian: IT/OT firewall allows RDP (effort 1)
+  - vendor-vpn -&gt; ot-historian: Shared vendor account (effort 2)
+  - idp -&gt; cloud-admin: Standing privileged role (effort 1)
+  - ai-agent -&gt; billing-db: Over-scoped agent connector (effort 1)
+  - public-api -&gt; billing-db: Broken object-level authorisation (effort 3)
+Customer billing: recovery 96h vs tolerance 24h -&gt; BREACHED
+Grid operations: recovery 5h vs tolerance 4h -&gt; BREACHED
+
+== After fixing the minimum cut ==
+Attack paths to crown jewels: 0
+...
+Customer billing: not reachable
+Grid operations: not reachable
+
+== Assume breach: only immutable backups added ==
+Attack paths to crown jewels: 7
+Paths with no detection opportunity: 3
+...
+Customer billing: recovery 8h vs tolerance 24h -&gt; WITHIN
+Grid operations: recovery 5h vs tolerance 4h -&gt; BREACHED</code></pre>
+                    <h3>Answer 1: fix five things, not fourteen</h3>
+                    <p>There are 14 weak steps in the model, and a domain-by-domain review would generate tickets for all of them. The weighted minimum cut shows that five changes — total effort 8 — break all nine paths: close RDP across the IT/OT firewall, replace the shared vendor account, move cloud administration to just-in-time privilege, scope the AI agent's connector, and fix the API's object-level authorisation. Notably, it does <em>not</em> ask you to eliminate phishing (effort 10); it works around it. That is the practical meaning of prioritising by exposure rather than by finding.</p>
+                    <h3>Answer 2: some paths have no chance of being caught</h3>
+                    <p>Three paths consist entirely of steps that validation showed are missed — for example, help desk → identity provider → cloud admin → billing database. Even before fixes land, these tell the detection team exactly which techniques need coverage, and why: each is the only warning you would get on a path to a crown jewel. The longest path crosses six domains — people, endpoint, identity, SaaS, AI and application — which no single domain team would ever see whole.</p>
+                    <h3>Answer 3: resilience is a separate question</h3>
+                    <p>The assume-breach run adds only immutable backups. Seven attack paths remain, so exposure is barely improved — but customer billing's predicted recovery drops from 96 hours to 8, inside its 24-hour tolerance, because the backups can no longer be deleted. Grid operations still breaches its 4-hour tolerance by an hour, because OT recovery is slow regardless of backups. The lesson: exposure metrics and resilience metrics move independently, and you need both to decide what to fund.</p>
+                    <div class="callout"><p><strong>Keep the example in proportion.</strong> The model is synthetic and simplified: recovery assumes components are restored in parallel, fix efforts are judgements, and paths are enumerated exhaustively, which does not scale to large graphs. Real programmes need authoritative data, bounded path search, and recovery models validated by drills. The method transfers; the numbers do not.</p></div>
+
+                    <h2 id="metrics">9. Metrics that matter</h2>
+                    <p>Choose a few metrics, define them precisely, and keep the definitions stable so trends mean something. Each should answer a question an owner or executive would ask.</p>
+                    <div class="article-table-wrap" tabindex="0" role="region" aria-label="CMDERS metrics">
+                        <table class="article-table">
+                            <caption>Recommended CMDERS metrics</caption>
+                            <thead><tr><th scope="col">Metric</th><th scope="col">Definition</th><th scope="col">Question it answers</th></tr></thead>
+                            <tbody>
+                                <tr><td>Paths to crown jewels</td><td>Count of distinct entry-to-crown-jewel paths within a bounded length</td><td>How many ways in are there right now?</td></tr>
+                                <tr><td>Cheapest-cut effort</td><td>Total fix effort of the weighted minimum cut</td><td>How much work would close every path?</td></tr>
+                                <tr><td>Undetectable paths</td><td>Paths where every step was validated as missed</td><td>Where would we get no warning at all?</td></tr>
+                                <tr><td>Cross-domain paths</td><td>Paths crossing three or more domains</td><td>How much risk lives between teams?</td></tr>
+                                <tr><td>Control efficacy</td><td>Share of validated steps prevented or detected, per technique and domain</td><td>Do our controls work as configured?</td></tr>
+                                <tr><td>Time to detect (simulated)</td><td>Time from emulated action to alert in the SOC queue</td><td>How fast would we notice?</td></tr>
+                                <tr><td>Recovery vs tolerance</td><td>Predicted or drilled recovery time divided by impact tolerance, per critical service</td><td>Would we stay within what the business can accept?</td></tr>
+                                <tr><td>Exposure half-life</td><td>Median time for a newly discovered path to be closed</td><td>How quickly do we respond to new exposure?</td></tr>
+                                <tr><td>Regression rate</td><td>Share of previously closed paths or passed validations that fail again</td><td>Do fixes stay fixed?</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>Avoid vanity metrics such as total vulnerabilities found or number of simulations run. A rising simulation count with flat recovery-versus-tolerance results is activity, not improvement.</p>
+
+                    <h2 id="safety">10. Safety, governance and rules of engagement</h2>
+                    <p>Simulation that touches live systems can cause the outage it is meant to prevent. CMDERS treats safety as an architectural component, not a disclaimer.</p>
+                    <ul>
+                        <li><strong>Graph first.</strong> Answer as much as possible with computation over the model. It is free, safe and repeatable.</li>
+                        <li><strong>Written authority and scope.</strong> Every active test has an approved scope, owner, time window, expected effect and abort criteria, signed by people entitled to accept the risk.</li>
+                        <li><strong>Benign emulation.</strong> Use techniques that demonstrate a control's behaviour without destructive payloads, real data exfiltration or credential misuse beyond the test.</li>
+                        <li><strong>Operational technology is different.</strong> Do not run active tests against live safety or control systems. Use replicas, passive analysis and engineering review with the asset owner and safety engineer.</li>
+                        <li><strong>AI agents are actors.</strong> Test agent behaviour in sandboxes with scoped tools; treat a prompt-injection success as a path step, not a curiosity.</li>
+                        <li><strong>Kill switch and observability.</strong> Active tests must be stoppable instantly and visible to operations so a test is never mistaken for a real incident, or the reverse.</li>
+                        <li><strong>Data protection.</strong> The exposure graph is a map of how to compromise the organisation. Protect it like the most sensitive penetration-test report you hold, with least-privilege access and audit.</li>
+                        <li><strong>Suppliers and customers.</strong> Never test a third party's systems without their written permission; model their access instead.</li>
+                    </ul>
+
+                    <h2 id="regulation">11. Regulatory alignment</h2>
+                    <p>CMDERS is not a compliance framework, but its evidence maps naturally onto several regimes that expect organisations to understand and test their resilience. Confirm your specific obligations with the relevant regulator and your advisers; the notes below describe where CMDERS outputs are typically useful.</p>
+                    <div class="article-table-wrap" tabindex="0" role="region" aria-label="Regulatory alignment">
+                        <table class="article-table">
+                            <caption>Where CMDERS evidence helps</caption>
+                            <thead><tr><th scope="col">Regime</th><th scope="col">Relevant expectation (summary)</th><th scope="col">CMDERS evidence</th></tr></thead>
+                            <tbody>
+                                <tr><td>APRA CPS 230 Operational Risk Management (Australia)</td><td>Identify critical operations, set tolerance levels, manage material service providers, and test business continuity under severe but plausible scenarios</td><td>Service model with tolerances; supplier access in the graph; scenario-based recovery measured against tolerance</td></tr>
+                                <tr><td>SOCI Act critical infrastructure obligations (Australia)</td><td>Risk management programmes for critical infrastructure assets, including cyber and supply-chain hazards</td><td>Cross-domain exposure evidence, including IT/OT and vendor paths</td></tr>
+                                <tr><td>EU Digital Operational Resilience Act (DORA)</td><td>ICT risk management and a digital operational resilience testing programme, with threat-led penetration testing for certain entities</td><td>Continuous testing baseline between threat-led tests; third-party ICT dependency mapping</td></tr>
+                                <tr><td>NIST Cybersecurity Framework 2.0</td><td>Outcomes across Govern, Identify, Protect, Detect, Respond and Recover</td><td>Measured outcomes for Identify (exposure), Detect (validation) and Recover (drills)</td></tr>
+                                <tr><td>ASD Essential Eight (Australia)</td><td>Mitigation strategies with maturity levels, such as restricting administrative privileges and regular backups</td><td>Validation that the controls are effective on real paths, not only implemented</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h2 id="maturity">12. Maturity model</h2>
+                    <div class="article-table-wrap" tabindex="0" role="region" aria-label="CMDERS maturity">
+                        <table class="article-table">
+                            <caption>CMDERS maturity levels</caption>
+                            <thead><tr><th scope="col">Level</th><th scope="col">Characteristics</th><th scope="col">Next step</th></tr></thead>
+                            <tbody>
+                                <tr><td>0 · Periodic</td><td>Annual tests and scans per domain; findings in separate reports; no service model</td><td>Name critical services and tolerances</td></tr>
+                                <tr><td>1 · Connected</td><td>Critical services and crown jewels defined; manual path analysis for one or two scenarios</td><td>Build a graph from two domains' authoritative data</td></tr>
+                                <tr><td>2 · Modelled</td><td>Automated graph across several domains; chokepoints calculated; findings prioritised by path</td><td>Attach validation outcomes to path steps</td></tr>
+                                <tr><td>3 · Validated</td><td>Safe control validation on path steps; recovery drills measured against tolerances; metrics trended</td><td>Trigger runs on change and gate releases on regressions</td></tr>
+                                <tr><td>4 · Continuous</td><td>Change-triggered simulation across all in-scope domains; fixes closed only on re-test; board reporting in service terms</td><td>Extend to suppliers' joint exercises and emerging domains</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>Many organisations start at level 0 or 1. Level 2 is where the return on effort becomes obvious, because chokepoint analysis immediately shrinks remediation backlogs.</p>
+
+                    <h2 id="roadmap">13. A 90-day starting roadmap</h2>
+                    <ol>
+                        <li><strong>Days 1–15: frame.</strong> Pick two or three critical services. Agree impact tolerances with their business owners. Identify crown jewels and a short list of realistic entry points. Agree rules of engagement.</li>
+                        <li><strong>Days 16–40: model.</strong> Build a first graph from authoritative sources in the two domains that matter most for those services — commonly identity and cloud. Add known cross-domain joins manually: supplier access, IT/OT links, AI agent tools.</li>
+                        <li><strong>Days 41–60: simulate and validate.</strong> Calculate paths and the weighted cut. Safely validate detection for each step on the top paths. Run one tabletop and one restore drill on the most exposed service.</li>
+                        <li><strong>Days 61–80: mobilise.</strong> Assign the chokepoint fixes and detection gaps to owners with dates. Report results in service terms: paths, cut effort and recovery versus tolerance.</li>
+                        <li><strong>Days 81–90: re-test and decide.</strong> Re-run the same scenarios to prove the fixes. Compare before and after, then decide which domains and services to add in the next cycle.</li>
+                    </ol>
+
+                    <h2 id="pitfalls">14. Pitfalls to avoid</h2>
+                    <ul>
+                        <li><strong>Boiling the ocean.</strong> Modelling everything before simulating anything. Start with a few services and grow.</li>
+                        <li><strong>Graph without validation.</strong> A theoretical path may be blocked by a control nobody modelled; an "impossible" one may exist through an undocumented integration. Validate the top paths.</li>
+                        <li><strong>Validation without paths.</strong> Testing every technique everywhere produces noise. Test steps that sit on paths to things that matter.</li>
+                        <li><strong>Ignoring recovery.</strong> Zero paths today is not a guarantee. Measure recovery against tolerance regardless.</li>
+                        <li><strong>Stale data.</strong> A graph built from a spreadsheet goes stale within weeks. Use authoritative sources and refresh on change.</li>
+                        <li><strong>Unsafe testing.</strong> One outage caused by an over-ambitious simulation can end a programme. The safety controller exists for a reason.</li>
+                        <li><strong>Reporting activity.</strong> Executives need to know whether critical services would stay within tolerance, not how many tests ran.</li>
+                    </ul>
+
+                    <h2 id="psc">15. How PCS can help</h2>
+                    <p>CMDERS grew out of our consulting work. Again and again, customers facing real cyber and AI challenges had good tools in every domain but no way to see — or rehearse — the chains between them. We could not find a product that joined those pieces, so our team set out to build one. We are proud of that work, and of the people doing it.</p>
+                    <p>While the CMDERS product is in active development, you do not have to wait. A typical engagement frames critical services and tolerances with your business owners, builds a first multi-domain exposure graph from your authoritative data, calculates chokepoints, safely validates controls on the highest-risk paths, runs a recovery drill, and hands over a measured baseline with a prioritised, re-testable remediation plan. Our offensive testing covers the domains in this article — including identity, cloud, applications, OT-aware assessment and AI agents — and our defensive team can turn validation gaps into detections. Early engagements also shape the product, so customers working with us now help decide what CMDERS becomes.</p>
+                    <p>Explore our <a href="../services.html#offensive">offensive security</a>, <a href="../services.html#defensive">defensive security</a> and <a href="../services.html#ai">AI security</a> services, or <a href="../contact.html">talk to us about a CMDERS baseline or early access to the product</a>.</p>
+
+                    <h2 id="references">References</h2>
+                    <ol class="article-sources">
+                        <li><a href="https://attack.mitre.org/" target="_blank" rel="noopener noreferrer">MITRE ATT&amp;CK</a> and <a href="https://d3fend.mitre.org/" target="_blank" rel="noopener noreferrer">MITRE D3FEND</a> — adversary techniques and defensive countermeasures for scenario libraries.</li>
+                        <li>Gartner, Continuous Threat Exposure Management (CTEM) — the scoping, discovery, prioritisation, validation and mobilisation cycle referred to in section 3.</li>
+                        <li><a href="https://principlesofchaos.org/" target="_blank" rel="noopener noreferrer">Principles of Chaos Engineering</a>.</li>
+                        <li><a href="https://www.apra.gov.au/operational-risk-management" target="_blank" rel="noopener noreferrer">APRA: CPS 230 Operational Risk Management</a>.</li>
+                        <li><a href="https://www.cisc.gov.au/" target="_blank" rel="noopener noreferrer">Cyber and Infrastructure Security Centre (SOCI Act)</a>.</li>
+                        <li><a href="https://eur-lex.europa.eu/eli/reg/2022/2554/oj" target="_blank" rel="noopener noreferrer">Regulation (EU) 2022/2554 — Digital Operational Resilience Act</a>.</li>
+                        <li><a href="https://www.nist.gov/cyberframework" target="_blank" rel="noopener noreferrer">NIST Cybersecurity Framework 2.0</a>.</li>
+                        <li><a href="https://www.cyber.gov.au/resources-business-and-government/essential-cyber-security/essential-eight" target="_blank" rel="noopener noreferrer">ASD Essential Eight</a>.</li>
+                    </ol>
+
+                    <h2>From findings to foresight</h2>
+                    <p>Security programmes have spent years getting better at finding problems. CMDERS is about knowing which problems matter, proving whether defences work where it counts, and rehearsing recovery before it is needed. Start with one service, one graph and one drill. The first time a five-item chokepoint list replaces a five-hundred-item backlog, the case for doing it continuously makes itself.</p>
+                </div>
+            </div>
+        </article>
+    </main>
+    <footer class="footer">
+        <div class="container"><div class="footer-bottom"><p>&copy; 2026 Preemptive Cyber Security</p><ul class="footer-links"><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li><li><a href="../contact.html">Contact</a></li><li data-psc-footer-rss><a href="../../feed.xml" type="application/rss+xml">RSS</a></li></ul></div></div>
+    </footer>
+    <script src="../../assets/js/main.js"></script>
+</body>
+</html>
