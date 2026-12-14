@@ -140,14 +140,14 @@
             <section class="ci-overview" aria-labelledby="overview-heading">
                 <div class="ci-panel-heading">
                     <div><span class="ci-overline">Collection overview // 2000-2026</span><h2 id="overview-heading">Incident record trends</h2></div>
-                    <span class="ci-panel-unit">Australian-linked · 2026 YTD</span>
+                    <span class="ci-panel-unit">Full collection · 2026 YTD</span>
                 </div>
-                <p class="ci-chart-caption">Australian-linked records by calendar year and record type. All years and sources; independent of the filters below. International and unclassified locations are excluded from all dashboard views. Zero means no records in this view, not no incidents.</p>
+                <p class="ci-chart-caption">Retained collection records by calendar year and record type. All years and sources; independent of the filters below. Zero means no records in this collection, not no incidents.</p>
                 <ul id="trend-legend" class="ci-trend-legend" aria-label="Trend series"></ul>
                 <div class="ci-trend-scroll"><div id="year-trend" class="ci-year-trend"></div></div>
                 <details class="ci-trend-data"><summary>Yearly counts</summary><div class="ci-table-wrap"><table class="ci-table"><caption>Retained records, 2000-2026; 2026 is year-to-date</caption><thead><tr><th scope="col">Year</th><th scope="col">All records</th><th scope="col">Public disclosures</th><th scope="col">Actor claims (unverified)</th><th scope="col">Register reports (unverified)</th><th scope="col">Reference only</th></tr></thead><tbody id="trend-data-rows"></tbody></table></div></details>
                 <h3 class="ci-overview-subheading">Collection pulse</h3>
-                <div id="collection-pulse" class="ci-pulse-grid" aria-label="Australian-linked collection summary"></div>
+                <div id="collection-pulse" class="ci-pulse-grid" aria-label="Full collection summary"></div>
                 <div class="ci-overview-breakdowns">
                     <section aria-labelledby="year-ranking-heading"><h3 id="year-ranking-heading">Records by year</h3><div id="year-ranking" class="ci-bar-chart"></div></section>
                     <section aria-labelledby="industry-ranking-heading"><h3 id="industry-ranking-heading">Top industries</h3><div id="industry-ranking" class="ci-bar-chart"></div></section>
@@ -160,18 +160,18 @@
                     <div><span class="ci-overline">Australia // Connected history</span><h2 id="australia-view-heading">Explore the Australian footprint</h2></div>
                     <span class="ci-panel-unit">2000–2026 · 2026 YTD</span>
                 </div>
-                <p class="ci-chart-caption">Australian operations and impacts, based on recorded locations or Australia source tags—not headquarters. International and unstated locations are excluded. Tags do not independently confirm Australian impact; source-status labels remain unchanged.</p>
+                <p class="ci-chart-caption">Uses the full register, matching the collection pulse and bar graphs. International and unstated-location records are retained and labelled as supplied; inclusion does not confirm Australian impact or headquarters. Source-status labels remain unchanged.</p>
                 <h3>Year × month activity</h3>
                 <p class="ci-chart-caption">All years and record types. Select a cell to explore its timeline. Numbers are retained records, not unique or confirmed breaches. Colour uses a square-root scale to reveal quieter years; zero means no records in this collection.</p>
-                <div class="ci-heatmap-scroll" tabindex="0" role="region" aria-label="Scrollable Australian year and month record counts">
+                <div class="ci-heatmap-scroll" tabindex="0" role="region" aria-label="Scrollable collection year and month record counts">
                     <table class="ci-heatmap" id="australia-heatmap">
-                        <caption id="australia-heatmap-caption">Loading Australian-linked records</caption>
+                        <caption id="australia-heatmap-caption">Loading collection records</caption>
                         <thead id="australia-heatmap-head"></thead>
                         <tbody id="australia-heatmap-rows"></tbody>
                     </table>
                 </div>
                 <div class="ci-timeline-heading">
-                    <div><span class="ci-overline">Organisation stories // Selected year</span><h3 id="australia-timeline-heading">Australian-linked timeline</h3></div>
+                    <div><span class="ci-overline">Organisation stories // Selected year</span><h3 id="australia-timeline-heading">Collection timeline</h3></div>
                     <label class="ci-filter-field" for="timeline-month">Timeline month
                         <select id="timeline-month"><option value="">All months</option></select>
                     </label>
@@ -271,11 +271,11 @@
                     <span class="ci-overline">Scope &amp; interpretation</span>
                     <h2 id="methodology-heading">An incident register, not a national incident census</h2>
                     <p>This register combines selected public disclosures, unverified actor claims, supplied incident-register reports, Australian Data Breach Archive reports and image references. No public organization-level register covers every Australian cyber incident from 2000 to 2026. Records may be incomplete, and absence from this collection does not mean no incidents occurred. Dates use the event, publication or register date identified in each label. A public disclosure does not necessarily confirm actor attribution or additional claims from the supplied register. The supplied 2024 image entries are labeled <strong>Reference only</strong> because the images do not provide primary citations.</p>
-                    <p>The actor-list import contained 541 AU/Australia-tagged source rows before deduplication. Claim summaries use available incident details without treating them as verified facts. Register reports retain the supplied incident type, severity, location, sector and notes; the export provides no independent verification or citation URLs. International entries remain in the dataset but are excluded from this dashboard view. Source labels identify merged reports, and existing public citations are retained. The December 2026 update adds source-linked public reports from 4 October to 11 December 2026, including the publicly reported Australia Post, Bunnings, NAB, 4WD Supacentre, 4Cyte Pathology, Estia Health, Mind Australia and federal and Queensland government incidents. Each links to its cited report, and named threat actors are recorded as unverified claims rather than attribution. Source links are references, not corroboration; onion links are omitted. <a href="ci/actor-claim-summary.csv" download>Download original yearly actor-claim source counts (CSV)</a>.</p>
+                    <p>The actor-list import contained 541 AU/Australia-tagged source rows before deduplication. Claim summaries use available incident details without treating them as verified facts. Register reports retain the supplied incident type, severity, location, sector and notes; the export provides no independent verification or citation URLs. International entries remain labelled international throughout the dashboard. Source labels identify merged reports, and existing public citations are retained. The December 2026 update adds source-linked public reports from 4 October to 11 December 2026, including the publicly reported Australia Post, Bunnings, NAB, 4WD Supacentre, 4Cyte Pathology, Estia Health, Mind Australia and federal and Queensland government incidents. Each links to its cited report, and named threat actors are recorded as unverified claims rather than attribution. Source links are references, not corroboration; onion links are omitted. <a href="ci/actor-claim-summary.csv" download>Download original yearly actor-claim source counts (CSV)</a>.</p>
                     <p>Records for the same normalized organisation, calendar year and month are normally merged, including reviewed name aliases. Entries in different months or years may remain separate, even when they concern the same underlying event. Anonymous image references also require matching locations before merging. The 2016 and 2017 updates include user-supplied reports that have not been independently verified. The 2016 Census and Red Cross reports were merged with existing entries; the Bureau of Meteorology report was merged with existing 2015 records, so its supplied 2016 confirmation date does not add a 2016 record. The 2016 Medicare dataset publication and 2017 research disclosure are related milestones, as are the overlapping national WannaCry and Northern Territory reports. Two entries dated to the 2016–2017 reporting period are shown under 2017, the end of that period, with their month unspecified; their incident year is not established. Ranges spanning months are charted under the first listed month. Counts therefore describe retained records, not unique incidents.</p>
                     <p>The archive import covers 394 incident documents. Their linked pages supply disclosure dates, sectors, summaries and source references; explicit dispute notes are retained. Archive reports remain attributed and are not treated as independently verified merely because the archive links to another source. Dates can differ from the underlying incident date, and unknown locations are not inferred from an organisation's name.</p>
                     <p>The register was reviewed through 14 December 2026. The latest additions cover David Jones, the Tasmanian Government, QRIDA, Yurika and Origin's 1Bill platform, using public reporting dates. The Tasmanian Government said no personal data was compromised. Follow-up reports on Queensland Justice and Woolworths enrich existing records without adding duplicate counts. This review does not establish that every Australian incident has been publicly reported or captured.</p>
-                    <p>All dashboard charts, the heatmap, timeline and table use the same Australian-linked records: those with Australian locations or source-country tags. Records with international, unstated or otherwise unclassified locations are excluded from this view but remain in the underlying dataset. This geographic/source-tag filter does not verify Australian ownership or affected individuals. The overview and heatmap include all record types; selected-year charts and timeline follow the source filter, while the timeline and table have separate additional filters. Year-only dates have a separate unspecified-month column.</p>
+                    <p>All dashboard charts, the heatmap, timeline and table use the full underlying register, including international and unstated-location records with their supplied labels. Inclusion does not establish Australian ownership or affected individuals. The overview and heatmap include all record types; selected-year charts and timeline follow the source filter, while the timeline and table have separate additional filters. Year-only dates have a separate unspecified-month column.</p>
                     <p>Charts count records in this page's dataset only. They are not OAIC Notifiable Data Breaches totals, a measure of all Australian cyberattacks, or a ranking of organizational risk. The 2026 selection is year-to-date through 14 December 2026.</p>
                     <a href="https://www.oaic.gov.au/privacy/notifiable-data-breaches/notifiable-data-breaches-publications" target="_blank" rel="noopener noreferrer">Read OAIC Notifiable Data Breaches publications ↗</a>
                 </div>
@@ -295,6 +295,6 @@
         </div>
     </footer>
     <script src="assets/js/main.js"></script>
-    <script src="assets/js/breach-intelligence.js?v=20261214-1101-scope-v2" defer></script>
+    <script src="assets/js/breach-intelligence.js?v=20261214-1119-full-register" defer></script>
 </body>
 </html>
