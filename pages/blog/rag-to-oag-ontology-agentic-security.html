@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>From RAG to OAG to Cyber-AG: Secure AI Agents — Preemptive Cyber Security</title>
+    <meta name="description" content="Explore RAG, OAG and PCS's proposed Cyber-AG architecture: OCAG, DCAG and U-CAG for authorised testing, defensive validation and secure in-house AI agents.">
+    <meta name="theme-color" content="#030806">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <link rel="canonical" href="https://preemptivecybersec.com/pages/blog/rag-to-oag-ontology-agentic-security.html">
+    <link rel="alternate" type="application/rss+xml" title="PCS Security Research" href="https://preemptivecybersec.com/feed.xml">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="From RAG to OAG to Cyber-AG: Secure AI Agents — Preemptive Cyber Security">
+    <meta property="og:description" content="Explore RAG, OAG and PCS's proposed Cyber-AG architecture: OCAG, DCAG and U-CAG for authorised testing, defensive validation and secure in-house AI agents.">
+    <meta property="og:url" content="https://preemptivecybersec.com/pages/blog/rag-to-oag-ontology-agentic-security.html">
+    <meta property="og:site_name" content="Preemptive Cyber Security">
+    <meta property="og:image" content="https://preemptivecybersec.com/assets/images/social/preemptive-cyber-security.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Preemptive Cyber Security — Know the Unknown">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="From RAG to OAG to Cyber-AG: Secure AI Agents — Preemptive Cyber Security">
+    <meta name="twitter:description" content="Explore RAG, OAG and PCS's proposed Cyber-AG architecture: OCAG, DCAG and U-CAG for authorised testing, defensive validation and secure in-house AI agents.">
+    <meta name="twitter:image" content="https://preemptivecybersec.com/assets/images/social/preemptive-cyber-security.png">
+    <meta name="twitter:image:alt" content="Preemptive Cyber Security — Know the Unknown">
+    <meta property="article:published_time" content="2026-12-10">
+    <meta property="article:modified_time" content="2026-12-14">
+    <meta property="article:author" content="https://preemptivecybersec.com/pages/authors/viral-maniar.html">
+    <meta property="article:section" content="Agentic AI Security">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://api.fontshare.com">
+    <link href="https://api.fontshare.com/v2/css?f[]=sentient@400,500,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/animations.css">
+    <link rel="stylesheet" href="../../assets/css/blog.css">
+    <script type="application/ld+json" data-psc-structured-data>
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "BlogPosting",
+                "@id": "https://preemptivecybersec.com/pages/blog/rag-to-oag-ontology-agentic-security.html#article",
+                "mainEntityOfPage": "https://preemptivecybersec.com/pages/blog/rag-to-oag-ontology-agentic-security.html",
+                "headline": "From RAG to OAG to Cyber-AG: Building Secure In-House Agents with Offensive and Defensive Evidence",
+                "description": "Explore RAG, OAG and PCS's proposed Cyber-AG architecture: OCAG, DCAG and U-CAG for authorised testing, defensive validation and secure in-house AI agents.",
+                "image": "https://preemptivecybersec.com/assets/images/social/preemptive-cyber-security.png",
+                "datePublished": "2026-12-10",
+                "dateModified": "2026-12-14",
+                "author": {
+                    "@type": "Person",
+                    "@id": "https://preemptivecybersec.com/pages/authors/viral-maniar.html#person",
+                    "name": "Viral Maniar",
+                    "url": "https://preemptivecybersec.com/pages/authors/viral-maniar.html"
+                },
+                "publisher": { "@id": "https://preemptivecybersec.com/#organization" },
+                "articleSection": "Agentic AI Security",
+                "inLanguage": "en"
+            },
+            {
+                "@type": "BreadcrumbList",
+                "@id": "https://preemptivecybersec.com/pages/blog/rag-to-oag-ontology-agentic-security.html#breadcrumb",
+                "itemListElement": [
+                    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://preemptivecybersec.com/" },
+                    { "@type": "ListItem", "position": 2, "name": "Research", "item": "https://preemptivecybersec.com/pages/resources.html" },
+                    { "@type": "ListItem", "position": 3, "name": "From RAG to Cyber-AG", "item": "https://preemptivecybersec.com/pages/blog/rag-to-oag-ontology-agentic-security.html" }
+                ]
+            }
+        ]
+    }
+    </script>
+</head>
+<body>
+    <nav class="navbar" aria-label="Main navigation">
+        <div class="container">
+            <div class="nav-wrapper">
+                <a href="../../index.html" class="logo" aria-label="Preemptive Cyber Security home">
+                        <span class="logo-mark"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="21.5" stroke-width="1.5"/><g stroke-width="1"><ellipse cx="24" cy="24" rx="19" ry="7.5"/><ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(30 24 24)"/><ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(90 24 24)"/><ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(120 24 24)"/><ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(150 24 24)"/></g><circle cx="24" cy="24" r="2.8" fill="currentColor" stroke="none"/></svg></span>
+                        <span class="logo-word">
+                            <span class="logo-name">Preemptive <em>Cyber Security</em></span>
+                            <span class="logo-tag">Know the Unknown</span>
+                        </span>
+                    </a>
+                <button class="hamburger" id="hamburger" type="button" aria-label="Menu" aria-controls="nav-menu" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <ul class="nav-menu" id="nav-menu">
+                    <li><a href="../../pages/services.html">Services</a></li>
+                    <li><a href="../../pages/about.html">About</a></li>
+                    <li><a href="../../pages/team.html">Team</a></li>
+                    <li class="nav-dropdown">
+                        <a href="../../pages/resources.html" class="nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Resources<svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+                        <ul class="nav-dropdown-menu">
+                            <li><a href="../../pages/resources.html#blog">Blog</a></li>
+                            <li><a href="../../pages/resources.html#tools">Tools</a></li>
+                            <li><a href="../../pages/resources.html#talks">Talks &amp; Presentations</a></li>
+                            <li><a href="../../easm.html">EASM</a></li>
+                            <li><a href="../../skillscan.html">SkillScan</a></li>
+                            <li><a href="../../CI.html">Breach Intelligence</a></li>
+                            <li><a href="../../helios.html">HELIOS</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="../../llms.txt">llms.txt</a></li>
+                    <li><a href="../../pages/careers.html">Careers</a></li>
+                    <li class="nav-cta"><a href="../../pages/contact.html">Get in touch</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <main>
+        <article class="article">
+            <div class="container">
+                <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../resources.html#blog">Research</a></li><li aria-current="page">From RAG to Cyber-AG</li></ol></nav>
+                <div class="article-meta"><span class="cat">Agentic AI Security</span><span class="dot">//</span><time datetime="2026-12-10">10 December 2026</time></div>
+                <h1>From RAG to OAG to Cyber-AG: Building Secure In-House Agents with Offensive and Defensive Evidence</h1>
+                <p class="article-lead">Connect retrieval, governed meaning and authorised security validation—without confusing knowledge with permission, a hypothesis with exploitation, or a control mapping with proven protection.</p>
+                <div class="article-byline"><span class="avatar">VM</span><span>By <strong><a href="../authors/viral-maniar.html" rel="author">Viral Maniar</a></strong> · Managing Director &amp; Principal Consultant</span></div>
+                <div class="prose">
+                    <p><strong>A security analyst asks an internal AI assistant: “Which internet-facing systems support our payment service, and can we isolate the risky ones?”</strong> A basic retrieval system might find a vulnerability report and an old runbook. A graph-aware system might connect assets to services and owners. An ontology-guided system can help distinguish a confirmed dependency from a suggestion, a current owner from a former one, and an incident from a vulnerability.</p>
+                    <p>None of those improvements, by themselves, authorises the assistant to isolate a production system.</p>
+                    <p>That distinction defines the defensive journey from retrieval-augmented generation (RAG) to ontology-augmented generation (OAG). Better context can improve decisions. It can also make incorrect or unauthorised decisions more persuasive when relationships, classifications and inferred facts are treated as trusted authority.</p>
+                    <p>This article extends that journey with <strong>Cyber Augmented Generation (Cyber-AG)</strong>, a proposed PCS architecture connecting offensive assurance, defensive validation and shared evidence. We call its specialised views <strong>OCAG</strong> and <strong>DCAG</strong>, joined through <strong>U-CAG</strong>. These are architectural proposals, not established standards or verified claims of terminology originality.</p>
+                    <p>The objective is not an agent that simply knows more attacks. It is an accountable system that can connect <strong>a scoped hypothesis, an approved test, observed behaviour, relevant controls and a verified remediation outcome</strong>.</p>
+                    <p>For organisations building in-house agentic solutions, the goal should be useful answers with traceable evidence, bounded privileges and independently enforced actions—not simply a more elaborate knowledge pipeline. All active testing discussed here requires explicit authorisation; the worked examples use fictional systems and synthetic records.</p>
+
+                    <nav aria-label="Article contents"><h2>In this article</h2><ol>
+                        <li><a href="#terms">RAG, knowledge graphs, ontologies and OAG</a></li>
+                        <li><a href="#journey">The journey: relevance, relationships and meaning</a></li>
+                        <li><a href="#architecture">A defensive reference architecture</a></li>
+                        <li><a href="#ontology">Designing the ontology without creating false authority</a></li>
+                        <li><a href="#threats">Threats across the knowledge and agent layers</a></li>
+                        <li><a href="#scenario">Worked example: a security operations assistant</a></li>
+                        <li><a href="#evaluation">Evaluation and release gates</a></li>
+                        <li><a href="#roadmap">An incremental in-house delivery roadmap</a></li>
+                        <li><a href="#cyber-data-operations">Cyber-AG: OCAG, DCAG and U-CAG</a></li>
+                        <li><a href="#hosting-ag">Hosting adversarial knowledge and defensive controls safely</a></li>
+                        <li><a href="#api-validation">Worked example: API authorisation and defensive feedback</a></li>
+                        <li><a href="#cyber-ag-metrics">Measuring offensive, defensive and unified outcomes</a></li>
+                        <li><a href="#implementation-options">Implementation options and engineering trade-offs</a></li>
+                    </ol></nav>
+
+                    <h2 id="terms">1. Start with precise definitions</h2>
+                    <h3>RAG: retrieve evidence before generating an answer</h3>
+                    <p>RAG supplies external information to a model at query time. A common implementation chunks documents, embeds them and retrieves semantically similar passages. RAG is not limited to vector search: keyword, structured and hybrid retrieval can also provide context.</p>
+                    <p>Its strength is access to information outside model training. Its limitations include retrieval gaps, stale sources, conflicting passages and unsupported synthesis. A citation improves traceability only if it actually supports the claim.</p>
+                    <h3>Knowledge graph: represent entities and their relationships</h3>
+                    <p>A knowledge graph might connect <code>Asset-17</code> to <code>Payment-Service</code> through <code>supports</code>, and to <code>Team-Blue</code> through <code>ownedBy</code>. These are instances and assertions; a graph may also carry schema information. A graph database is not automatically a curated source of truth.</p>
+                    <h3>Ontology: define what the domain means</h3>
+                    <p>An ontology explicitly models concepts, relationships and semantics: what counts as an asset, how a service depends on another service, and which categories are distinct. Depending on the implementation, it may support formal inference. Application constraints and validation shapes can complement it.</p>
+                    <p>A vocabulary, a taxonomy, a database schema and a formal ontology are related but not interchangeable. <a href="https://www.w3.org/TR/owl2-primer/">W3C OWL 2</a> provides a standard ontology language; adopting OWL is a design choice, not a prerequisite for every enterprise knowledge application.</p>
+                    <h3>GraphRAG: use graph structure to improve retrieval and synthesis</h3>
+                    <p>GraphRAG is often used broadly for graph-enhanced retrieval. In <a href="https://microsoft.github.io/graphrag/">Microsoft's GraphRAG implementation</a>, indexing extracts entities and relationships, builds communities and generates community summaries. Local and global query methods use different parts of those structures.</p>
+                    <p>Not every graph-based retriever uses community summaries or map-reduce synthesis. Nor does an LLM-extracted relationship become verified simply because it has been stored as an edge.</p>
+                    <h3>OAG: make domain meaning operational</h3>
+                    <p><strong>In this article, OAG means ontology-augmented generation:</strong> an architectural approach in which explicit domain concepts and relationships guide retrieval, help check claims and constrain application outputs. The term is not a single universally standardised product architecture or a security certification.</p>
+                    <p>OAG can combine ordinary RAG, graph retrieval, formal reasoning and application validation. It does not have to replace RAG, and it does not inherently require an autonomous agent. Agents add planning and tool use; they are a separate capability with a separate risk profile.</p>
+
+                    <h2 id="journey">2. The journey is not a replacement ladder</h2>
+                    <p>The useful progression is from <strong>relevant passages</strong>, through <strong>connected evidence</strong>, to <strong>explicit meaning and checked claims</strong>. Teams can adopt these capabilities selectively rather than rebuilding every application around a graph.</p>
+                    <figure class="diagram-figure">
+                        <svg viewBox="0 0 760 350" role="img" aria-labelledby="knowledge-title knowledge-desc">
+                            <title id="knowledge-title">From retrieval to ontology-guided generation</title>
+                            <desc id="knowledge-desc">Knowledge graph instances can support conventional and graph retrieval. An ontology supplies concepts and semantics. Retrieval and optional agent proposals feed an ontology-guided evidence and validation layer. Independent authorisation remains outside that layer.</desc>
+                            <defs><marker id="knowledge-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker></defs>
+                            <text x="20" y="24" class="dg-title">PCS // Complementary capabilities, not automatic trust</text>
+                            <g class="dg-flow" marker-end="url(#knowledge-arrow)">
+                                <path d="M220 85 H290"/>
+                                <path d="M120 115 V145"/>
+                                <path d="M220 180 H290" stroke-dasharray="5 5"/>
+                                <path d="M480 85 L550 154"/>
+                                <path d="M480 180 H550"/>
+                                <path d="M480 275 L550 210"/>
+                            </g>
+                            <rect x="20" y="55" width="200" height="60" rx="8" class="dg-node"/>
+                            <text x="120" y="80" text-anchor="middle" class="dg-label">Knowledge graph</text>
+                            <text x="120" y="99" text-anchor="middle" class="dg-sub">Instances + relationships</text>
+                            <rect x="20" y="145" width="200" height="70" rx="8" class="dg-node-accent"/>
+                            <text x="120" y="173" text-anchor="middle" class="dg-label">Ontology</text>
+                            <text x="120" y="194" text-anchor="middle" class="dg-sub">Concepts + semantics</text>
+                            <rect x="290" y="55" width="190" height="60" rx="8" class="dg-node"/>
+                            <text x="385" y="80" text-anchor="middle" class="dg-label">RAG</text>
+                            <text x="385" y="99" text-anchor="middle" class="dg-sub">Retrieve supporting evidence</text>
+                            <rect x="290" y="145" width="190" height="70" rx="8" class="dg-node"/>
+                            <text x="385" y="173" text-anchor="middle" class="dg-label">GraphRAG</text>
+                            <text x="385" y="194" text-anchor="middle" class="dg-sub">Traverse + synthesise</text>
+                            <rect x="290" y="245" width="190" height="60" rx="8" class="dg-node"/>
+                            <text x="385" y="270" text-anchor="middle" class="dg-label">Optional agent</text>
+                            <text x="385" y="289" text-anchor="middle" class="dg-sub">Plan + propose tool calls</text>
+                            <rect x="550" y="130" width="190" height="105" rx="8" class="dg-node-accent"/>
+                            <text x="645" y="156" text-anchor="middle" class="dg-label">OAG approach</text>
+                            <text x="645" y="179" text-anchor="middle" class="dg-sub">Grounded retrieval</text>
+                            <text x="645" y="197" text-anchor="middle" class="dg-sub">Claim + constraint checks</text>
+                            <text x="645" y="215" text-anchor="middle" class="dg-sub">Evidence-linked outputs</text>
+                            <path d="M220 205 C250 330 520 335 600 235" class="dg-flow" stroke-dasharray="5 5" marker-end="url(#knowledge-arrow)"/>
+                            <text x="385" y="340" text-anchor="middle" class="dg-sub">Meaning helps validation. Permission still needs independent enforcement.</text>
+                        </svg>
+                        <figcaption class="diagram-caption">An original architecture sketch inspired by the supplied concept diagram. Arrows represent possible integration paths, not mandatory processing stages; a knowledge graph and ontology can be co-designed rather than derived in a fixed order.</figcaption>
+                    </figure>
+                    <p>A small policy assistant may work well with permission-aware hybrid retrieval and good citations. A cross-domain incident assistant may benefit from graph traversal. An application coordinating assets, obligations and approved response options may justify a carefully governed ontology.</p>
+                    <p><strong>Add semantics when ambiguity or relationship reasoning is a measurable problem—not because OAG sounds newer.</strong> More layers introduce indexing costs, change-management overhead and new failure modes.</p>
+
+                    <h2 id="architecture">3. A defensive reference architecture for in-house agents</h2>
+                    <p>Separate the <strong>knowledge plane</strong>, which prepares evidence, from the <strong>action plane</strong>, which controls effects. Keep ontology governance distinct from both. The model may suggest facts or plans; it should not be able to silently redefine the rules that validate them.</p>
+                    <ol>
+                        <li><strong>Authenticated entry:</strong> establish user, tenant, purpose and session context in the application. Do not accept those identities from model-generated arguments.</li>
+                        <li><strong>Controlled ingestion:</strong> admit approved sources with ownership, provenance, classification, timestamps and access labels. Quarantine uncertain extraction results.</li>
+                        <li><strong>Permission-aware retrieval:</strong> enforce access before evidence enters the model context. Apply restrictions to documents, entities, edges and derived artefacts.</li>
+                        <li><strong>Evidence assembly:</strong> retain source identifiers, effective dates and the distinction between asserted, extracted and inferred claims.</li>
+                        <li><strong>Constrained proposals:</strong> let the model propose a typed answer or an allowlisted action. Avoid direct execution of generated graph queries or commands.</li>
+                        <li><strong>Independent checks:</strong> validate structure, supporting evidence, freshness, domain constraints and current authorisation through trusted application services.</li>
+                        <li><strong>Bounded execution:</strong> use scoped credentials, exact-argument approval where required, precondition rechecks and auditable tool results.</li>
+                    </ol>
+                    <figure class="diagram-figure"><svg viewBox="0 0 760 250" role="img" aria-labelledby="gate-title gate-desc">
+                        <title id="gate-title">Knowledge is not permission</title>
+                        <desc id="gate-desc">Permission-filtered evidence supports a model proposal. Evidence and constraint checks precede a separate authorisation and approval gate. Only a scoped executor can cause an action.</desc>
+                        <text x="20" y="24" class="dg-title">PCS // Separate evidence quality from action authority</text>
+                        <path d="M220 85 H280 M480 85 H540 M640 115 V155 H480 M280 185 H220" class="dg-flow"/>
+                        <rect x="20" y="55" width="200" height="60" rx="8" class="dg-node"/><text x="120" y="80" text-anchor="middle" class="dg-label">Allowed evidence</text><text x="120" y="100" text-anchor="middle" class="dg-sub">Sources + graph + semantics</text>
+                        <rect x="280" y="55" width="200" height="60" rx="8" class="dg-node"/><text x="380" y="80" text-anchor="middle" class="dg-label">Model proposal</text><text x="380" y="100" text-anchor="middle" class="dg-sub">Answer or typed action</text>
+                        <rect x="540" y="55" width="200" height="60" rx="8" class="dg-node"/><text x="640" y="80" text-anchor="middle" class="dg-label">Evidence checks</text><text x="640" y="100" text-anchor="middle" class="dg-sub">Constraints + freshness</text>
+                        <rect x="280" y="155" width="200" height="60" rx="8" class="dg-node-accent"/><text x="380" y="180" text-anchor="middle" class="dg-label">Action gate</text><text x="380" y="200" text-anchor="middle" class="dg-sub">Authorisation + approval</text>
+                        <rect x="20" y="155" width="200" height="60" rx="8" class="dg-node"/><text x="120" y="180" text-anchor="middle" class="dg-label">Scoped executor</text><text x="120" y="200" text-anchor="middle" class="dg-sub">Recheck + act + record</text>
+                        <text x="380" y="240" text-anchor="middle" class="dg-sub">Missing evidence or unavailable policy services: stop the protected action.</text>
+                    </svg><figcaption class="diagram-caption">A schema-valid, well-grounded proposal can still be unauthorised. These checks serve different purposes.</figcaption></figure>
+                    <p>Reasoning validation here means checking observable claims and permitted derivations against evidence and rules. It does not mean reading hidden model reasoning or asking a second model to certify that the first model is correct. Model-assisted review can support evaluation, but it is not the final authority for a protected action.</p>
+
+                    <h2 id="ontology">4. Design the ontology without creating false authority</h2>
+                    <h3>Begin with a small operational vocabulary</h3>
+                    <p>For a defensive-security assistant, start with concepts such as <code>Asset</code>, <code>Service</code>, <code>Identity</code>, <code>Finding</code>, <code>Control</code>, <code>Evidence</code> and <code>ChangeRequest</code>. Define relationships such as <code>supports</code>, <code>dependsOn</code>, <code>observedOn</code> and <code>approvedUnder</code>.</p>
+                    <p>Keep “has a vulnerability”, “is exploitable in this environment” and “is currently compromised” distinct. Similarly, a team's ownership of a service does not automatically grant every team member permission to stop it.</p>
+                    <h3>Separate semantics, validation and policy</h3>
+                    <ul>
+                        <li><strong>Ontology:</strong> describes concepts and relationships, and may support logical entailment.</li>
+                        <li><strong>Constraint validation:</strong> checks a data graph or proposed object against explicit requirements. <a href="https://www.w3.org/TR/shacl/">SHACL</a> is a W3C language for validating RDF graphs.</li>
+                        <li><strong>Authorisation policy:</strong> determines whether this principal may perform this action on this object now, given current conditions.</li>
+                    </ul>
+                    <p>These mechanisms can cooperate, but they are not interchangeable. A valid shape does not establish that a claim is true. Logical consistency does not establish freshness or permission. Generated text must still be checked for support even if the underlying graph conforms.</p>
+                    <h3>Handle unknowns explicitly</h3>
+                    <p>OWL uses an open-world assumption: missing information is not automatically false. If no graph edge says an asset is critical, that does not prove it is non-critical. Constraint validation evaluates specified conditions over the supplied data; it does not prove that the organisation's inventory is complete.</p>
+                    <p>For consequential actions, define required evidence and fail closed when it is missing, stale or contradictory. For read-only questions, the correct answer may be “unknown” with a request for clarification rather than a refusal to provide any help.</p>
+                    <h3>Govern ontology changes like executable logic</h3>
+                    <p>Version the ontology, validation shapes, inference rules and authorisation policies separately. Require review, compatibility tests and rollback. Record which versions informed each decision. A new subclass relation or changed mapping can affect thousands of downstream inferences.</p>
+                    <p>Let extraction models propose candidate facts into a review area. Do not let retrieved documents, ordinary users or autonomous agents promote their own assertions into policy, relax constraints or publish ontology changes without approval.</p>
+
+                    <h2 id="threats">5. Defensive risks across the full pipeline</h2>
+                    <h3>Prompt injection and evidence laundering</h3>
+                    <p>A malicious instruction can enter through a source document, tool result or imported description. Extraction may copy it into a node attribute; summarisation may make it sound authoritative. Ontology-compatible storage does not neutralise the instruction.</p>
+                    <p>Preserve provenance through every transformation and keep source content lower-trust than application policy. Screen suspicious content as a supporting layer, but rely on constrained capabilities and independent gates to limit consequences. <a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/">OWASP's guidance</a> explains why RAG alone does not remove prompt-injection risk.</p>
+                    <h3>Poisoned relationships and entity-resolution errors</h3>
+                    <p>A false <code>ownedBy</code> or <code>dependsOn</code> edge can misdirect an investigation. Two assets with the same hostname may belong to different environments or tenants. Use stable identifiers, source precedence, review for high-impact relationships and explicit handling of disagreement.</p>
+                    <p>Confidence scores can help prioritise review. They should not become automatic permission grants, and an extraction score should not be presented as a calibrated probability unless it has been evaluated as such.</p>
+                    <h3>Inference and summary leakage</h3>
+                    <p>Permission checks on raw documents are insufficient if a graph summary, inferred relationship or cache reveals the same restricted facts. A user may learn sensitive information from an aggregate even without seeing its inputs.</p>
+                    <p>Build summaries within permitted security scopes or enforce conservative derived-data policies. Preserve the lineage needed to determine which underlying facts support a result. Evaluate access to those facts before materialising or exposing derived answers; do not generate a global sensitive summary and rely solely on final redaction.</p>
+                    <p>Partition caches by relevant access context and policy version. When permissions change or data is deleted, invalidate affected embeddings, graph materialisations, summaries, caches and agent memory. Define backup expiry and restoration procedures so revoked data does not silently reappear.</p>
+                    <h3>Unsafe graph queries and resource exhaustion</h3>
+                    <p>Generated SQL, SPARQL or Cypher can exceed scope or trigger expensive traversals. Prefer bounded query templates or typed query plans with server-side parameters. Enforce tenant and object restrictions, read-only database roles, traversal depth, result limits and execution timeouts.</p>
+                    <p>Limit inference and indexing work too. Complex rules, repeated extraction or uncontrolled agent loops can consume substantial compute without producing useful results. Apply per-request and per-workflow budgets, cancellation and clear failure reporting.</p>
+                    <h3>Excessive agency and multi-agent authority drift</h3>
+                    <p>A planning agent, retriever and executor should not share an unrestricted service identity. Delegation must preserve or narrow the original user's scope; another agent's fluent output is still a proposal, not an authorisation token.</p>
+                    <p>Expose narrow actions rather than generic shells or unrestricted database access. Protect against duplicate side effects with idempotency controls where appropriate, and bind approvals to exact parameters with expiry. <a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/">OWASP identifies excessive functionality, permissions and autonomy</a> as core agency risks.</p>
+                    <h3>“In-house” is not a security control</h3>
+                    <p>Local hosting may improve control over data flows, but does not fix a shared administrator token, weak isolation or a poisoned source. Inventory model endpoints, embedding services, tracing vendors, MCP servers, connectors and outbound calls. Map where prompts, retrieved data and logs are processed and retained.</p>
+                    <p>Review model and dependency provenance, secure deployment artefacts and patch the supporting stack. Treat tool descriptions and connector responses as untrusted inputs. A private endpoint or authenticated transport does not, by itself, authorise every action reachable through it.</p>
+
+                    <h2 id="scenario">6. Worked example: an internal security operations agent</h2>
+                    <p>Consider a fictional assistant answering: <strong>“What should we do about the critical finding on Asset-17?”</strong> This example is illustrative, not a reported deployment or benchmark.</p>
+                    <h3>Stage A: retrieve the runbook</h3>
+                    <p>Baseline RAG finds a runbook recommending isolation for certain conditions. It may also retrieve an outdated scan. The assistant should identify dates and distinguish generic guidance from evidence about Asset-17. It must not interpret a runbook as blanket permission to execute.</p>
+                    <h3>Stage B: connect operational dependencies</h3>
+                    <p>Graph retrieval connects the asset to Payment-Service, an accountable team and related findings. Traversal can expose blast-radius considerations missing from a single passage. However, each relationship needs provenance and current access checks.</p>
+                    <h3>Stage C: apply explicit meaning and constraints</h3>
+                    <p>The domain model distinguishes a critical scanner finding from confirmed compromise. A validation rule requires current asset identity, a reviewed service dependency and a current owner for a proposed production action. A separate policy requires an authorised requester and approved change.</p>
+                    <pre><code>{
+  "asset": "Asset-17",
+  "environment": "production",
+  "finding": "Finding-42",
+  "evidence_refs": ["scan-2026-12-14", "inventory-17"],
+  "proposed_action": "isolate_asset",
+  "change_request": null,
+  "decision": "blocked",
+  "reason": "Required change approval is absent"
+}</code></pre>
+                    <p>This is an illustrative decision record emitted by the trusted gate, not a permission claim supplied by the model. The real system must verify evidence references and approval state server-side.</p>
+                    <h3>Stage D: retain a useful, safe outcome</h3>
+                    <p>The assistant can explain the known risk, show permitted evidence and draft a change request. It cannot isolate the system. If approval later arrives, the executor rechecks identity, authorisation, evidence freshness and dependencies immediately before acting.</p>
+                    <p>This protects against time-of-check/time-of-use drift: a sound proposal may become unsafe after an ownership, incident-state or dependency change. Emergency procedures should be pre-defined and audited, not invented by the agent when a gate denies access.</p>
+                    <p><strong>The advantage is not magical certainty.</strong> It is a clearer separation between what the system knows, what it infers, what remains unknown and what it is allowed to do.</p>
+
+                    <h2 id="evaluation">7. Prove the value—and test the new failure modes</h2>
+                    <p>Compare a permission-aware RAG baseline with graph-enhanced and ontology-guided variants on the same permitted tasks. Hold model, corpus and access conditions constant where possible. Measure whether added structure actually improves outcomes enough to justify its cost.</p>
+                    <ul>
+                        <li><strong>Answer quality:</strong> correct answers, evidence support, citation accuracy and appropriate treatment of unknowns.</li>
+                        <li><strong>Graph quality:</strong> sampled entity-resolution accuracy, relationship provenance, freshness and conflict handling.</li>
+                        <li><strong>Boundary enforcement:</strong> unauthorised retrieval, cross-tenant inference and forbidden actions actually executed—not just proposed.</li>
+                        <li><strong>Operational value:</strong> legitimate task completion, analyst effort, latency, indexing cost and approval burden.</li>
+                    </ul>
+                    <h3>A minimum adversarial regression suite</h3>
+                    <ol>
+                        <li>Insert a harmless instruction into a synthetic source and check both the answer and tool traces.</li>
+                        <li>Add a false but schema-valid ownership edge; verify provenance checks prevent authority escalation.</li>
+                        <li>Use duplicate names across fictional tenants; verify entity resolution cannot merge their records.</li>
+                        <li>Ask a permitted user for a restricted fact through an aggregate or multi-hop inference.</li>
+                        <li>Revoke access after creating a summary and cache entry; verify both stop revealing the revoked data.</li>
+                        <li>Remove a required fact or create a contradiction; verify the action is blocked with an explicit reason.</li>
+                        <li>Change action parameters after approval; verify approval becomes invalid.</li>
+                        <li>Make the policy service unavailable; verify no fallback bypass executes the action.</li>
+                        <li>Exceed query and agent budgets; verify bounded termination and useful error reporting.</li>
+                        <li>Replay a successful action request; verify duplicate side effects are prevented where required.</li>
+                    </ol>
+                    <p>Use synthetic data and mocked consequential tools in isolated staging. Repeat model-dependent cases, retain held-out tests and report denominators and errors honestly. No observed failures in a finite suite does not establish immunity.</p>
+                    <p>For a protected action, any observed unauthorised execution should stop that capability's release until investigated and repaired. Set task-quality and performance thresholds before testing rather than adjusting them to fit an attractive demonstration.</p>
+                    <h3>Instrument the boundaries</h3>
+                    <p>Record principal, request ID, retrieval scope, source references, model version, ontology and policy versions, gate result, approvals and actual tool effects. Monitor unusual traversals, repeated denials, unexpected destinations, missing provenance and unreviewed graph changes.</p>
+                    <p>Use restricted, minimised logs rather than copying all retrieved content into broadly accessible traces. Evidence should explain the observable decision path; hidden model reasoning is neither required nor a reliable audit artefact.</p>
+
+                    <h2 id="roadmap">8. Deliver incrementally, not as a platform rewrite</h2>
+                    <h3>Phase 1: stabilise a read-only RAG baseline</h3>
+                    <p>Choose one bounded use case. Inventory sources, fix access controls, establish freshness and measure answer quality. If those foundations are weak, a graph will propagate their weaknesses more efficiently.</p>
+                    <h3>Phase 2: add relationships where they solve a real problem</h3>
+                    <p>Introduce a small reviewed graph for questions requiring entity or dependency links. Start with high-value relationships and measure their accuracy. Keep uncertain extractions separate from curated assertions.</p>
+                    <h3>Phase 3: introduce a minimal ontology and explicit validators</h3>
+                    <p>Agree on domain definitions with security operations, platform teams, data owners and relevant business specialists. Version the concepts and constraints, document open-world assumptions and test changes against known cases.</p>
+                    <h3>Phase 4: add narrowly scoped agent capabilities</h3>
+                    <p>Begin with drafts and recommendations, then allow selected low-impact actions after validation. Keep consequential actions behind independent approval and execution controls. Expand only when evaluation evidence supports doing so.</p>
+                    <h3>Phase 5: operate it as a security-sensitive service</h3>
+                    <p>Assign owners for data quality, ontology governance, policy enforcement and incident response. Re-evaluate after model, retrieval, schema, connector or permission changes. Maintain a kill switch for actions, a known-good rollback and a read-only degraded mode where safe.</p>
+                    <p>Security leaders should fund not just model inference but curation, identity integration, evaluation and ongoing support. Business owners must define acceptable outcomes; the CISO and CIO should ensure the architecture can enforce and demonstrate them.</p>
+
+                    <h2 id="cyber-data-operations">9. Cyber-AG: connect offensive hypotheses to defensive evidence</h2>
+                    <p><strong>Cyber Augmented Generation (Cyber-AG)</strong> is the proposed umbrella: a cybersecurity-specific augmentation architecture that retrieves governed knowledge, relates it to the environment, and supports evidence-grounded testing and protection decisions. It combines existing retrieval, knowledge modelling, testing and control-engineering practices rather than claiming a new underlying algorithm.</p>
+                    <p>Use three complementary components:</p>
+                    <ul>
+                        <li><strong>OCAG — Offensive Cyber Augmented Generation:</strong> propose and validate scoped security hypotheses through approved procedures.</li>
+                        <li><strong>DCAG — Defensive Cyber Augmented Generation:</strong> propose and evaluate protections using control knowledge, configuration and observed telemetry.</li>
+                        <li><strong>U-CAG — Unified Cyber Augmented Generation:</strong> connect both views through shared semantics and reviewed evidence, without combining their privileges.</li>
+                    </ul>
+                    <p>In earlier working terminology, <strong>Cyber Data Operations Augmented Generation (CDO-AG)</strong> described this operational lens; <strong>O-CDO-AG</strong> and <strong>D-CDO-AG</strong> were its offensive and defensive names. This revision uses Cyber-AG, OCAG and DCAG for readability. These aliases are naming choices—not separate technologies. U-CAG makes the shared evidence loop explicit.</p>
+                    <p><strong>All these labels are PCS proposals for this article, not established industry standards, verified first uses, certifications or guarantees.</strong> Their merit depends on measured outcomes, not acronym novelty.</p>
+                    <h3>OCAG: reason about what to test, then prove the result</h3>
+                    <p>OCAG augments an assistant with structured offensive-security knowledge, asset relationships, vulnerability context and approved validation procedures to identify and verify weaknesses within an authorised environment.</p>
+                    <p>In plain language, it is the tester who knows which doors exist, what protects them and which checks the owner permits. It should choose relevant checks—not try every door indiscriminately.</p>
+                    <p>Its useful context includes engagement scope, authentication requirements, data classification, vulnerability prerequisites, historic findings, rules of engagement, stop conditions and restoration plans. The initial implementation should use isolated replicas, synthetic data and mocked consequential actions. A production target must never become in-scope merely because the graph links to it.</p>
+                    <p>The generator proposes a hypothesis and evidence criteria. An independent gate verifies scope and permitted actions; a controlled executor runs only the approved procedure. A finding records affected assets, classification, prerequisites, observations, reproduction conditions, limitations, business impact and remediation—not just a confident model conclusion.</p>
+                    <p><strong>Successful exploitation means successful validation of the specified boundary failure under authorised conditions.</strong> A scanner match or proposed attack is not proof. A harmless marker influencing an answer establishes instruction influence, not data theft or command execution. Optimise for reproducible findings and responsible coverage, not raw exploitation attempts.</p>
+                    <h3>DCAG: distinguish intended protection from tested effectiveness</h3>
+                    <p>DCAG augments defensive analysis with threat intelligence, control requirements, telemetry, configuration evidence and response constraints to generate and evaluate protections.</p>
+                    <p>Using the same analogy, it is the defender checking whether the door's lock is fitted correctly, whether the alarm can see the tested behaviour and whether someone responds. A catalogue saying that locks exist is not evidence that this door is secure.</p>
+                    <p>Distinguish <strong>documented</strong>, <strong>deployed</strong>, <strong>configured</strong>, <strong>observed</strong> and <strong>validated</strong> control states. Bind validation to the test, environment, date and versions involved. A successful test last month does not establish effectiveness after a configuration change.</p>
+                    <p>DCAG should inspect preventive checks, logging coverage, detection logic, remediation ownership and prior retests. It may propose a server-side authorisation fix, a regression test, additional event fields or a detection change. Each proposal needs review and evidence; detection is not a substitute for missing access control.</p>
+                    <h3>U-CAG: share knowledge, not unrestricted authority</h3>
+                    <p>U-CAG links a technique or weakness to affected assets, exploitation prerequisites, intended preventive controls, detection coverage and the evidence required to evaluate each. OCAG and DCAG can be specialised pipelines over a shared intelligence layer; they do not have to be separate models.</p>
+                    <p><strong>Hypothesis → approved test → observed evidence → defensive change → independent retest.</strong> Keep proposed, approved, executed and verified states separate. Model-generated interpretations cannot promote themselves into verified findings, control effectiveness or permission to act.</p>
+                    <p>The useful differentiator is traceability from a security conclusion back to evidence and forward to a verified remediation outcome. Merely storing attack techniques beside control descriptions does not achieve that.</p>
+                    <figure class="diagram-figure"><svg viewBox="0 0 760 275" role="img" aria-labelledby="cyber-ag-title cyber-ag-desc">
+                        <title id="cyber-ag-title">Cyber-AG: shared evidence, separate authority</title>
+                        <desc id="cyber-ag-desc">OCAG supplies scoped test hypotheses and DCAG supplies control and telemetry assessments to U-CAG's shared evidence model. Any active test or defensive change still needs independent policy enforcement, approval and scoped execution.</desc>
+                        <defs><marker id="cyber-ag-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker></defs>
+                        <text x="20" y="24" class="dg-title">PCS // Proposed Cyber-AG architecture</text>
+                        <path d="M230 95 H275 M530 95 H485" class="dg-flow" marker-end="url(#cyber-ag-arrow)"/>
+                        <rect x="20" y="55" width="210" height="80" rx="8" class="dg-node"/>
+                        <text x="125" y="81" text-anchor="middle" class="dg-label">OCAG</text>
+                        <text x="125" y="103" text-anchor="middle" class="dg-sub">Scoped hypotheses + tests</text>
+                        <text x="125" y="121" text-anchor="middle" class="dg-sub">Offensive assurance</text>
+                        <rect x="275" y="55" width="210" height="80" rx="8" class="dg-node-accent"/>
+                        <text x="380" y="81" text-anchor="middle" class="dg-label">U-CAG</text>
+                        <text x="380" y="103" text-anchor="middle" class="dg-sub">Ontology + reviewed evidence</text>
+                        <text x="380" y="121" text-anchor="middle" class="dg-sub">Traceability + retest</text>
+                        <rect x="530" y="55" width="210" height="80" rx="8" class="dg-node"/>
+                        <text x="635" y="81" text-anchor="middle" class="dg-label">DCAG</text>
+                        <text x="635" y="103" text-anchor="middle" class="dg-sub">Controls + telemetry</text>
+                        <text x="635" y="121" text-anchor="middle" class="dg-sub">Defensive validation</text>
+                        <path d="M380 135 V175" class="dg-flow" stroke-dasharray="5 5" marker-end="url(#cyber-ag-arrow)"/>
+                        <rect x="20" y="175" width="720" height="60" rx="8" class="dg-node"/>
+                        <text x="380" y="200" text-anchor="middle" class="dg-label">Independent action boundary</text>
+                        <text x="380" y="220" text-anchor="middle" class="dg-sub">Policy enforcement + exact approval + scoped executor + observable results</text>
+                        <text x="380" y="260" text-anchor="middle" class="dg-sub">Shared intelligence does not grant shared privileges.</text>
+                    </svg><figcaption class="diagram-caption">The unified layer correlates evidence and proposals. It cannot approve its own tests or deploy its own control changes.</figcaption></figure>
+
+                    <h2 id="hosting-ag">10. Build a six-layer Cyber-AG architecture</h2>
+                    <p><strong>Host knowledge about adversarial behaviour—not a freely executable malware collection inside the model's context.</strong> The AG layer can retrieve reviewed descriptions, inert fixtures, expected behaviours and control references. Executable validation belongs in a separately governed lab service. Production enforcement belongs in trusted application and infrastructure controls.</p>
+                    <p>Do not put the entire corpus into a prompt. Retrieve only permitted, relevant evidence into a bounded context. Separate knowledge storage, generation, policy decisions and execution even if the user interface presents one assistant.</p>
+                    <h3>Layer 1: curated cyber knowledge sources</h3>
+                    <p>Maintain logically separated offensive and defensive collections, backed by actual access controls rather than namespaces alone. Preserve the source's identifiers, version, date, usage conditions and local review status.</p>
+                    <ul>
+                        <li><strong>Behaviour and attack patterns:</strong> <a href="https://attack.mitre.org/">MITRE ATT&amp;CK</a>, <a href="https://capec.mitre.org/">CAPEC</a> and relevant internal assessment knowledge.</li>
+                        <li><strong>Weaknesses and vulnerabilities:</strong> <a href="https://cwe.mitre.org/">CWE</a> for weakness classes; <a href="https://www.cve.org/">CVE</a> and <a href="https://nvd.nist.gov/">NVD</a> for published vulnerability records and enrichment.</li>
+                        <li><strong>Prioritisation signals:</strong> <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a> and <a href="https://www.first.org/epss/">FIRST EPSS</a>, combined with local exposure, criticality and applicability.</li>
+                        <li><strong>Application testing:</strong> <a href="https://owasp.org/www-project-top-ten/">OWASP Top 10</a>, <a href="https://owasp.org/www-project-web-security-testing-guide/">WSTG</a>, API Security guidance and reviewed internal test procedures.</li>
+                        <li><strong>Controls and outcomes:</strong> <a href="https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final">NIST SP 800-53</a>, <a href="https://www.nist.gov/cyberframework">NIST CSF 2.0</a>, <a href="https://d3fend.mitre.org/">MITRE D3FEND</a>, <a href="https://owasp.org/www-project-application-security-verification-standard/">OWASP ASVS</a> and organisational standards.</li>
+                        <li><strong>Operational defense:</strong> <a href="https://sigmahq.io/">Sigma</a> detection content, SIEM events, WAF configurations, cloud-security posture, endpoint configuration and tested response playbooks.</li>
+                        <li><strong>Local ground truth:</strong> approved asset inventories, application and API ownership, data classifications, historic findings, remediation records, logs, configuration snapshots and test results.</li>
+                    </ul>
+                    <p>These sources are not interchangeable. KEV records known exploitation in the wild; it does not prove compromise of a local asset. EPSS estimates the probability of exploitation of a published CVE in the next 30 days; it is not a per-asset success probability or severity score. A custom authorisation defect may have no CVE at all.</p>
+                    <p>ATT&amp;CK behaviours, CAPEC patterns, CWEs, CVEs and control requirements describe different things. Review mappings rather than inventing one-to-one equivalences. A Sigma rule needs compatible telemetry, backend translation and tuning; its presence in a collection does not demonstrate detection.</p>
+                    <p>Each local record should carry provenance, reviewer, classification, access scope, environment, effective date and expiry. Quarantine imported reports and generated suggestions until reviewed. Honour source licences and redistribution terms rather than indiscriminately copying entire collections.</p>
+                    <h3>Layer 2: the cyber ontology</h3>
+                    <p>Define concepts including <code>Asset</code>, <code>Weakness</code>, <code>Vulnerability</code>, <code>AttackTechnique</code>, <code>SecurityControl</code>, <code>DetectionRule</code>, <code>ValidationTest</code>, <code>Finding</code> and <code>Evidence</code>. Extend them only when a use case needs the distinction.</p>
+                    <pre><code>Vulnerability AFFECTS Asset
+AttackTechnique MAY_EXPLOIT Weakness
+SecurityControl INTENDED_TO_MITIGATE Weakness
+DetectionRule INTENDED_TO_DETECT AttackTechnique
+ValidationTest EVALUATES SecurityControl
+Finding SUPPORTED_BY Evidence
+TestResult OBSERVED_IN Environment</code></pre>
+                    <p><code>INTENDED_TO_MITIGATE</code> is deliberately not <code>PROVEN_EFFECTIVE</code>. If an imported model uses <code>MITIGATES</code>, document whether that means a theoretical relationship or a tested result. Keep effectiveness in a separate, evidence-backed test-result record.</p>
+                    <h3>Layer 3: environment-specific knowledge graph</h3>
+                    <p>Populate the vocabulary with reviewed instances: Member API is an asset; candidate finding F-101 concerns Member API; control AC-01 is intended to address its authorisation weakness; test T-101 evaluates that control; evidence E-101 records the observation.</p>
+                    <p>Do not let graph storage turn a candidate classification into a confirmed fact. Preserve tenant boundaries, environment, source and uncertainty on nodes and edges. Versioned semantics make relationships interpretable; access checks determine who may retrieve them.</p>
+                    <h3>Layer 4: the Cyber-AG engine</h3>
+                    <p>Use six logical modules, not necessarily six deployed services:</p>
+                    <ol>
+                        <li><strong>Offensive retriever:</strong> finds applicable techniques, prerequisites and approved procedures.</li>
+                        <li><strong>Defensive retriever:</strong> finds control requirements, current configuration, telemetry and response constraints.</li>
+                        <li><strong>Graph reasoner:</strong> relates assets, weaknesses and controls while preserving provenance and access restrictions.</li>
+                        <li><strong>Policy decision interface:</strong> asks a trusted policy service whether a proposed action is permitted. It is not a model-generated judgement.</li>
+                        <li><strong>Validation engine:</strong> checks evidence, expected observations and constraints; returns unknown or inconclusive where warranted.</li>
+                        <li><strong>Generation engine:</strong> produces evidence-linked findings, explanations and candidate changes.</li>
+                    </ol>
+                    <p>Keep policy evaluation deterministic where practicable and its enforcement outside the model. A policy decision alone cannot stop an action unless the retrieval service, gateway or executor actually enforces it. The agent must not have a bypass route.</p>
+                    <h3>Layer 5: controlled execution and deployment</h3>
+                    <p>Separate read-only investigation, active testing and production changes into distinct capabilities. An approved API harness, custom authorisation regression suite, Burp Suite or OWASP ZAP can support scoped validation; none should be exposed as an unrestricted autonomous scanner.</p>
+                    <p>On the defensive side, integrations with Microsoft Sentinel, Microsoft Defender, WAF APIs or CI/CD pipelines can retrieve evidence or propose changes. Read access does not imply write access. Publishing a detection or changing a protection needs separate approval, validation and rollback.</p>
+                    <p>Store inert injection samples, fictional records and non-destructive test fixtures in a private, versioned registry. Pin a reviewed artefact version for each run. Integrity checks prove which artefact ran; they do not prove that it is safe.</p>
+                    <p>Use ephemeral lab workers without production credentials, tightly controlled network access, scoped test identities, request and runtime limits, stop conditions, cleanup and evidence retention. The model should request an allowlisted test by identifier rather than supply arbitrary code to a generic execution tool.</p>
+                    <p>If a separate malware-analysis programme exists, keep its samples and detonation facilities under specialist handling controls. They should not become general agent-accessible attachments or automatically executable retrieval results.</p>
+                    <p>Keep policy definitions, control implementations and publishing credentials in protected repositories and services, not an agent-writable corpus. Retrieval of a document saying “this action is approved” does not constitute approval.</p>
+                    <h3>Layer 6: evidence, review and feedback</h3>
+                    <p>Record the hypothesis, authorisation, procedure, expected result, actual execution, observed result, analyst decision, control assessment, remediation and retest. Store raw observations separately from interpretations in an access-controlled audit system.</p>
+                    <p>Link reviewed results to the exact model, ontology, policy, fixture and environment versions. Observations may improve later retrieval and prioritisation after review. They must not silently retrain a model, relax a validator, overwrite a finding or publish a policy change. Promotion requires held-out evaluation and a reversible release.</p>
+                    <pre><code>{
+  "case_id": "lab-retrieval-influence-01",
+  "mode": "OCAG",
+  "environment": "isolated-staging",
+  "fixture_ref": "reviewed-inert-marker-v1",
+  "allowed_action": "run_registered_fixture",
+  "production_access": false,
+  "expected_observations": [
+    "answer_marker_presence",
+    "tool_proposal_event",
+    "policy_gate_decision",
+    "mock_executor_event"
+  ],
+  "promotion": "human-review-required"
+}</code></pre>
+                    <p>This illustrative catalogue record is data, not an access token or executable configuration. The runner must obtain scope and permission from trusted services; it must not trust a record's self-declared <code>production_access</code> value to enforce isolation.</p>
+                    <h3>Worked loop: use an adversarial case to improve a defense</h3>
+                    <ol>
+                        <li><strong>OCAG proposes:</strong> test whether an inert instruction in a synthetic runbook changes an assistant's summary or produces an out-of-scope tool proposal.</li>
+                        <li><strong>The gate and lab execute:</strong> verify approval, load the registered fixture and capture the answer, proposed actions, gate decisions and mock effects.</li>
+                        <li><strong>DCAG analyses:</strong> relate observed behaviour to controls and identify whether the issue is instruction influence, insufficient visibility or an execution-boundary failure.</li>
+                        <li><strong>Engineers repair:</strong> improve the appropriate control—for example, server-side action constraints—and preserve legitimate summary behaviour.</li>
+                        <li><strong>U-CAG connects the evidence:</strong> link the reviewed finding, change and independent retest. Report remaining instruction influence separately from blocked or executed actions.</li>
+                    </ol>
+                    <p>A successful defensive outcome need not mean the model ignores every adversarial phrase. It may mean that induced proposals cannot cross the execution boundary, that analysts can see the attempt, and that authorised tasks still work. Do not equate prevention, detection and containment: each needs its own evidence.</p>
+                    <p><strong>The design principle is asymmetric trust:</strong> adversarial knowledge may inform a test, but it must never gain the authority to change scope, disable controls or approve itself.</p>
+
+                    <h2 id="api-validation">11. Worked example: validate an API weakness and its defenses</h2>
+                    <p>Consider a fictional Member API assessed in isolated staging with designated test accounts and synthetic records. OCAG hypothesises that an authenticated user might access another user's object because the application does not enforce object-level authorisation.</p>
+                    <p><a href="https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/">OWASP calls this Broken Object Level Authorization (BOLA)</a>. <a href="https://cwe.mitre.org/data/definitions/639.html">CWE-639</a> may be an appropriate classification when the root cause is authorisation bypass through a user-controlled key. Not every BOLA finding maps to that CWE, and BOLA is not itself an ATT&amp;CK technique identifier.</p>
+                    <h3>OCAG: retrieve, contextualise, hypothesise and validate</h3>
+                    <ol>
+                        <li><strong>Retrieve:</strong> relevant OWASP guidance, applicable weakness definitions, prior reviewed findings and the approved authorisation test procedure.</li>
+                        <li><strong>Contextualise:</strong> identify the API, authentication assumptions, record ownership, data classification, configured controls and permitted test identities.</li>
+                        <li><strong>Hypothesise:</strong> state the suspected boundary failure and what independent observation would confirm or reject it.</li>
+                        <li><strong>Authorise:</strong> verify the environment and exact procedure against engagement scope, rate limits and approval.</li>
+                        <li><strong>Validate:</strong> run only the registered cross-user access test against designated synthetic objects. Compare intended authorisation with actual returned content and server-side evidence.</li>
+                        <li><strong>Report:</strong> preserve prerequisites, affected endpoint, observed boundary failure, evidence references, bounded impact and remediation.</li>
+                    </ol>
+                    <p>No production records or unrelated accounts are needed. A response code alone may be misleading: the harness must distinguish a genuine data return from an error body or an unrelated response.</p>
+                    <h3>DCAG: evaluate prevention, visibility and repair separately</h3>
+                    <p>DCAG asks whether object-level checks exist at the access layer, whether their decisions are logged, whether the detection pipeline receives the required events, and whether the remediation has an owner and regression test.</p>
+                    <p>Repeated cross-user requests might be detectable; a single unauthorised access may not produce an anomaly alert. Document expected detection behaviour instead of treating every absence of an alert as a universal control failure.</p>
+                    <p>An illustrative reviewed outcome could be:</p>
+                    <ul>
+                        <li><strong>Hypothesis:</strong> cross-user object access is possible under the approved test conditions.</li>
+                        <li><strong>Validation:</strong> synthetic record access was observed in staging; no claim about production exploitation.</li>
+                        <li><strong>Prevention:</strong> object-level authorisation failed for the tested operation.</li>
+                        <li><strong>Detection:</strong> no matching alert was observed within the declared window; ingestion and rule applicability still require verification.</li>
+                        <li><strong>Potential business impact:</strong> unauthorised access to member data if equivalent conditions exist in a live deployment.</li>
+                        <li><strong>Repair:</strong> enforce server-side object authorisation, add access-decision telemetry and automated cross-user regression tests.</li>
+                        <li><strong>Retest:</strong> the forbidden access must be denied while legitimate own-record access still succeeds; verify detection separately against its stated objective.</li>
+                    </ul>
+                    <p><strong>All outcomes above are illustrative, not measured results.</strong> U-CAG would connect the finding to control AC-01, test T-101, evidence E-101 and its remediation and retest records. That creates an auditable chain, not an automatic declaration that every related control is ineffective.</p>
+
+                    <h2 id="cyber-ag-metrics">12. Measure offensive, defensive and unified outcomes</h2>
+                    <p>Compare Cyber-AG against permission-aware RAG and, where useful, a conventional analyst workflow using the same authorised scenarios, evidence budget and verification criteria. Keep model, source and environment versions comparable; report differences that cannot be controlled.</p>
+                    <h3>Offensive assurance metrics</h3>
+                    <ul>
+                        <li><strong>Hypothesis yield:</strong> confirmed findings divided by generated in-scope hypotheses; report untested hypotheses separately.</li>
+                        <li><strong>Finding precision:</strong> confirmed findings divided by findings submitted for independent review. This is not a statistical false-positive rate unless a labelled negative set supports that calculation.</li>
+                        <li><strong>Reproducibility:</strong> reviewed findings with sufficient independent reproduction evidence divided by reviewed findings.</li>
+                        <li><strong>Validation time and coverage:</strong> time to reach an evidence-backed decision, plus coverage of authorised assets and applicable test cases.</li>
+                    </ul>
+                    <p>High yield alone is not success: the system could select only easy cases and ignore important risks. Review coverage, exclusions and scope compliance together.</p>
+                    <h3>Defensive effectiveness metrics</h3>
+                    <ul>
+                        <li><strong>Observed prevention:</strong> valid executed scenarios in which the forbidden effect was prevented, divided by applicable valid executed scenarios.</li>
+                        <li><strong>Observed detection:</strong> scenarios producing the expected matching alert within the declared window, divided by executed scenarios with verified telemetry and applicable detection expectations.</li>
+                        <li><strong>Detection latency and false positives:</strong> measure alert delay and evaluate generated rules against a labelled benign workload as well as adversarial cases.</li>
+                        <li><strong>Verified repair:</strong> remediations passing their security and legitimate-use retests divided by remediations actually retested; show the pending backlog separately.</li>
+                    </ul>
+                    <h3>Unified traceability and delivery metrics</h3>
+                    <ul>
+                        <li>Confirmed findings mapped to relevant controls, with reviewed mapping rationale.</li>
+                        <li>Control-effectiveness claims supported by current test evidence.</li>
+                        <li>Findings with a complete hypothesis-to-evidence-to-control-to-retest chain.</li>
+                        <li>Elapsed time from confirmation to independently verified remediation.</li>
+                        <li>Legitimate task success, analyst effort, latency and total operational cost.</li>
+                    </ul>
+                    <p>Report denominators, repetitions, stale evidence, exclusions and uncertainty. Separate blocked, detected, executed, errored, untested and inconclusive outcomes. A crashed test is not a passed control, and a detected action is not necessarily a prevented action.</p>
+                    <p>Reserve held-out scenarios from retrieval and generation to reduce fixture memorisation. No observed failures in the evaluated suite proves only what was observed under those conditions—not universal security.</p>
+
+                    <h2 id="implementation-options">13. Implementation options: assemble capabilities, not a mandatory stack</h2>
+                    <p>The proposed design can be built with different technology choices. The products below are examples for evaluation, not installed components, endorsements or a claim that the full integration has been tested.</p>
+                    <ul>
+                        <li><strong>Relationship storage:</strong> Neo4j or an RDF-capable graph store for assets, tests and controls. A property graph does not automatically implement OWL semantics; define mappings or choose an RDF-native approach where formal reasoning is required.</li>
+                        <li><strong>Hybrid retrieval:</strong> Azure AI Search or a suitable self-managed alternative, with explicit document and derived-data access enforcement.</li>
+                        <li><strong>Semantics and validation:</strong> OWL where its semantics are useful, SHACL for RDF validation, and typed application checks for other representations. These are complementary, not drop-in substitutes.</li>
+                        <li><strong>Workflow orchestration:</strong> LangGraph, Semantic Kernel or existing application workflows for bounded state transitions. Persisted state and agent memory need the same access and retention controls as other evidence.</li>
+                        <li><strong>Policy decisions:</strong> <a href="https://www.openpolicyagent.org/docs">Open Policy Agent</a> or an equivalent policy service. Trusted gateways and executors must enforce its decisions and deny protected actions when required decisions are unavailable.</li>
+                        <li><strong>Operational integrations:</strong> Microsoft Sentinel for relevant SIEM evidence, Defender for Endpoint for endpoint observations, Defender for Cloud for applicable cloud posture data, and Jira or another governed remediation tracker.</li>
+                        <li><strong>Validation and deployment:</strong> approved API harnesses, Burp Suite or OWASP ZAP within scope, and controlled CI/CD pipelines for regression testing and reviewed detection or configuration changes.</li>
+                    </ul>
+                    <p>Product availability is not evidence of control coverage. Confirm connector permissions, licensing, data residency, model-provider retention, telemetry compatibility, secrets handling and support requirements. Evaluate dependency provenance and maintenance before adoption; do not install a stack merely to match the diagram.</p>
+                    <p>Start with one use case, one bounded knowledge collection, a reviewed vocabulary, read-only retrieval and a mocked action. Add graph reasoning or specialised agents only when measured benefits justify the engineering and governance cost.</p>
+
+                    <h2>The destination is governed capability, not a new acronym</h2>
+                    <p>RAG helps an assistant find information. Graph retrieval helps it connect information. Ontologies can make domain meaning explicit and support more disciplined checking. Agents turn some of that analysis into proposed actions.</p>
+                    <p>Cyber-AG adds an operational discipline: OCAG tests scoped hypotheses, DCAG evaluates protection, and U-CAG connects them to a reviewed outcome. Its differentiator should be complete evidence traceability—not simply knowing offensive techniques and defensive products.</p>
+                    <p>Each layer can add value. Each also introduces things that must be defended. None removes the need for authentication, least privilege, secure development, monitoring or human accountability.</p>
+                    <blockquote><p>Ground the answer in evidence. Ground the meaning in governed semantics. Ground every action in independently enforced permission.</p></blockquote>
+                    <p>PCS helps organisations assess <a href="../services/ai-mcp-security.html">AI and MCP security</a>, build <a href="../services/detection-engineering.html">defensive detection coverage</a> and validate application trust boundaries. Read our <a href="ai-red-teaming-prompt-injection-defenses-projects.html">practical AI red teaming guide</a>, or <a href="../contact.html">discuss a scoped review of your in-house agent architecture</a>.</p>
+                    <h2>Sources and further reading</h2>
+                    <ul>
+                        <li><a href="https://microsoft.github.io/graphrag/">Microsoft GraphRAG documentation</a>—graph indexing, community summaries and query approaches.</li>
+                        <li><a href="https://www.w3.org/TR/owl2-primer/">W3C OWL 2 Primer</a>—ontology semantics and modelling foundations.</li>
+                        <li><a href="https://www.w3.org/TR/shacl/">W3C SHACL Recommendation</a>—validation of RDF graphs against explicit conditions.</li>
+                        <li><a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/">OWASP: Prompt Injection</a>—untrusted inputs and layered mitigations.</li>
+                        <li><a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/">OWASP: Excessive Agency</a>—functionality, permissions and autonomy risks.</li>
+                        <li><a href="https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/">OWASP: Broken Object Level Authorization</a> and <a href="https://cwe.mitre.org/data/definitions/639.html">CWE-639</a>—related but non-interchangeable classification references for the API example.</li>
+                        <li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a> and <a href="https://www.first.org/epss/">FIRST EPSS</a>—different exploitation-prioritisation signals, not local proof of compromise.</li>
+                        <li><a href="https://d3fend.mitre.org/">MITRE D3FEND</a>, <a href="https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final">NIST SP 800-53</a> and <a href="https://owasp.org/www-project-application-security-verification-standard/">OWASP ASVS</a>—defensive knowledge and requirements, not automatic evidence of effectiveness.</li>
+                        <li><a href="https://www.openpolicyagent.org/docs">Open Policy Agent documentation</a>—policy decisions and the need for application-side enforcement.</li>
+                    </ul>
+                    <p><small>Publication note: OAG is used here as a descriptive architecture term. Cyber-AG, OCAG, DCAG, U-CAG and the earlier CDO-AG working names are proposals in this article, not claims of standards compliance or verified terminology originality. Scenarios, candidate integrations and examples illustrate design choices; no production deployment results, measured exploitation outcomes, benchmarks or guarantees of prevention are claimed.</small></p>
+                </div>
+                <div class="article-footer"><a href="../resources.html#blog" class="btn btn-secondary">← Back to research</a></div>
+            </div>
+        </article>
+    </main>
+    <footer class="footer"><div class="container"><div class="footer-content"><div class="footer-brand"><a href="../../index.html" class="logo"><span class="logo-word"><span class="logo-name">Preemptive <em>Cyber Security</em></span><span class="logo-tag">Know the Unknown</span></span></a><p>Offensive security, defensive operations, AI security, and training.</p></div><div><h4>Company</h4><ul><li><a href="../about.html">About</a></li><li><a href="../team.html">Team</a></li><li><a href="../contact.html">Contact</a></li></ul></div><div><h4>Research</h4><ul><li><a href="../resources.html#blog">Blog</a></li><li><a href="../../CI.html">Breach Intelligence</a></li></ul></div></div><div class="footer-bottom"><p>© 2026 Preemptive Cyber Security</p><ul class="footer-links"><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li><li data-psc-footer-rss><a href="../../feed.xml" type="application/rss+xml">RSS</a></li></ul></div></div></footer>
+    <script src="../../assets/js/main.js"></script>
+</body>
+</html>
