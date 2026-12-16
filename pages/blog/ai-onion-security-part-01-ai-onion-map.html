@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Onion Security, Part 1: The AI Onion: Map the System Before Securing It - Preemptive Cyber Security</title>
+    <meta name="description" content="Secure Artificial intelligence, machine learning, neural networks and deep learning: trust boundaries, practical defensive controls, controlled validation and operations in Part 1 of the PCS AI Onion Security series.">
+    <meta name="theme-color" content="#030806">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <link rel="canonical" href="https://preemptivecybersec.com/pages/blog/ai-onion-security-part-01-ai-onion-map.html">
+    <link rel="alternate" type="application/rss+xml" title="PCS Security Research" href="https://preemptivecybersec.com/feed.xml">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="AI Onion Security, Part 1: The AI Onion: Map the System Before Securing It - Preemptive Cyber Security">
+    <meta property="og:description" content="Secure Artificial intelligence, machine learning, neural networks and deep learning: trust boundaries, practical defensive controls, controlled validation and operations in Part 1 of the PCS AI Onion Security series.">
+    <meta property="og:url" content="https://preemptivecybersec.com/pages/blog/ai-onion-security-part-01-ai-onion-map.html">
+    <meta property="og:site_name" content="Preemptive Cyber Security">
+    <meta property="og:image" content="https://preemptivecybersec.com/assets/images/social/preemptive-cyber-security.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Preemptive Cyber Security - Know the Unknown">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="AI Onion Security, Part 1: The AI Onion: Map the System Before Securing It - Preemptive Cyber Security">
+    <meta name="twitter:description" content="Secure Artificial intelligence, machine learning, neural networks and deep learning: trust boundaries, practical defensive controls, controlled validation and operations in Part 1 of the PCS AI Onion Security series.">
+    <meta name="twitter:image" content="https://preemptivecybersec.com/assets/images/social/preemptive-cyber-security.png">
+    <meta name="twitter:image:alt" content="Preemptive Cyber Security - Know the Unknown">
+    <meta property="article:published_time" content="2026-12-15">
+    <meta property="article:modified_time" content="2026-12-15">
+    <meta property="article:author" content="https://preemptivecybersec.com/pages/authors/viral-maniar.html">
+    <meta property="article:section" content="AI Security Testing">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://api.fontshare.com">
+    <link href="https://api.fontshare.com/v2/css?f[]=sentient@400,500,600&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/animations.css">
+    <link rel="stylesheet" href="../../assets/css/blog.css">
+    <script type="application/ld+json" data-psc-structured-data>{
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "BlogPosting",
+            "@id": "https://preemptivecybersec.com/pages/blog/ai-onion-security-part-01-ai-onion-map.html#article",
+            "mainEntityOfPage": "https://preemptivecybersec.com/pages/blog/ai-onion-security-part-01-ai-onion-map.html",
+            "headline": "AI Onion Security, Part 1: The AI Onion: Map the System Before Securing It",
+            "description": "Secure Artificial intelligence, machine learning, neural networks and deep learning: trust boundaries, practical defensive controls, controlled validation and operations in Part 1 of the PCS AI Onion Security series.",
+            "image": "https://preemptivecybersec.com/assets/images/social/preemptive-cyber-security.png",
+            "datePublished": "2026-12-15",
+            "dateModified": "2026-12-15",
+            "author": [
+                {
+                    "@type": "Person",
+                    "@id": "https://preemptivecybersec.com/pages/authors/viral-maniar.html#person",
+                    "name": "Viral Maniar",
+                    "url": "https://preemptivecybersec.com/pages/authors/viral-maniar.html"
+                }
+            ],
+            "publisher": {
+                "@id": "https://preemptivecybersec.com/#organization"
+            },
+            "articleSection": "AI Security Testing",
+            "inLanguage": "en"
+        },
+        {
+            "@type": "BreadcrumbList",
+            "@id": "https://preemptivecybersec.com/pages/blog/ai-onion-security-part-01-ai-onion-map.html#breadcrumb",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "Home",
+                    "item": "https://preemptivecybersec.com/"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "Research",
+                    "item": "https://preemptivecybersec.com/pages/resources.html"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 3,
+                    "name": "AI Onion Security, Part 1: The AI Onion: Map the System Before Securing It",
+                    "item": "https://preemptivecybersec.com/pages/blog/ai-onion-security-part-01-ai-onion-map.html"
+                }
+            ]
+        }
+    ]
+}</script>
+</head>
+<body>
+    <nav class="navbar" aria-label="Main navigation">
+        <div class="container">
+            <div class="nav-wrapper">
+                <a href="../../index.html" class="logo" aria-label="Preemptive Cyber Security home">
+                        <span class="logo-mark"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="21.5" stroke-width="1.5"/><g stroke-width="1"><ellipse cx="24" cy="24" rx="19" ry="7.5"/><ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(30 24 24)"/><ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(90 24 24)"/><ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(120 24 24)"/><ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(150 24 24)"/></g><circle cx="24" cy="24" r="2.8" fill="currentColor" stroke="none"/></svg></span>
+                        <span class="logo-word">
+                            <span class="logo-name">Preemptive <em>Cyber Security</em></span>
+                            <span class="logo-tag">Know the Unknown</span>
+                        </span>
+                    </a>
+                <button class="hamburger" id="hamburger" type="button" aria-label="Menu" aria-controls="nav-menu" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <ul class="nav-menu" id="nav-menu">
+                    <li><a href="../../pages/services.html">Services</a></li>
+                    <li><a href="../../pages/about.html">About</a></li>
+                    <li><a href="../../pages/team.html">Team</a></li>
+                    <li class="nav-dropdown">
+                        <a href="../../pages/resources.html" class="nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Resources<svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+                        <ul class="nav-dropdown-menu">
+                            <li><a href="../../pages/resources.html#blog">Blog</a></li>
+                            <li><a href="../../pages/resources.html#tools">Tools</a></li>
+                            <li><a href="../../pages/resources.html#talks">Talks &amp; Presentations</a></li>
+                            <li><a href="../../easm.html">EASM</a></li>
+                            <li><a href="../../skillscan.html">SkillScan</a></li>
+                            <li><a href="../../CI.html">Breach Intelligence</a></li>
+                            <li><a href="../../helios.html">HELIOS</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="../../llms.txt">llms.txt</a></li>
+                    <li><a href="../../pages/careers.html">Careers</a></li>
+                    <li class="nav-cta"><a href="../../pages/contact.html">Get in touch</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <main><article class="article ai-series"><div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../resources.html">Research</a></li><li aria-current="page">AI Onion Security, Part 1: The AI Onion: Map the System Before Securing It</li></ol></nav>
+        <div class="article-meta"><span class="cat">AI Security Testing</span><span class="dot">//</span><time datetime="2026-12-15">2026-12-15</time><span class="dot">//</span><span>5 min read</span></div>
+        <h1>AI Onion Security, Part 1: The AI Onion: Map the System Before Securing It</h1>
+        <p class="article-lead">Part 1 of 27 · Architecture · Series reading date: 2026-12-15. This article connects artificial intelligence, machine learning, neural networks and deep learning to practical cybersecurity.</p>
+        <div class="article-byline"><span class="avatar" aria-hidden="true">VM</span><span>By <strong><a href="../authors/viral-maniar.html" rel="author">Viral Maniar</a></strong></span></div>
+        <div class="prose">
+            <details class="series-index"><summary>AI Onion Security: all 27 parts and planned dates</summary><p>All parts are available on release of the complete series; dates below are the suggested reading schedule, not future publication timestamps.</p><ol><li><a href="ai-onion-security-part-01-ai-onion-map.html" aria-current="page">2026-12-15 — Part 1: The AI Onion: Map the System Before Securing It</a></li><li><a href="ai-onion-security-part-02-knowledge-expert-systems.html">2026-12-16 — Part 2: Knowledge Representation and Expert Systems: Secure the Rules</a></li><li><a href="ai-onion-security-part-03-planning-search-reasoning.html">2026-12-17 — Part 3: Planning, Search and Automated Reasoning: Keep Decisions Bounded</a></li><li><a href="ai-onion-security-part-04-automated-programming.html">2026-12-18 — Part 4: Automated Programming: Secure AI-Generated Code and Changes</a></li><li><a href="ai-onion-security-part-05-robotics.html">2026-12-19 — Part 5: Intelligent Robotics: Protect Sensors, Decisions and Actuators</a></li><li><a href="ai-onion-security-part-06-visual-perception.html">2026-12-20 — Part 6: Visual Perception: Secure Cameras, Images and Interpretation</a></li><li><a href="ai-onion-security-part-07-speech-recognition.html">2026-12-21 — Part 7: Speech Recognition: Protect Audio, Identity and Voice Workflows</a></li><li><a href="ai-onion-security-part-08-natural-language.html">2026-12-22 — Part 8: Natural Language Processing: Secure Text, Prompts and Retrieval</a></li><li><a href="ai-onion-security-part-09-regression.html">2026-12-23 — Part 9: Linear and Logistic Regression: Protect Features, Decisions and Data</a></li><li><a href="ai-onion-security-part-10-knn-svm.html">2026-12-24 — Part 10: KNN and Support Vector Machines: Secure Similarity and Decision Boundaries</a></li><li><a href="ai-onion-security-part-11-trees-ensembles.html">2026-12-25 — Part 11: Decision Trees, Random Forests and Ensembles: Secure the Whole Pipeline</a></li><li><a href="ai-onion-security-part-12-naive-bayes.html">2026-12-26 — Part 12: Naive Bayes: Defend Probabilistic Text and Event Classification</a></li><li><a href="ai-onion-security-part-13-clustering-pca.html">2026-12-27 — Part 13: K-Means and PCA: Protect Unsupervised Learning and Interpretation</a></li><li><a href="ai-onion-security-part-14-anomaly-detection.html">2026-12-28 — Part 14: Anomaly Detection: Turn Unusual Activity into Investigable Evidence</a></li><li><a href="ai-onion-security-part-15-reinforcement-learning.html">2026-12-29 — Part 15: Reinforcement Learning: Secure Rewards, Environments and Policies</a></li><li><a href="ai-onion-security-part-16-neural-mlp.html">2026-12-30 — Part 16: Neural Networks and Multilayer Perceptrons: Secure Model Lifecycles</a></li><li><a href="ai-onion-security-part-17-rbf-self-organising-maps.html">2026-12-31 — Part 17: Radial Basis Networks and Self-Organising Maps: Secure Similarity Models</a></li><li><a href="ai-onion-security-part-18-rnn-lstm.html">2027-01-01 — Part 18: Recurrent Networks and LSTMs: Defend State, Sequences and Memory</a></li><li><a href="ai-onion-security-part-19-autoencoders.html">2027-01-02 — Part 19: Autoencoders and Deep Autoencoders: Protect Reconstruction Pipelines</a></li><li><a href="ai-onion-security-part-20-hopfield-boltzmann-dbn.html">2027-01-03 — Part 20: Hopfield Networks, Boltzmann Machines and Deep Belief Networks</a></li><li><a href="ai-onion-security-part-21-modular-art.html">2027-01-04 — Part 21: Modular Neural Networks and Adaptive Resonance Theory</a></li><li><a href="ai-onion-security-part-22-cnn.html">2027-01-05 — Part 22: Convolutional Neural Networks: Secure Image and Signal Models</a></li><li><a href="ai-onion-security-part-23-gan.html">2027-01-06 — Part 23: Generative Adversarial Networks: Secure Synthetic Media and Data</a></li><li><a href="ai-onion-security-part-24-transformers.html">2027-01-07 — Part 24: Transformer Models: Secure Context, Integrations and Agent Actions</a></li><li><a href="ai-onion-security-part-25-deep-rl.html">2027-01-08 — Part 25: Deep Reinforcement Learning: Defend Learned Decisions and Safe Actions</a></li><li><a href="ai-onion-security-part-26-training-data-mlops.html">2027-01-09 — Part 26: Secure the AI Supply Chain: Data, Training, Models and MLOps</a></li><li><a href="ai-onion-security-part-27-operational-capstone.html">2027-01-10 — Part 27: The Complete AI Onion: A Cybersecurity Operating Model</a></li></ol></details>
+            <p><strong>Series reading date: 2026-12-15.</strong> The full series is available together; this is a suggested daily schedule. Publication date: 15 December 2026. Examples are illustrative and testing requires explicit authorisation.</p>
+            
+            
+            
+            <nav class="series-toc" aria-label="In this article"><h2>In This Guide</h2><ol><li><a href="#context">What this layer does</a></li><li><a href="#architecture">Where security needs to apply</a></li><li><a href="#controls">How to apply defensive controls</a></li><li><a href="#scenario">A controlled, practical example</a></li><li><a href="#validate">Validate security and preserve legitimate use</a></li><li><a href="#operations">Operate, monitor and improve</a></li></ol></nav>
+            <section aria-labelledby="context"><h2 id="context">1. What this layer does</h2><p><strong>Diagram coverage:</strong> Artificial intelligence, machine learning, neural networks and deep learning.</p><p>Artificial intelligence is a broad collection of techniques for tasks associated with reasoning, perception and action. Machine learning learns patterns from data; neural networks are one family of machine-learning models; deep learning usually refers to neural networks with multiple learned layers.</p><p>The supplied onion is a helpful teaching map, not a strict taxonomy. NLP, vision, speech and robotics are application areas that may use symbolic methods, classical ML or deep learning. Reinforcement learning describes a learning setup, and can use neural or non-neural policies. A recurrent network may be shallow or deep. Automated reasoning is not exclusively machine learning.</p><figure class="diagram-figure"><svg viewBox="0 0 360 420" role="img" aria-labelledby="layer-map-title layer-map-desc"><title id="layer-map-title">AI security layers and overlapping applications</title><desc id="layer-map-desc">A conceptual progression from artificial intelligence to machine learning, neural networks and deep learning, with applications and security controls spanning the layers.</desc><text x="20" y="23" class="dg-title">PCS // Conceptual map</text><rect x="30" y="45" width="300" height="55" rx="6" class="dg-node"/><text x="180" y="78" text-anchor="middle" class="dg-label">Artificial intelligence</text><path d="M180 101 v18 m-4 -5 4 5 4 -5" class="dg-flow"/><rect x="30" y="122" width="300" height="55" rx="6" class="dg-node"/><text x="180" y="155" text-anchor="middle" class="dg-label">Machine learning</text><path d="M180 178 v18 m-4 -5 4 5 4 -5" class="dg-flow"/><rect x="30" y="199" width="300" height="55" rx="6" class="dg-node"/><text x="180" y="232" text-anchor="middle" class="dg-label">Neural networks</text><path d="M180 255 v18 m-4 -5 4 5 4 -5" class="dg-flow"/><rect x="30" y="276" width="300" height="55" rx="6" class="dg-node-accent"/><text x="180" y="309" text-anchor="middle" class="dg-label">Deep learning</text><text x="180" y="369" text-anchor="middle" class="dg-sub">Applications and security span multiple layers</text><text x="180" y="390" text-anchor="middle" class="dg-sub">Relationships are conceptual, not rigid boundaries</text></svg><figcaption class="diagram-caption">An original conceptual map based on the supplied topic list. NLP, vision, robotics and reinforcement learning cross these categories rather than belonging exclusively to one layer.</figcaption></figure></section>
+            <section aria-labelledby="architecture"><h2 id="architecture">2. Where security needs to apply</h2><p>A team that identifies only the model can miss the sensor, training data, model registry, inference API, identity provider and downstream action. A model can be accurate in a notebook while the surrounding service leaks records or accepts unsafe commands.</p><p>Map the data owner, trust boundary, identity, processing location and downstream consumer for each step. For each connection ask who controls the input, who can change the system, what is logged, and what happens if a required security service fails.</p><p>Keep source data and model outputs distinct from authority. A prediction, score, inferred relationship or generated explanation may inform a decision, but it does not authenticate a user or authorise an action.</p></section>
+            <section aria-labelledby="controls"><h2 id="controls">3. How to apply defensive controls</h2><p>Create an inventory of business purpose, owner, input and output types, datasets, model versions, hosting, external services, dependencies and tool permissions. Draw trust boundaries from user and sensor through storage, training, inference, monitoring and execution. Classify data and define which services can see it.</p><ul><li><strong>Prevent:</strong> bind access to verified identities, minimise data and restrict change and action privileges.</li><li><strong>Detect:</strong> collect relevant security and operational events with provenance and a retention owner.</li><li><strong>Respond and recover:</strong> define escalation, safe degradation, rollback and an independently controlled stop mechanism where consequences justify one.</li></ul><p>These controls complement ordinary secure development, configuration, patching and resilience. Select safeguards using the actual deployment and applicable obligations, not the model label alone.</p></section>
+            <section aria-labelledby="scenario"><h2 id="scenario">4. A controlled, practical example</h2><p>For a fictional help-desk assistant, draw four paths: user request, internal document retrieval, model inference and ticket creation. Mark retrieved documents as untrusted and ticket creation as an action requiring separate identity and authorisation.</p><p>Use a disposable environment, synthetic records and authorised identities. Define the expected security invariant and capture the input, model or rule version, policy decision and observed effect. Keep test outcomes distinct from generated interpretations.</p><p>A proposed action or changed model answer is not proof that a protected action was executed. If a prerequisite, service or telemetry feed is unavailable, report the test as blocked or inconclusive rather than passed.</p></section>
+            <section aria-labelledby="validate"><h2 id="validate">5. Validate security and preserve legitimate use</h2><p>Review the inventory with platform, privacy and security owners. Test a revoked user's access, a missing policy service and a poisoned document. Record actual tool execution separately from model output; an absent inventory entry is not proof the dependency does not exist.</p><p>Use separate baseline, adversarial and held-out cases where relevant. Report sample sizes, conditions, errors, false positives, missed events and remaining uncertainty. A finite passing test set is evidence about those cases, not a guarantee against every attack.</p><p>Before promoting a fix, repeat the original failure and test normal authorised use. Record the reviewer, date, environment and exact artefact versions. Re-run the suite after changes to data, model, infrastructure, configuration or permissions.</p></section>
+            <section aria-labelledby="operations"><h2 id="operations">6. Operate, monitor and improve</h2><p>Track unowned models, unauthorised integrations, missing model versions and exceptions with expiry. A dashboard of model accuracy alone is not a security control.</p><p>Give each alert an owner, actionable context and an escalation path. Periodically verify data freshness and logging coverage; silence from a failed sensor or disabled audit feed must not be interpreted as safe operation.</p><p>For board and engineering review, retain a short evidence record: service owner, protected assets, deployed versions, test date, unresolved exceptions and next review. Protect these records from unnecessary access and apply retention rules.</p><p>Further reading: <a href="https://doi.org/10.6028/NIST.AI.100-1">NIST AI Risk Management Framework 1.0</a>; <a href="https://atlas.mitre.org/">MITRE ATLAS</a>; <a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/">OWASP prompt injection guidance</a>; <a href="https://www.cyber.gov.au/resources-business-and-government/essential-cyber-security/essential-eight">Australian Cyber Security Centre Essential Eight</a>. These resources cover different risks; none alone certifies this design.</p></section>
+        </div>
+        <nav class="article-nav" aria-label="Adjacent series parts"><a href="../resources.html#blog">Research index</a><a href="ai-onion-security-part-02-knowledge-expert-systems.html" rel="next">Part 2 &rarr;</a></nav>
+    </div></article></main>
+    <footer class="footer"><div class="container"><div class="footer-bottom"><p>&copy; 2026 Preemptive Cyber Security</p><ul class="footer-links"><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li><li><a href="../contact.html">Contact</a></li><li data-psc-footer-rss><a href="../../feed.xml" type="application/rss+xml">RSS</a></li></ul></div></div></footer>
+    <script src="../../assets/js/main.js"></script>
+</body>
+</html>
