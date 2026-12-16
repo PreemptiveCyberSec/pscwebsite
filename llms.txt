@@ -37,7 +37,43 @@ This file is a curated map of PSC's public company, service, and security resear
 - [Detection Engineering](https://preemptivecybersec.com/pages/services/detection-engineering.html): Threat-informed design, validation, tuning, and operationalization of observable, actionable security detections.
 - [Ransomware Readiness Assessment](https://preemptivecybersec.com/pages/services/ransomware-readiness.html): Evidence-based review of ransomware prevention, precursor detection, containment, recovery, and crisis decision-making.
 
+<!-- psc-ai-onion-series:start -->
+## AI Onion Security: 27-Part Series
+
+By Viral Maniar. Published together on 15 December 2026; suggested daily reading runs from 15 December 2026 to 10 January 2027.
+
+- [Part 1: The AI Onion: Map the System Before Securing It](https://preemptivecybersec.com/pages/blog/ai-onion-security-part-01-ai-onion-map.html): Artificial intelligence, machine learning, neural networks and deep learning.
+- [Part 2: Knowledge Representation and Expert Systems: Secure the Rules](https://preemptivecybersec.com/pages/blog/ai-onion-security-part-02-knowledge-expert-systems.html): Knowledge representation and expert systems.
+- [Part 3: Planning, Search and Automated Reasoning: Keep Decisions Bounded](https://preemptivecybersec.com/pages/blog/ai-onion-security-part-03-planning-search-reasoning.html): Planning and scheduling, problem solving and search strategies, automatic reasoning.
+- [Part 4: Automated Programming: Secure AI-Generated Code and Changes](https://preemptivecybersec.com/pages/blog/ai-onion-security-part-04-automated-programming.html): Automated programming.
+- [Part 5: Intelligent Robotics: Protect Sensors, Decisions and Actuators](https://preemptivecybersec.com/pages/blog/ai-onion-security-part-05-robotics.html): Intelligent robotics.
+- [Part 6: Visual Perception: Secure Cameras, Images and Interpretation](https://preemptivecybersec.com/pages/blog/ai-onion-security-part-06-visual-perception.html): Visual perception.
+- [Part 7: Speech Recognition: Protect Audio, Identity and Voice Workflows](https://preemptivecybersec.com/pages/blog/ai-onion-security-part-07-speech-recognition.html): Speech recognition.
+- [Part 8: Natural Language Processing: Secure Text, Prompts and Retrieval](https://preemptivecybersec.com/pages/blog/ai-onion-security-part-08-natural-language.html): Natural language processing (NLP).
+- [Part 9: Linear and Logistic Regression: Protect Features, Decisions and Data](https://preemptivecybersec.com/pages/blog/ai-onion-security-part-09-regression.html): Linear regression and logistic regression.
+- [Part 10: KNN and Support Vector Machines: Secure Similarity and Decision Boundaries](https://preemptivecybersec.com/pages/blog/ai-onion-security-part-10-knn-svm.html): K-nearest neighbors (KNN) and support vector machines (SVM).
+- [Part 11: Decision Trees, Random Forests and Ensembles: Secure the Whole Pipeline](https://preemptivecybersec.com/pages/blog/ai-onion-security-part-11-trees-ensembles.html): Decision trees, random forest and ensemble methods.
+- [Part 12: Naive Bayes: Defend Probabilistic Text and Event Classification](https://preemptivecybersec.com/pages/blog/ai-onion-security-part-12-naive-bayes.html): Naive Bayes classification.
+- [Part 13: K-Means and PCA: Protect Unsupervised Learning and Interpretation](https://preemptivecybersec.com/pages/blog/ai-onion-security-part-13-clustering-pca.html): K-means clustering and principal component analysis (PCA).
+- [Part 14: Anomaly Detection: Turn Unusual Activity into Investigable Evidence](https://preemptivecybersec.com/pages/blog/ai-onion-security-part-14-anomaly-detection.html): Anomaly detection.
+- [Part 15: Reinforcement Learning: Secure Rewards, Environments and Policies](https://preemptivecybersec.com/pages/blog/ai-onion-security-part-15-reinforcement-learning.html): Reinforcement learning.
+- [Part 16: Neural Networks and Multilayer Perceptrons: Secure Model Lifecycles](https://preemptivecybersec.com/pages/blog/ai-onion-security-part-16-neural-mlp.html): Neural networks and multilayer perceptrons (MLP).
+- [Part 17: Radial Basis Networks and Self-Organising Maps: Secure Similarity Models](https://preemptivecybersec.com/pages/blog/ai-onion-security-part-17-rbf-self-organising-maps.html): Radial basis function networks and self-organizing maps.
+- [Part 18: Recurrent Networks and LSTMs: Defend State, Sequences and Memory](https://preemptivecybersec.com/pages/blog/ai-onion-security-part-18-rnn-lstm.html): Recurrent neural networks (RNN) and long short-term memory networks (LSTM).
+- [Part 19: Autoencoders and Deep Autoencoders: Protect Reconstruction Pipelines](https://preemptivecybersec.com/pages/blog/ai-onion-security-part-19-autoencoders.html): Autoencoders and deep autoencoders.
+- [Part 20: Hopfield Networks, Boltzmann Machines and Deep Belief Networks](https://preemptivecybersec.com/pages/blog/ai-onion-security-part-20-hopfield-boltzmann-dbn.html): Hopfield networks, Boltzmann machines and deep belief networks (DBN).
+- [Part 21: Modular Neural Networks and Adaptive Resonance Theory](https://preemptivecybersec.com/pages/blog/ai-onion-security-part-21-modular-art.html): Modular neural networks and adaptive resonance theory (ART).
+- [Part 22: Convolutional Neural Networks: Secure Image and Signal Models](https://preemptivecybersec.com/pages/blog/ai-onion-security-part-22-cnn.html): Convolutional neural networks (CNN).
+- [Part 23: Generative Adversarial Networks: Secure Synthetic Media and Data](https://preemptivecybersec.com/pages/blog/ai-onion-security-part-23-gan.html): Generative adversarial networks (GAN).
+- [Part 24: Transformer Models: Secure Context, Integrations and Agent Actions](https://preemptivecybersec.com/pages/blog/ai-onion-security-part-24-transformers.html): Transformer models including BERT and GPT.
+- [Part 25: Deep Reinforcement Learning: Defend Learned Decisions and Safe Actions](https://preemptivecybersec.com/pages/blog/ai-onion-security-part-25-deep-rl.html): Deep reinforcement learning.
+- [Part 26: Secure the AI Supply Chain: Data, Training, Models and MLOps](https://preemptivecybersec.com/pages/blog/ai-onion-security-part-26-training-data-mlops.html): All diagram layers and the supporting AI lifecycle.
+- [Part 27: The Complete AI Onion: A Cybersecurity Operating Model](https://preemptivecybersec.com/pages/blog/ai-onion-security-part-27-operational-capstone.html): All diagram components and their shared trust boundaries.
+<!-- psc-ai-onion-series:end -->
+
 ## Security research index
+
+- [From RAG to OAG to Cyber-AG: Building Secure In-House Agents with Offensive and Defensive Evidence](https://preemptivecybersec.com/pages/blog/rag-to-oag-ontology-agentic-security.html): PCS guide to retrieval, GraphRAG, ontologies and the proposed Cyber-AG architecture. Includes OCAG, DCAG and U-CAG, earlier CDO-AG aliases, six architecture layers, source catalogues, controlled testing, API authorisation, defensive feedback, metrics and implementation options.
 
 - [AI Red Teaming: Understand the Failures, Build the Defenses, Prove the Fixes](https://preemptivecybersec.com/pages/blog/ai-red-teaming-prompt-injection-defenses-projects.html): PCS guide to AI failure mechanisms, authorised red teaming, layered defenses, repeatable evaluation and four practical projects.
 

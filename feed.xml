@@ -6,7 +6,250 @@
     <description>Defensive security research from Preemptive Cyber Security.</description>
     <language>en</language>
     <atom:link href="https://preemptivecybersec.com/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Mon, 14 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>AI Onion Security, Part 1: The AI Onion: Map the System Before Securing It</title>
+      <link>https://preemptivecybersec.com/pages/blog/ai-onion-security-part-01-ai-onion-map.html</link>
+      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/ai-onion-security-part-01-ai-onion-map.html</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Viral Maniar</dc:creator>
+      <category>AI Security Testing</category>
+      <description>Secure Artificial intelligence, machine learning, neural networks and deep learning: trust boundaries, practical defensive controls, controlled validation and operations in Part 1 of the PCS AI Onion Security series.</description>
+    </item>
+    <item>
+      <title>AI Onion Security, Part 2: Knowledge Representation and Expert Systems: Secure the Rules</title>
+      <link>https://preemptivecybersec.com/pages/blog/ai-onion-security-part-02-knowledge-expert-systems.html</link>
+      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/ai-onion-security-part-02-knowledge-expert-systems.html</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Viral Maniar</dc:creator>
+      <category>AI Security Testing</category>
+      <description>Secure Knowledge representation and expert systems: trust boundaries, practical defensive controls, controlled validation and operations in Part 2 of the PCS AI Onion Security series.</description>
+    </item>
+    <item>
+      <title>AI Onion Security, Part 3: Planning, Search and Automated Reasoning: Keep Decisions Bounded</title>
+      <link>https://preemptivecybersec.com/pages/blog/ai-onion-security-part-03-planning-search-reasoning.html</link>
+      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/ai-onion-security-part-03-planning-search-reasoning.html</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Viral Maniar</dc:creator>
+      <category>AI Security Testing</category>
+      <description>Secure Planning and scheduling, problem solving and search strategies, automatic reasoning: trust boundaries, practical defensive controls, controlled validation and operations in Part 3 of the PCS AI Onion Security series.</description>
+    </item>
+    <item>
+      <title>AI Onion Security, Part 4: Automated Programming: Secure AI-Generated Code and Changes</title>
+      <link>https://preemptivecybersec.com/pages/blog/ai-onion-security-part-04-automated-programming.html</link>
+      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/ai-onion-security-part-04-automated-programming.html</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Viral Maniar</dc:creator>
+      <category>AI Security Testing</category>
+      <description>Secure Automated programming: trust boundaries, practical defensive controls, controlled validation and operations in Part 4 of the PCS AI Onion Security series.</description>
+    </item>
+    <item>
+      <title>AI Onion Security, Part 5: Intelligent Robotics: Protect Sensors, Decisions and Actuators</title>
+      <link>https://preemptivecybersec.com/pages/blog/ai-onion-security-part-05-robotics.html</link>
+      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/ai-onion-security-part-05-robotics.html</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Viral Maniar</dc:creator>
+      <category>AI Security Testing</category>
+      <description>Secure Intelligent robotics: trust boundaries, practical defensive controls, controlled validation and operations in Part 5 of the PCS AI Onion Security series.</description>
+    </item>
+    <item>
+      <title>AI Onion Security, Part 6: Visual Perception: Secure Cameras, Images and Interpretation</title>
+      <link>https://preemptivecybersec.com/pages/blog/ai-onion-security-part-06-visual-perception.html</link>
+      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/ai-onion-security-part-06-visual-perception.html</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Viral Maniar</dc:creator>
+      <category>AI Security Testing</category>
+      <description>Secure Visual perception: trust boundaries, practical defensive controls, controlled validation and operations in Part 6 of the PCS AI Onion Security series.</description>
+    </item>
+    <item>
+      <title>AI Onion Security, Part 7: Speech Recognition: Protect Audio, Identity and Voice Workflows</title>
+      <link>https://preemptivecybersec.com/pages/blog/ai-onion-security-part-07-speech-recognition.html</link>
+      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/ai-onion-security-part-07-speech-recognition.html</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Viral Maniar</dc:creator>
+      <category>AI Security Testing</category>
+      <description>Secure Speech recognition: trust boundaries, practical defensive controls, controlled validation and operations in Part 7 of the PCS AI Onion Security series.</description>
+    </item>
+    <item>
+      <title>AI Onion Security, Part 8: Natural Language Processing: Secure Text, Prompts and Retrieval</title>
+      <link>https://preemptivecybersec.com/pages/blog/ai-onion-security-part-08-natural-language.html</link>
+      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/ai-onion-security-part-08-natural-language.html</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Viral Maniar</dc:creator>
+      <category>AI Security Testing</category>
+      <description>Secure Natural language processing (NLP): trust boundaries, practical defensive controls, controlled validation and operations in Part 8 of the PCS AI Onion Security series.</description>
+    </item>
+    <item>
+      <title>AI Onion Security, Part 9: Linear and Logistic Regression: Protect Features, Decisions and Data</title>
+      <link>https://preemptivecybersec.com/pages/blog/ai-onion-security-part-09-regression.html</link>
+      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/ai-onion-security-part-09-regression.html</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Viral Maniar</dc:creator>
+      <category>AI Security Testing</category>
+      <description>Secure Linear regression and logistic regression: trust boundaries, practical defensive controls, controlled validation and operations in Part 9 of the PCS AI Onion Security series.</description>
+    </item>
+    <item>
+      <title>AI Onion Security, Part 10: KNN and Support Vector Machines: Secure Similarity and Decision Boundaries</title>
+      <link>https://preemptivecybersec.com/pages/blog/ai-onion-security-part-10-knn-svm.html</link>
+      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/ai-onion-security-part-10-knn-svm.html</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Viral Maniar</dc:creator>
+      <category>AI Security Testing</category>
+      <description>Secure K-nearest neighbors (KNN) and support vector machines (SVM): trust boundaries, practical defensive controls, controlled validation and operations in Part 10 of the PCS AI Onion Security series.</description>
+    </item>
+    <item>
+      <title>AI Onion Security, Part 11: Decision Trees, Random Forests and Ensembles: Secure the Whole Pipeline</title>
+      <link>https://preemptivecybersec.com/pages/blog/ai-onion-security-part-11-trees-ensembles.html</link>
+      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/ai-onion-security-part-11-trees-ensembles.html</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Viral Maniar</dc:creator>
+      <category>AI Security Testing</category>
+      <description>Secure Decision trees, random forest and ensemble methods: trust boundaries, practical defensive controls, controlled validation and operations in Part 11 of the PCS AI Onion Security series.</description>
+    </item>
+    <item>
+      <title>AI Onion Security, Part 12: Naive Bayes: Defend Probabilistic Text and Event Classification</title>
+      <link>https://preemptivecybersec.com/pages/blog/ai-onion-security-part-12-naive-bayes.html</link>
+      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/ai-onion-security-part-12-naive-bayes.html</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Viral Maniar</dc:creator>
+      <category>AI Security Testing</category>
+      <description>Secure Naive Bayes classification: trust boundaries, practical defensive controls, controlled validation and operations in Part 12 of the PCS AI Onion Security series.</description>
+    </item>
+    <item>
+      <title>AI Onion Security, Part 13: K-Means and PCA: Protect Unsupervised Learning and Interpretation</title>
+      <link>https://preemptivecybersec.com/pages/blog/ai-onion-security-part-13-clustering-pca.html</link>
+      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/ai-onion-security-part-13-clustering-pca.html</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Viral Maniar</dc:creator>
+      <category>AI Security Testing</category>
+      <description>Secure K-means clustering and principal component analysis (PCA): trust boundaries, practical defensive controls, controlled validation and operations in Part 13 of the PCS AI Onion Security series.</description>
+    </item>
+    <item>
+      <title>AI Onion Security, Part 14: Anomaly Detection: Turn Unusual Activity into Investigable Evidence</title>
+      <link>https://preemptivecybersec.com/pages/blog/ai-onion-security-part-14-anomaly-detection.html</link>
+      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/ai-onion-security-part-14-anomaly-detection.html</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Viral Maniar</dc:creator>
+      <category>AI Security Testing</category>
+      <description>Secure Anomaly detection: trust boundaries, practical defensive controls, controlled validation and operations in Part 14 of the PCS AI Onion Security series.</description>
+    </item>
+    <item>
+      <title>AI Onion Security, Part 15: Reinforcement Learning: Secure Rewards, Environments and Policies</title>
+      <link>https://preemptivecybersec.com/pages/blog/ai-onion-security-part-15-reinforcement-learning.html</link>
+      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/ai-onion-security-part-15-reinforcement-learning.html</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Viral Maniar</dc:creator>
+      <category>AI Security Testing</category>
+      <description>Secure Reinforcement learning: trust boundaries, practical defensive controls, controlled validation and operations in Part 15 of the PCS AI Onion Security series.</description>
+    </item>
+    <item>
+      <title>AI Onion Security, Part 16: Neural Networks and Multilayer Perceptrons: Secure Model Lifecycles</title>
+      <link>https://preemptivecybersec.com/pages/blog/ai-onion-security-part-16-neural-mlp.html</link>
+      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/ai-onion-security-part-16-neural-mlp.html</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Viral Maniar</dc:creator>
+      <category>AI Security Testing</category>
+      <description>Secure Neural networks and multilayer perceptrons (MLP): trust boundaries, practical defensive controls, controlled validation and operations in Part 16 of the PCS AI Onion Security series.</description>
+    </item>
+    <item>
+      <title>AI Onion Security, Part 17: Radial Basis Networks and Self-Organising Maps: Secure Similarity Models</title>
+      <link>https://preemptivecybersec.com/pages/blog/ai-onion-security-part-17-rbf-self-organising-maps.html</link>
+      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/ai-onion-security-part-17-rbf-self-organising-maps.html</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Viral Maniar</dc:creator>
+      <category>AI Security Testing</category>
+      <description>Secure Radial basis function networks and self-organizing maps: trust boundaries, practical defensive controls, controlled validation and operations in Part 17 of the PCS AI Onion Security series.</description>
+    </item>
+    <item>
+      <title>AI Onion Security, Part 18: Recurrent Networks and LSTMs: Defend State, Sequences and Memory</title>
+      <link>https://preemptivecybersec.com/pages/blog/ai-onion-security-part-18-rnn-lstm.html</link>
+      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/ai-onion-security-part-18-rnn-lstm.html</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Viral Maniar</dc:creator>
+      <category>AI Security Testing</category>
+      <description>Secure Recurrent neural networks (RNN) and long short-term memory networks (LSTM): trust boundaries, practical defensive controls, controlled validation and operations in Part 18 of the PCS AI Onion Security series.</description>
+    </item>
+    <item>
+      <title>AI Onion Security, Part 19: Autoencoders and Deep Autoencoders: Protect Reconstruction Pipelines</title>
+      <link>https://preemptivecybersec.com/pages/blog/ai-onion-security-part-19-autoencoders.html</link>
+      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/ai-onion-security-part-19-autoencoders.html</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Viral Maniar</dc:creator>
+      <category>AI Security Testing</category>
+      <description>Secure Autoencoders and deep autoencoders: trust boundaries, practical defensive controls, controlled validation and operations in Part 19 of the PCS AI Onion Security series.</description>
+    </item>
+    <item>
+      <title>AI Onion Security, Part 20: Hopfield Networks, Boltzmann Machines and Deep Belief Networks</title>
+      <link>https://preemptivecybersec.com/pages/blog/ai-onion-security-part-20-hopfield-boltzmann-dbn.html</link>
+      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/ai-onion-security-part-20-hopfield-boltzmann-dbn.html</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Viral Maniar</dc:creator>
+      <category>AI Security Testing</category>
+      <description>Secure Hopfield networks, Boltzmann machines and deep belief networks (DBN): trust boundaries, practical defensive controls, controlled validation and operations in Part 20 of the PCS AI Onion Security series.</description>
+    </item>
+    <item>
+      <title>AI Onion Security, Part 21: Modular Neural Networks and Adaptive Resonance Theory</title>
+      <link>https://preemptivecybersec.com/pages/blog/ai-onion-security-part-21-modular-art.html</link>
+      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/ai-onion-security-part-21-modular-art.html</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Viral Maniar</dc:creator>
+      <category>AI Security Testing</category>
+      <description>Secure Modular neural networks and adaptive resonance theory (ART): trust boundaries, practical defensive controls, controlled validation and operations in Part 21 of the PCS AI Onion Security series.</description>
+    </item>
+    <item>
+      <title>AI Onion Security, Part 22: Convolutional Neural Networks: Secure Image and Signal Models</title>
+      <link>https://preemptivecybersec.com/pages/blog/ai-onion-security-part-22-cnn.html</link>
+      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/ai-onion-security-part-22-cnn.html</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Viral Maniar</dc:creator>
+      <category>AI Security Testing</category>
+      <description>Secure Convolutional neural networks (CNN): trust boundaries, practical defensive controls, controlled validation and operations in Part 22 of the PCS AI Onion Security series.</description>
+    </item>
+    <item>
+      <title>AI Onion Security, Part 23: Generative Adversarial Networks: Secure Synthetic Media and Data</title>
+      <link>https://preemptivecybersec.com/pages/blog/ai-onion-security-part-23-gan.html</link>
+      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/ai-onion-security-part-23-gan.html</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Viral Maniar</dc:creator>
+      <category>AI Security Testing</category>
+      <description>Secure Generative adversarial networks (GAN): trust boundaries, practical defensive controls, controlled validation and operations in Part 23 of the PCS AI Onion Security series.</description>
+    </item>
+    <item>
+      <title>AI Onion Security, Part 24: Transformer Models: Secure Context, Integrations and Agent Actions</title>
+      <link>https://preemptivecybersec.com/pages/blog/ai-onion-security-part-24-transformers.html</link>
+      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/ai-onion-security-part-24-transformers.html</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Viral Maniar</dc:creator>
+      <category>AI Security Testing</category>
+      <description>Secure Transformer models including BERT and GPT: trust boundaries, practical defensive controls, controlled validation and operations in Part 24 of the PCS AI Onion Security series.</description>
+    </item>
+    <item>
+      <title>AI Onion Security, Part 25: Deep Reinforcement Learning: Defend Learned Decisions and Safe Actions</title>
+      <link>https://preemptivecybersec.com/pages/blog/ai-onion-security-part-25-deep-rl.html</link>
+      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/ai-onion-security-part-25-deep-rl.html</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Viral Maniar</dc:creator>
+      <category>AI Security Testing</category>
+      <description>Secure Deep reinforcement learning: trust boundaries, practical defensive controls, controlled validation and operations in Part 25 of the PCS AI Onion Security series.</description>
+    </item>
+    <item>
+      <title>AI Onion Security, Part 26: Secure the AI Supply Chain: Data, Training, Models and MLOps</title>
+      <link>https://preemptivecybersec.com/pages/blog/ai-onion-security-part-26-training-data-mlops.html</link>
+      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/ai-onion-security-part-26-training-data-mlops.html</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Viral Maniar</dc:creator>
+      <category>AI Security Testing</category>
+      <description>Secure All diagram layers and the supporting AI lifecycle: trust boundaries, practical defensive controls, controlled validation and operations in Part 26 of the PCS AI Onion Security series.</description>
+    </item>
+    <item>
+      <title>AI Onion Security, Part 27: The Complete AI Onion: A Cybersecurity Operating Model</title>
+      <link>https://preemptivecybersec.com/pages/blog/ai-onion-security-part-27-operational-capstone.html</link>
+      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/ai-onion-security-part-27-operational-capstone.html</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Viral Maniar</dc:creator>
+      <category>AI Security Testing</category>
+      <description>Secure All diagram components and their shared trust boundaries: trust boundaries, practical defensive controls, controlled validation and operations in Part 27 of the PCS AI Onion Security series.</description>
+    </item>
     <item>
       <title>AI Red Teaming: Understand the Failures, Build the Defenses, Prove the Fixes</title>
       <link>https://preemptivecybersec.com/pages/blog/ai-red-teaming-prompt-injection-defenses-projects.html</link>
@@ -24,6 +267,15 @@
       <dc:creator>Preemptive Cyber Security</dc:creator>
       <category>Cyber Resilience</category>
       <description>Explore Australia&apos;s recent cyber incidents, AI-accelerated threats and practical priorities for boards, CISOs and CIOs on prevention, budgets and resilience.</description>
+    </item>
+    <item>
+      <title>From RAG to OAG to Cyber-AG: Building Secure In-House Agents with Offensive and Defensive Evidence</title>
+      <link>https://preemptivecybersec.com/pages/blog/rag-to-oag-ontology-agentic-security.html</link>
+      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/rag-to-oag-ontology-agentic-security.html</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Viral Maniar</dc:creator>
+      <category>Agentic AI Security</category>
+      <description>Explore RAG, OAG and PCS&apos;s proposed Cyber-AG architecture: OCAG, DCAG and U-CAG for authorised testing, defensive validation and secure in-house AI agents.</description>
     </item>
     <item>
       <title>CMDERS: Continuous Multi-Domain Exposure &amp; Resilience Simulation</title>
@@ -204,258 +456,6 @@
       <dc:creator>Viral Maniar, Harsh Maniar, Mike Chen</dc:creator>
       <category>AI Security Testing</category>
       <description>Review r2ai, decai, radare MCP caveats, Binary Ninja Sidekick, community bridges, IL analysis, reversible edits, and cross-tool verification.</description>
-    </item>
-    <item>
-      <title>AI Pentesting, Part 14: Automating Pentesting with AI: Architectures, Ecosystems, and Evaluation</title>
-      <link>https://preemptivecybersec.com/pages/blog/ai-pentesting-part-14-automation-architectures.html</link>
-      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/ai-pentesting-part-14-automation-architectures.html</guid>
-      <pubDate>Wed, 28 Oct 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Viral Maniar, Harsh Maniar, Mike Chen</dc:creator>
-      <category>AI Security Testing</category>
-      <description>Compare open-source, research, and commercial AI pentesting systems, ReAct, planner-executor, task graphs, RAG, verifiers, and reproducible evaluation.</description>
-    </item>
-    <item>
-      <title>AI Pentesting, Part 15: CloudSec, Privilege Analysis, and Reporting: Close the Evidence Loop</title>
-      <link>https://preemptivecybersec.com/pages/blog/ai-pentesting-part-15-cloud-privesc-reporting.html</link>
-      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/ai-pentesting-part-15-cloud-privesc-reporting.html</guid>
-      <pubDate>Wed, 28 Oct 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Viral Maniar, Harsh Maniar, Mike Chen</dc:creator>
-      <category>AI Security Testing</category>
-      <description>Apply AI to cloud configuration review, effective permissions, privilege-escalation preconditions, evidence-backed reporting, retesting, and engagement governance.</description>
-    </item>
-    <item>
-      <title>Build a Hackbot: AI-Assisted Bug Bounty and Zero-Day Research</title>
-      <link>https://preemptivecybersec.com/pages/blog/build-a-hackbot-ai-bug-bounty.html</link>
-      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/build-a-hackbot-ai-bug-bounty.html</guid>
-      <pubDate>Wed, 28 Oct 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Viral Maniar, Harsh Maniar, Mike Chen</dc:creator>
-      <category>AI Security Testing</category>
-      <description>Build an evidence-first hackbot: deterministic recon, new-asset queues, API mapping, AI triage, unsent Caido hand-offs, secure recovery, and a runnable local lab.</description>
-    </item>
-    <item>
-      <title>Uncensored and Abliterated Models: From Refusal Directions to Cloud and Local AI Labs</title>
-      <link>https://preemptivecybersec.com/pages/blog/uncensored-abliterated-models-cloud-local.html</link>
-      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/uncensored-abliterated-models-cloud-local.html</guid>
-      <pubDate>Tue, 27 Oct 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Viral Maniar</dc:creator>
-      <category>AI Security</category>
-      <description>How uncensored and abliterated models work: jailbreak research, open weights, eight service candidates, cloud versus local labs, costs and security controls.</description>
-    </item>
-    <item>
-      <title>eMudhra, PHP2Shell and Node2Shell: When Runtime Vulnerabilities Become Business Incidents</title>
-      <link>https://preemptivecybersec.com/pages/blog/nodejs-emudhra-php2shell-node2shell.html</link>
-      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/nodejs-emudhra-php2shell-node2shell.html</guid>
-      <pubDate>Mon, 26 Oct 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Viral Maniar</dc:creator>
-      <category>Runtime Security</category>
-      <description>A technical analysis of eMudhra, PHP2Shell, Node2Shell and the October 2026 Node.js fixes, with AI discovery evidence and enterprise remediation guidance.</description>
-    </item>
-    <item>
-      <title>512GB for Local AI: VRAM, KV Cache and Full-Context Inference</title>
-      <link>https://preemptivecybersec.com/pages/blog/local-ai-512gb-vram-kv-cache.html</link>
-      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/local-ai-512gb-vram-kv-cache.html</guid>
-      <pubDate>Tue, 20 Oct 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Preemptive Cyber Security Research</dc:creator>
-      <category>Local AI Infrastructure</category>
-      <description>A technical guide to local AI memory: model weights, KV cache, full-context sizing, Mac Studio, DGX Spark, GPU clusters, benchmarks, cost, and secure deployment.</description>
-    </item>
-    <item>
-      <title>Local AI for Pentesting and Bug Bounty: Models, Agents and Evidence</title>
-      <link>https://preemptivecybersec.com/pages/blog/local-ai-pentesting-bug-bounty.html</link>
-      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/local-ai-pentesting-bug-bounty.html</guid>
-      <pubDate>Tue, 20 Oct 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Preemptive Cyber Security Research</dc:creator>
-      <category>AI-Assisted Security Testing</category>
-      <description>A technical guide to local model development, evidence-led pentesting, cyber verification, team learning, and safe AI assessment workflows.</description>
-    </item>
-    <item>
-      <title>Quantization Hacking: From SimpleCNN to CIFAR-10</title>
-      <link>https://preemptivecybersec.com/pages/blog/quantization-hacking-cifar10.html</link>
-      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/quantization-hacking-cifar10.html</guid>
-      <pubDate>Mon, 19 Oct 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Preemptive Cyber Security Research</dc:creator>
-      <category>Machine Learning Security</category>
-      <description>A step-by-step PyTorch CIFAR-10 lab covering convolution, SimpleCNN, cross-entropy, Adam, INT8 post-training quantization, evaluation, and quantization security testing.</description>
-    </item>
-    <item>
-      <title>LiteLLM Security: Trivy, Supply-Chain Compromise and AI Gateway RCE</title>
-      <link>https://preemptivecybersec.com/pages/blog/litellm-ai-gateway-security.html</link>
-      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/litellm-ai-gateway-security.html</guid>
-      <pubDate>Thu, 15 Oct 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Preemptive Cyber Security Research</dc:creator>
-      <category>AI Infrastructure Security</category>
-      <description>A technical breakdown of LiteLLM, the Trivy-linked package compromise, authenticated gateway RCE and SSRF, and practical controls for AI infrastructure.</description>
-    </item>
-    <item>
-      <title>Intent-Aware Security: Hunting the Purpose Behind Corporate Network Activity</title>
-      <link>https://preemptivecybersec.com/pages/blog/intent-aware-security-threat-hunting.html</link>
-      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/intent-aware-security-threat-hunting.html</guid>
-      <pubDate>Sat, 03 Oct 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Viral Maniar</dc:creator>
-      <category>Threat Hunting · Behavioral Detection</category>
-      <description>A practical framework for intent-aware threat hunting and malware detection using identity, role, workflow, sequence, target, and outcome context.</description>
-    </item>
-    <item>
-      <title>Command-Line Spoofing: Capture Intent Before the Story Changes</title>
-      <link>https://preemptivecybersec.com/pages/blog/command-line-spoofing-defense.html</link>
-      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/command-line-spoofing-defense.html</guid>
-      <pubDate>Sun, 20 Sep 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Viral Maniar</dc:creator>
-      <category>Windows Defense · Telemetry Provenance</category>
-      <description>Detect command-line spoofing by comparing creation-time telemetry, process memory, image behavior, and downstream effects.</description>
-    </item>
-    <item>
-      <title>PPID Spoofing: Parentage Is Not Provenance</title>
-      <link>https://preemptivecybersec.com/pages/blog/ppid-spoofing-defense.html</link>
-      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/ppid-spoofing-defense.html</guid>
-      <pubDate>Fri, 18 Sep 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Viral Maniar</dc:creator>
-      <category>Windows Defense · Process Creation</category>
-      <description>Detect PPID spoofing by separating reported parentage from creator identity, token provenance, handles, and process behavior.</description>
-    </item>
-    <item>
-      <title>Fragmentation and Alternate Data Streams: See the Whole NTFS Object</title>
-      <link>https://preemptivecybersec.com/pages/blog/fragmentation-ads-defense.html</link>
-      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/fragmentation-ads-defense.html</guid>
-      <pubDate>Thu, 17 Sep 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Mark Chen</dc:creator>
-      <category>Digital Forensics · NTFS</category>
-      <description>Defensive NTFS analysis of fragmented artifacts, alternate data streams, stream-aware collection, and execution telemetry.</description>
-    </item>
-    <item>
-      <title>File Attributes and Locking: When Artifacts Resist Discovery or Removal</title>
-      <link>https://preemptivecybersec.com/pages/blog/file-attributes-locking-defense.html</link>
-      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/file-attributes-locking-defense.html</guid>
-      <pubDate>Wed, 16 Sep 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Mark Chen</dc:creator>
-      <category>Windows Defense · File System</category>
-      <description>Investigate hidden attributes, file locks, delete-pending state, sharing modes, and owning processes.</description>
-    </item>
-    <item>
-      <title>Time Stomping: Reconstructing Events When File Times Lie</title>
-      <link>https://preemptivecybersec.com/pages/blog/time-stomping-defense.html</link>
-      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/time-stomping-defense.html</guid>
-      <pubDate>Tue, 15 Sep 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Viral Maniar</dc:creator>
-      <category>Digital Forensics · NTFS</category>
-      <description>Detect timestomping by comparing NTFS timestamps with journals, execution evidence, and external logs.</description>
-    </item>
-    <item>
-      <title>Active Call Stack Spoofing: Validate the Story Behind the Frames</title>
-      <link>https://preemptivecybersec.com/pages/blog/active-call-stack-spoofing-defense.html</link>
-      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/active-call-stack-spoofing-defense.html</guid>
-      <pubDate>Mon, 14 Sep 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Viral Maniar</dc:creator>
-      <category>Windows Defense · Telemetry Integrity</category>
-      <description>Detect active call stack spoofing with return provenance, unwind validation, memory telemetry, and CET.</description>
-    </item>
-    <item>
-      <title>Basic Return Address Overwrite: Detecting Broken Call-Return Integrity</title>
-      <link>https://preemptivecybersec.com/pages/blog/return-address-overwrite-defense.html</link>
-      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/return-address-overwrite-defense.html</guid>
-      <pubDate>Sun, 13 Sep 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Mark Chen</dc:creator>
-      <category>Windows Defense · Stack Integrity</category>
-      <description>Defensive analysis of return-address overwrite, stack integrity, unwind anomalies, CET, crash evidence, and memory forensics.</description>
-    </item>
-    <item>
-      <title>Sleep Obfuscation: Detecting Dormant Memory State Changes</title>
-      <link>https://preemptivecybersec.com/pages/blog/sleep-obfuscation-defense.html</link>
-      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/sleep-obfuscation-defense.html</guid>
-      <pubDate>Sat, 12 Sep 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Viral Maniar</dc:creator>
-      <category>Windows Defense · Dormant Memory</category>
-      <description>Detect sleep obfuscation through memory-state cycles, timers, thread stacks, telemetry gaps, and long-window behavioral correlation.</description>
-    </item>
-    <item>
-      <title>Anti-Debugging Techniques: Analysis Without a Single Point of Failure</title>
-      <link>https://preemptivecybersec.com/pages/blog/anti-debugging-techniques-defense.html</link>
-      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/anti-debugging-techniques-defense.html</guid>
-      <pubDate>Fri, 11 Sep 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Mark Chen</dc:creator>
-      <category>Windows Defense · Reverse Engineering</category>
-      <description>Defensive analysis of anti-debugging checks, exception behavior, timing anomalies, resilient reverse engineering, and detection.</description>
-    </item>
-    <item>
-      <title>Anti-VM Techniques: Building Analysis That Survives Environment Checks</title>
-      <link>https://preemptivecybersec.com/pages/blog/anti-vm-techniques-defense.html</link>
-      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/anti-vm-techniques-defense.html</guid>
-      <pubDate>Thu, 10 Sep 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Viral Maniar</dc:creator>
-      <category>Windows Defense · Anti-Analysis</category>
-      <description>Defensive analysis of anti-VM signals, sandbox resilience, false positives, behavioral telemetry, and safe malware research workflows.</description>
-    </item>
-    <item>
-      <title>ETW Session Hijacking: Protecting the Telemetry Control Plane</title>
-      <link>https://preemptivecybersec.com/pages/blog/etw-session-hijacking-defense.html</link>
-      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/etw-session-hijacking-defense.html</guid>
-      <pubDate>Thu, 10 Sep 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Lisa Garcia</dc:creator>
-      <category>Windows Defense · ETW Control Plane</category>
-      <description>Detect ETW session hijacking through controller identity, configuration drift, provider coverage, loss counters, and audit telemetry.</description>
-    </item>
-    <item>
-      <title>ETW Patching: Detecting Provider-Side Telemetry Tampering</title>
-      <link>https://preemptivecybersec.com/pages/blog/etw-patching-defense.html</link>
-      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/etw-patching-defense.html</guid>
-      <pubDate>Wed, 09 Sep 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Lisa Garcia</dc:creator>
-      <category>Windows Defense · ETW Integrity</category>
-      <description>Detect ETW patching through provider call-path integrity, writer attribution, event health, and independent endpoint telemetry.</description>
-    </item>
-    <item>
-      <title>Patching NtTraceEvent: Defending the Native Trace Boundary</title>
-      <link>https://preemptivecybersec.com/pages/blog/nttraceevent-patching-defense.html</link>
-      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/nttraceevent-patching-defense.html</guid>
-      <pubDate>Wed, 09 Sep 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Lisa Garcia</dc:creator>
-      <category>Windows Defense · Native Trace Path</category>
-      <description>Defensive analysis of NtTraceEvent path tampering using native-boundary integrity, syscall provenance, and telemetry correlation.</description>
-    </item>
-    <item>
-      <title>ETW Theory: Providers, Sessions, and Trust Boundaries</title>
-      <link>https://preemptivecybersec.com/pages/blog/etw-theory-defense.html</link>
-      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/etw-theory-defense.html</guid>
-      <pubDate>Tue, 08 Sep 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Lisa Garcia</dc:creator>
-      <category>Windows Defense · ETW</category>
-      <description>Understand Event Tracing for Windows providers, sessions, buffers, consumers, trust boundaries, and resilient telemetry design.</description>
-    </item>
-    <item>
-      <title>AMSI Write Raid: Detecting Low-Volume Memory Tampering</title>
-      <link>https://preemptivecybersec.com/pages/blog/amsi-write-raid-defense.html</link>
-      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/amsi-write-raid-defense.html</guid>
-      <pubDate>Mon, 07 Sep 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Lisa Garcia</dc:creator>
-      <category>Windows Defense · Memory Tampering</category>
-      <description>Defensive analysis of write-oriented AMSI tampering using writer attribution, page history, telemetry gaps, and memory forensics.</description>
-    </item>
-    <item>
-      <title>AMSI Architecture and Bypass Theory: Defending the Inspection Path</title>
-      <link>https://preemptivecybersec.com/pages/blog/amsi-architecture-bypass-theory-defense.html</link>
-      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/amsi-architecture-bypass-theory-defense.html</guid>
-      <pubDate>Sun, 06 Sep 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Lisa Garcia</dc:creator>
-      <category>Windows Defense · AMSI</category>
-      <description>A defender-focused guide to AMSI architecture, trust boundaries, telemetry health, bypass classes, and layered detection.</description>
-    </item>
-    <item>
-      <title>AMSI Patching: Detecting In-Process Security Tampering</title>
-      <link>https://preemptivecybersec.com/pages/blog/amsi-patching-defense.html</link>
-      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/amsi-patching-defense.html</guid>
-      <pubDate>Sun, 06 Sep 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Lisa Garcia</dc:creator>
-      <category>Windows Defense · AMSI Integrity</category>
-      <description>Detect AMSI patching through page integrity, protection history, writer attribution, telemetry health, and layered response.</description>
-    </item>
-    <item>
-      <title>CrystalPalace PIC: Reasoning About Self-Contained Native Code</title>
-      <link>https://preemptivecybersec.com/pages/blog/crystalpalace-pic-defense.html</link>
-      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/crystalpalace-pic-defense.html</guid>
-      <pubDate>Sat, 05 Sep 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Mike Chen</dc:creator>
-      <category>Windows Defense · Reverse Engineering</category>
-      <description>Understand position-independent C artifacts through defensive reverse engineering, memory forensics, and resilient detections.</description>
     </item>
   </channel>
 </rss>

@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://preemptivecybersec.com/pages/blog/rag-to-oag-ontology-agentic-security.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://preemptivecybersec.com/pages/blog/ai-red-teaming-prompt-injection-defenses-projects.html</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
@@ -488,4 +494,31 @@
   <url><loc>https://preemptivecybersec.com/pages/blog/build-a-hackbot-ai-bug-bounty.html</loc><lastmod>2026-10-28</lastmod></url>
   <url><loc>https://preemptivecybersec.com/pages/blog/ai-pentesting-part-16-hackbot-agent-harness.html</loc><lastmod>2026-10-29</lastmod></url>
   <url><loc>https://preemptivecybersec.com/pages/blog/vulnpocalypse-ai-attack-harnesses.html</loc><lastmod>2026-11-19</lastmod></url>
+  <url><loc>https://preemptivecybersec.com/pages/blog/ai-onion-security-part-01-ai-onion-map.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://preemptivecybersec.com/pages/blog/ai-onion-security-part-02-knowledge-expert-systems.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://preemptivecybersec.com/pages/blog/ai-onion-security-part-03-planning-search-reasoning.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://preemptivecybersec.com/pages/blog/ai-onion-security-part-04-automated-programming.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://preemptivecybersec.com/pages/blog/ai-onion-security-part-05-robotics.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://preemptivecybersec.com/pages/blog/ai-onion-security-part-06-visual-perception.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://preemptivecybersec.com/pages/blog/ai-onion-security-part-07-speech-recognition.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://preemptivecybersec.com/pages/blog/ai-onion-security-part-08-natural-language.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://preemptivecybersec.com/pages/blog/ai-onion-security-part-09-regression.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://preemptivecybersec.com/pages/blog/ai-onion-security-part-10-knn-svm.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://preemptivecybersec.com/pages/blog/ai-onion-security-part-11-trees-ensembles.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://preemptivecybersec.com/pages/blog/ai-onion-security-part-12-naive-bayes.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://preemptivecybersec.com/pages/blog/ai-onion-security-part-13-clustering-pca.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://preemptivecybersec.com/pages/blog/ai-onion-security-part-14-anomaly-detection.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://preemptivecybersec.com/pages/blog/ai-onion-security-part-15-reinforcement-learning.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://preemptivecybersec.com/pages/blog/ai-onion-security-part-16-neural-mlp.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://preemptivecybersec.com/pages/blog/ai-onion-security-part-17-rbf-self-organising-maps.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://preemptivecybersec.com/pages/blog/ai-onion-security-part-18-rnn-lstm.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://preemptivecybersec.com/pages/blog/ai-onion-security-part-19-autoencoders.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://preemptivecybersec.com/pages/blog/ai-onion-security-part-20-hopfield-boltzmann-dbn.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://preemptivecybersec.com/pages/blog/ai-onion-security-part-21-modular-art.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://preemptivecybersec.com/pages/blog/ai-onion-security-part-22-cnn.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://preemptivecybersec.com/pages/blog/ai-onion-security-part-23-gan.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://preemptivecybersec.com/pages/blog/ai-onion-security-part-24-transformers.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://preemptivecybersec.com/pages/blog/ai-onion-security-part-25-deep-rl.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://preemptivecybersec.com/pages/blog/ai-onion-security-part-26-training-data-mlops.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://preemptivecybersec.com/pages/blog/ai-onion-security-part-27-operational-capstone.html</loc><lastmod>2026-12-15</lastmod></url>
 </urlset>
