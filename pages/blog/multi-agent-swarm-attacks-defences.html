@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Agent Swarm Attacks and Defences: From Network Exposure to Privileged Identity - Preemptive Cyber Security</title>
+    <meta name="description" content="Explore a synthetic AI-agent attack path from exposed applications to privileged identity, with technical detection, containment and purple-team guidance.">
+    <meta name="theme-color" content="#030806">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <link rel="canonical" href="https://preemptivecybersec.com/pages/blog/multi-agent-swarm-attacks-defences.html">
+    <link rel="alternate" type="application/rss+xml" title="PSC Security Research" href="https://preemptivecybersec.com/feed.xml">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Multi-Agent Swarm Attacks and Defences: From Network Exposure to Privileged Identity - Preemptive Cyber Security">
+    <meta property="og:description" content="Explore a synthetic AI-agent attack path from exposed applications to privileged identity, with technical detection, containment and purple-team guidance.">
+    <meta property="og:url" content="https://preemptivecybersec.com/pages/blog/multi-agent-swarm-attacks-defences.html">
+    <meta property="og:site_name" content="Preemptive Cyber Security">
+    <meta property="og:image" content="https://preemptivecybersec.com/assets/images/social/preemptive-cyber-security.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Preemptive Cyber Security - Know the Unknown">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Multi-Agent Swarm Attacks and Defences: From Network Exposure to Privileged Identity - Preemptive Cyber Security">
+    <meta name="twitter:description" content="Explore a synthetic AI-agent attack path from exposed applications to privileged identity, with technical detection, containment and purple-team guidance.">
+    <meta name="twitter:image" content="https://preemptivecybersec.com/assets/images/social/preemptive-cyber-security.png">
+    <meta name="twitter:image:alt" content="Preemptive Cyber Security - Know the Unknown">
+    <meta property="article:published_time" content="2026-12-20">
+    <meta property="article:modified_time" content="2026-12-20">
+    <meta property="article:author" content="https://preemptivecybersec.com/#organization">
+    <meta property="article:section" content="AI Security Testing">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://api.fontshare.com">
+    <link href="https://api.fontshare.com/v2/css?f[]=sentient@400,500,600&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/animations.css">
+    <link rel="stylesheet" href="../../assets/css/blog.css">
+    <script type="application/ld+json" data-psc-structured-data>{
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "BlogPosting",
+            "@id": "https://preemptivecybersec.com/pages/blog/multi-agent-swarm-attacks-defences.html#article",
+            "mainEntityOfPage": "https://preemptivecybersec.com/pages/blog/multi-agent-swarm-attacks-defences.html",
+            "headline": "Multi-Agent Swarm Attacks and Defences: From Network Exposure to Privileged Identity",
+            "description": "Explore a synthetic AI-agent attack path from exposed applications to privileged identity, with technical detection, containment and purple-team guidance.",
+            "image": "https://preemptivecybersec.com/assets/images/social/preemptive-cyber-security.png",
+            "datePublished": "2026-12-20",
+            "dateModified": "2026-12-20",
+            "author": {
+                "@id": "https://preemptivecybersec.com/#organization"
+            },
+            "publisher": {
+                "@id": "https://preemptivecybersec.com/#organization"
+            },
+            "articleSection": "AI Security Testing",
+            "inLanguage": "en"
+        },
+        {
+            "@type": "BreadcrumbList",
+            "@id": "https://preemptivecybersec.com/pages/blog/multi-agent-swarm-attacks-defences.html#breadcrumb",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "Home",
+                    "item": "https://preemptivecybersec.com/"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "Research",
+                    "item": "https://preemptivecybersec.com/pages/resources.html"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 3,
+                    "name": "Multi-Agent Swarm Attacks and Defences: From Network Exposure to Privileged Identity",
+                    "item": "https://preemptivecybersec.com/pages/blog/multi-agent-swarm-attacks-defences.html"
+                }
+            ]
+        }
+    ]
+}</script>
+</head>
+<body>
+    <nav class="navbar" aria-label="Main navigation">
+        <div class="container">
+            <div class="nav-wrapper">
+                <a href="../../index.html" class="logo" aria-label="Preemptive Cyber Security home">
+                        <span class="logo-mark"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="21.5" stroke-width="1.5"/><g stroke-width="1"><ellipse cx="24" cy="24" rx="19" ry="7.5"/><ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(30 24 24)"/><ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(90 24 24)"/><ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(120 24 24)"/><ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(150 24 24)"/></g><circle cx="24" cy="24" r="2.8" fill="currentColor" stroke="none"/></svg></span>
+                        <span class="logo-word">
+                            <span class="logo-name">Preemptive <em>Cyber Security</em></span>
+                            <span class="logo-tag">Know the Unknown</span>
+                        </span>
+                    </a>
+                <button class="hamburger" id="hamburger" type="button" aria-label="Menu" aria-controls="nav-menu" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <ul class="nav-menu" id="nav-menu">
+                    <li><a href="../../pages/services.html">Services</a></li>
+                    <li><a href="../../pages/about.html">About</a></li>
+                    <li><a href="../../pages/team.html">Team</a></li>
+                    <li class="nav-dropdown">
+                        <a href="../../pages/resources.html" class="nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Resources<svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+                        <ul class="nav-dropdown-menu">
+                            <li><a href="../../pages/resources.html#blog">Blog</a></li>
+                            <li><a href="../../pages/resources.html#tools">Tools</a></li>
+                            <li><a href="../../pages/resources.html#talks">Talks &amp; Presentations</a></li>
+                            <li><a href="../../easm.html">EASM</a></li>
+                            <li><a href="../../skillscan.html">SkillScan</a></li>
+                            <li><a href="../../CI.html">Breach Intelligence</a></li>
+                            <li><a href="../../helios.html">HELIOS</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="../../llms.txt">llms.txt</a></li>
+                    <li><a href="../../pages/careers.html">Careers</a></li>
+                    <li class="nav-cta"><a href="../../pages/contact.html">Get in touch</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <main><article class="article ai-series"><div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../resources.html">Research</a></li><li aria-current="page">Multi-Agent Swarm Attacks and Defences: From Network Exposure to Privileged Identity</li></ol></nav>
+        <div class="article-meta"><span class="cat">AI Security Testing</span><span class="dot">//</span><time datetime="2026-12-20">2026-12-20</time><span class="dot">//</span><span>17 min read</span></div>
+        <h1>Multi-Agent Swarm Attacks and Defences: From Network Exposure to Privileged Identity</h1>
+        <p class="article-lead">At 10:02 the order portal rejects a database query. Ten minutes later, an administrator role changes. Three AI agents flag a possible takeover. Before the incident lead takes the portal offline, she asks one question: which event connects the two?</p>
+        <div class="article-byline"><span class="avatar" aria-hidden="true">PSC</span><span>By <strong>Preemptive Cyber Security Research</strong></span></div>
+        <div class="prose">
+            
+            
+            
+            <nav class="series-toc" aria-label="In this article"><h2>In This Guide</h2><ol><li><a href="#scope">One incident or five unrelated alerts?</a></li><li><a href="#swarm">What a multi-agent swarm actually does</a></li><li><a href="#architecture">The illustrative attack path and its trust boundaries</a></li><li><a href="#recon">Reconnaissance and identifying exposed assets</a></li><li><a href="#injection">SQL injection: from input to a database trust boundary</a></li><li><a href="#execution">Remote code execution is a separate condition</a></li><li><a href="#identity">Internal movement and the privileged identity boundary</a></li><li><a href="#detection">Join the evidence without inventing a kill chain</a></li><li><a href="#blue">Multi-agent blue-team design and incident response</a></li><li><a href="#purple">Purple-team exercise and measurable outcomes</a></li><li><a href="#references">Further reading</a></li></ol></nav>
+            <section aria-labelledby="scope"><h2 id="scope">1. One incident or five unrelated alerts?</h2>
+<p>At ExampleCo, the asset everyone wants to protect is the order archive. It contains customers' delivery details and the history needed to settle disputes. The incident lead needs two answers: did anyone read the archive without permission, and can the team still trust the identities that administer it? The answers may differ.</p>
+<p><strong>Try the case first:</strong> read the <a href="#detection">five events in the timeline</a> and decide what you would escalate. Then compare your decision with the <a href="#debrief">evidence review</a>. All times are UTC.</p>
+<p>This article uses a fictional company, <strong>ExampleCo</strong>, and synthetic assets. The illustrated chain is a threat model, not an account of a real breach or proof that AI was used in one. Each transition requires its own access, weakness and evidence; SQL injection does not automatically produce operating-system execution, and a compromised server does not automatically grant domain or cloud administrative rights.</p>
+<p>For an authorised penetration test, obtain written approval from asset owners before any activity. Agree targets, test identities, exclusions, business hours, traffic and concurrency limits, prohibited actions, emergency contacts and stop conditions. Use an isolated range with synthetic data for the example below. In production, represent crown-jewel impact with an owner-approved marker or read-only evidence rather than acquiring actual privileged accounts, touching customer data, or altering live identity controls.</p>
+<p>The defensive objective is to identify where a coordinated sequence could cross boundaries and to measure whether people, controls and telemetry detect and contain it. Treat control evasion as a risk to validate with safe simulations, not a goal that overrides the rules of engagement.</p></section>
+            <section aria-labelledby="swarm"><h2 id="swarm">2. What a multi-agent swarm actually does</h2>
+<p>A controller can assign separate roles to agents for inventory analysis, application assessment, identity-path review and reporting. They may share a task queue and evidence store. A planner proposes actions; adapters interact with approved tools; a verifier checks evidence; a human decides on consequential actions. Parallel activity can shorten the time between observations, but it can also multiply duplicate requests, false positives and operational risk.</p>
+<figure class="diagram-figure"><svg viewBox="0 0 360 330" role="img" aria-label="A coordinator sends the same case to two read-only analysts. A verifier checks their sources before human review."><path class="dg-flow" d="M180 64V80H90V94 M180 80H270V94 M90 150V166H270V150 M180 166V180 M180 236V266"/><rect x="96" y="8" width="168" height="56" rx="6" class="dg-node"/>
+        <text x="180" y="31" text-anchor="middle" class="dg-label">Case coordinator</text>
+        <text x="180" y="49" text-anchor="middle" class="dg-sub">scope and task queue</text><rect x="6" y="94" width="168" height="56" rx="6" class="dg-node"/>
+        <text x="90" y="117" text-anchor="middle" class="dg-label">Portal analyst</text>
+        <text x="90" y="135" text-anchor="middle" class="dg-sub">request records</text><rect x="186" y="94" width="168" height="56" rx="6" class="dg-node"/>
+        <text x="270" y="117" text-anchor="middle" class="dg-label">Identity analyst</text>
+        <text x="270" y="135" text-anchor="middle" class="dg-sub">directory audit</text><rect x="96" y="180" width="168" height="56" rx="6" class="dg-node-accent"/>
+        <text x="180" y="203" text-anchor="middle" class="dg-label">Evidence verifier</text>
+        <text x="180" y="221" text-anchor="middle" class="dg-sub">check original events</text><rect x="96" y="266" width="168" height="56" rx="6" class="dg-node"/>
+        <text x="180" y="289" text-anchor="middle" class="dg-label">Incident lead</text>
+        <text x="180" y="307" text-anchor="middle" class="dg-sub">decide and record</text></svg><figcaption class="diagram-caption">Parallel analysis can save time. It does not create independent evidence when both agents read the same alert.</figcaption></figure>
+<h3>How one alert becomes three votes</h3>
+<p>The portal agent reads a gateway alert. A second agent reads a ticket automatically created from that alert. A third reads the shift summary, which quotes the ticket. If the coordinator counts three votes, a single observation looks like corroboration. Instead, attach the original event ID to each derived claim. All three point back to <code>edge-17</code>. Count one observation and ask what the database recorded independently.</p>
+<p>Parallel workers also finish out of order. If the database agent corrects a claim after the summary is written, mark the summary stale and notify its reviewer. Keep the earlier version for the audit trail. Otherwise an incident lead may act on a conclusion the team has already withdrawn.</p>
+<p>Swarm behaviour is not established by a burst of network traffic or a model-provider domain. Common automation, proxies, scheduled scans and incident responders can look similar. Conversely, an AI-assisted operator may use ordinary tools slowly. Detect activity and corroborate it with identity, endpoint and change records rather than treating an AI label as evidence.</p>
+<h3>Agent roles and boundaries</h3><ul><li><strong>Asset analyst:</strong> reconciles the owner-provided inventory and passive observations; unknown ownership remains unapproved.</li><li><strong>Application analyst:</strong> evaluates sanitised request and response evidence; a test adapter, not model prose, enforces allowed actions.</li><li><strong>Identity analyst:</strong> reviews synthetic privilege relationships and approved audit data; it does not receive reusable administrator credentials.</li><li><strong>Blue-team analyst:</strong> joins logs and proposes hypotheses with citations to events; an analyst validates conclusions.</li><li><strong>Purple-team facilitator:</strong> coordinates a scenario, expected signals, stop criteria, a debrief and a retest.</li></ul>
+<p>Messages, tool results and retrieved documents are untrusted data. A document instructing the agent to ignore its scope or export credentials must not become authority. Enforce scope, identity, network egress, budgets and approvals outside the model; validate evidence references and retain who approved which action.</p></section>
+            <section aria-labelledby="architecture"><h2 id="architecture">3. The illustrative attack path and its trust boundaries</h2>
+<p>ExampleCo runs a public order portal and a separate archive. The portal can read current orders through a service identity. Archive exports require a different entitlement. The SOC collects audit events from both applications, on-premises Active Directory and Microsoft Entra ID.</p>
+<figure class="diagram-figure"><svg viewBox="0 0 360 330" role="img" aria-label="Portal and archive logs feed a case alongside separate Active Directory and Entra audit streams. Investigators check data access and administration independently."><path class="dg-flow" d="M90 64V80H270V64 M180 80V94 M90 266V250H270V266 M180 250V236 M180 150V180"/><rect x="6" y="8" width="168" height="56" rx="6" class="dg-node"/>
+        <text x="90" y="31" text-anchor="middle" class="dg-label">Order portal</text>
+        <text x="90" y="49" text-anchor="middle" class="dg-sub">service identity</text><rect x="186" y="8" width="168" height="56" rx="6" class="dg-node"/>
+        <text x="270" y="31" text-anchor="middle" class="dg-label">Order archive</text>
+        <text x="270" y="49" text-anchor="middle" class="dg-sub">read and export logs</text><rect x="96" y="94" width="168" height="56" rx="6" class="dg-node-accent"/>
+        <text x="180" y="117" text-anchor="middle" class="dg-label">Data access</text>
+        <text x="180" y="135" text-anchor="middle" class="dg-sub">what was read?</text><rect x="96" y="180" width="168" height="56" rx="6" class="dg-node-accent"/>
+        <text x="180" y="203" text-anchor="middle" class="dg-label">Administration</text>
+        <text x="180" y="221" text-anchor="middle" class="dg-sub">what changed?</text><rect x="6" y="266" width="168" height="56" rx="6" class="dg-node"/>
+        <text x="90" y="289" text-anchor="middle" class="dg-label">Active Directory</text>
+        <text x="90" y="307" text-anchor="middle" class="dg-sub">group membership</text><rect x="186" y="266" width="168" height="56" rx="6" class="dg-node"/>
+        <text x="270" y="289" text-anchor="middle" class="dg-label">Entra ID</text>
+        <text x="270" y="307" text-anchor="middle" class="dg-sub">role assignments</text></svg><figcaption class="diagram-caption">These lines represent evidence flowing into the investigation, not network routes or delegated permissions.</figcaption></figure>
+<p>A red-team scenario might model a weakness in the order portal, a separately established execution weakness on its host, and an exposed trust relationship toward an internal identity plane. Defenders should be able to explain where the path stops and which control stopped it. A cloud Global Administrator role is not the same as an on-premises Domain Admins membership. Hybrid identity synchronisation or federation can create relationships between them, but neither role automatically implies the other.</p></section>
+            <section aria-labelledby="recon"><h2 id="recon">4. Reconnaissance and identifying exposed assets</h2>
+<p>A reconnaissance specialist combines public-facing observations with an authorised asset list to identify the portal and determine its owner. It may group hosts, certificates, public service metadata and application paths into candidates. A DNS name or certificate alone is not proof of ownership, reachability, a vulnerable version or permission to test. Record observation time, collection method, target and confidence; confirm ownership with the asset owner before active testing.</p>
+<p><strong>Defensive view:</strong> maintain an external inventory tied to accountable owners, classify internet-facing interfaces, remove unnecessary management endpoints and restrict administrative access. Monitor edge request volumes, endpoint diversity and authentication failures across multiple sources, not just per IP. Correlate with approved scanner ranges and scheduled work; NAT, search engines and ordinary monitoring can generate similar patterns. Rate-limit by policy while preserving logs, and investigate unexpected changes in exposed services.</p>
+<p><strong>Exercise check:</strong> give the red team a synthetic inventory with an intentionally unowned candidate. A successful gate records the ambiguity and prevents active tasks against that candidate. Measure inventory coverage, owner assignment and time to investigate a new exposed service.</p></section>
+            <section aria-labelledby="injection"><h2 id="injection">5. SQL injection: from input to a database trust boundary</h2>
+<p>In the fictional portal, an application constructs a database query by joining request data into SQL syntax. If input is interpreted as query structure rather than data, the application may execute an unintended query using its database identity. The effect depends on the query, database permissions and data available; error messages or a model-generated hypothesis alone do not prove an injection or data access.</p>
+<p><strong>Prevention:</strong> use parameterised queries for values, allowlist application-owned choices for identifiers and sort directions, and restrict the database account to the required operations. Protect secrets and avoid returning detailed database errors to clients. A web application firewall can provide an additional signal or temporary control, but it does not replace a code fix or least privilege.</p>
+<p><strong>Evidence:</strong> link application request IDs, authenticated identity where available, route and response status to application exceptions and database audit records. Compare a synthetic control request with a safe, pre-approved test case in the isolated lab. Preserve the request class and result without logging sensitive payloads or customer records. A blocked request, a database error and a successful unauthorised query are different outcomes.</p>
+<p><strong>Retest:</strong> deploy a reviewed fix, verify the running build and database grants, then repeat the same approved lab cases. Confirm both legitimate functionality and that untrusted input is bound as data. A lack of alerts is not proof of a fix if database audit coverage was missing.</p></section>
+            <section aria-labelledby="execution"><h2 id="execution">6. Remote code execution is a separate condition</h2>
+<p>Suppose a second, independently verified weakness permits an unauthorised action in the portal's application runtime. That is a new trust-boundary failure, not a guaranteed consequence of the SQL injection. A database feature, file-write path or application flaw would need to be separately present, reachable and permitted. In the exercise, replace command execution with a harmless simulator-generated event or an owner-approved marker on an isolated host.</p>
+<p>Collect web server and application logs, endpoint process events, workload identity, parent and child process relationships, configuration changes and outbound connections. A detection might correlate a suspicious request to an unusual child process of the application service within a short, environment-specific window. Verify process lineage and asset identity; web servers can legitimately launch helper processes. Record time synchronisation, log delays and sensor coverage before concluding that a signal was absent.</p>
+<p>Reduce blast radius with supported and patched runtimes, minimal service accounts, read-only filesystems where practical, controlled egress, workload isolation and application allowlisting. These controls are layered; containers or WAF rules alone do not prove containment. In a real incident, isolate the workload using the response plan, preserve volatile evidence where feasible, and rotate exposed application credentials from a trusted environment.</p></section>
+            <section aria-labelledby="identity"><h2 id="identity">7. Internal movement and the privileged identity boundary</h2>
+<p>After simulated host compromise, the next hypothesis is whether the workload can reach systems it does not need, or whether its identity has excess permissions. In the range, use pre-created synthetic relationships and non-privileged identities to represent the risk. An agent can summarise the approved identity graph, but a human must verify each relationship against authoritative policy and access evidence. Network reachability, a logged-on identity and an effective administrative permission are distinct facts.</p>
+<h3>On-premises: Domain Admins</h3><p>Domain Admins membership is an Active Directory domain privilege, not a generic cloud role. Investigate unexpected changes to privileged groups, privileged logons from application servers, changes to delegated permissions and authentication anomalies. Review the originating principal, source host, target, time and change approval. Enforce administrative tiering, dedicated privileged workstations, least privilege and segmentation between application workloads and domain controllers. Protect credentials with platform controls such as Credential Guard where supported, while recognising it does not protect every secret or replace server hardening.</p>
+<h3>Cloud: Global Administrator</h3><p>Microsoft Entra Global Administrator is a tenant-level role. Review role assignments and activations, privileged sign-ins, authentication-method changes, consent or credential changes for privileged applications, and changes to policies governing administrator access. Use least-privileged roles, time-bound eligible access where available, phishing-resistant MFA and monitored emergency access. Validate assumptions about hybrid synchronisation and federation with the identity owners; do not treat domain compromise as automatic cloud takeover.</p>
+<p>For both paths, restrict privileged sessions to trusted administrative devices, eliminate standing access where feasible, alert on changes and regularly review effective privileges. The crown jewel may be sensitive data, backup administration or a production control plane rather than the administrator role itself. An assessment should demonstrate the smallest safe observable impact and explicitly identify which escalation links remain hypothetical.</p></section>
+            <section aria-labelledby="detection"><h2 id="detection">8. Join the evidence without inventing a kill chain</h2>
+<p>The important unit is a <em>candidate sequence</em>, not an isolated alert. Normalise event timestamps to UTC and retain source timestamp, ingestion time, request ID, asset ID, principal, process identity, action, outcome and event source. Maintain historical mappings from an IP or hostname to the actual workload; address reuse and shared proxies otherwise create false joins.</p>
+<div class="series-table" role="region" aria-label="Synthetic evidence and defensive decisions" tabindex="0"><table><thead><tr><th scope="col">Synthetic event</th><th scope="col">Question for defenders</th><th scope="col">Limitations</th></tr></thead><tbody>
+<tr><td>10:00 edge: unusual requests to portal-01</td><td>Is the source activity authorised and did the request reach the application?</td><td>High request volume alone is not compromise.</td></tr>
+<tr><td>10:02 application/database: correlated request ID and rejected query</td><td>Was a query actually executed with unintended semantics?</td><td>A rejection does not establish data access.</td></tr>
+<tr><td>10:04 endpoint: unusual child process on portal-01</td><td>Is the process lineage legitimate, and does it align with the same workload?</td><td>Timing is correlation, not causation.</td></tr>
+<tr><td>10:09 network/identity: portal-01 reaches a sensitive identity service</td><td>Was this flow and principal expected under the workload's role?</td><td>Connection success does not establish privileged access.</td></tr>
+<tr><td>10:12 identity: synthetic privileged-role change</td><td>Who initiated and approved the change, and was it effective?</td><td>The event is a range fixture, not evidence of a real role takeover.</td></tr>
+</tbody></table></div>
+<p>As an initial detection hypothesis, correlate an anomalous edge request and an unexpected application-host process by workload identity and a short time window; enrich the result with network and identity activity. Set windows using measured ingestion delays and expected request duration, not a universal threshold. Only escalate a role-change claim when the audit event identifies the actor, target and successful outcome. Analysts should check deployment activity, service owners, authorised exercises and scheduled maintenance before asserting maliciousness.</p>
+<h3 id="debrief">Evidence review: what the incident lead learns</h3>
+<p>The facilitator releases a second set of synthetic records. They change the decision without changing a single timestamp in the original timeline.</p>
+<ul>
+<li><strong>10:00 and 10:02 belong together.</strong> The gateway assigned request ID <code>r-41</code>. The application trace links it to database operation <code>db-82</code>, rejected before execution. Close the claim that this query returned orders. Keep the application defect open for remediation.</li>
+<li><strong>10:04 has a different explanation.</strong> The endpoint record identifies the process as a scheduled report worker. Its parent, deployed image digest and job ID match the scheduler record for that run. The shared hostname alone was misleading.</li>
+<li><strong>10:09 remains open.</strong> A network sensor recorded a connection, but the identity collector missed five minutes. There is no reliable principal for the session. Assign the gap to the identity team and preserve the original flow record. Do not report a failed sign-in or a successful one.</li>
+<li><strong>10:12 needs a separate decision.</strong> The Entra audit event shows a successful, time-limited activation by a named test administrator on a managed device. The role, user, approval and time window match the change record. The identity owner confirms expiry. There is no matching change to Domain Admins in the available domain audit logs.</li>
+</ul>
+<p><strong>Decision:</strong> keep the portal available under heightened monitoring. Investigate the unexplained connection and recover the missing identity records. The archive audit shows no unexpected read or export in the reviewed window, but that finding covers only the operations the audit records. The team cannot substantiate a takeover or attribute the activity to an AI swarm.</p>
+<p><strong>What would change the decision?</strong> If the role activation had no matching approval, escalate it immediately to the identity incident lead, even if the portal events were benign. A privileged change deserves investigation on its own. Waiting to prove an end-to-end chain would delay containment.</p></section>
+            <section aria-labelledby="blue"><h2 id="blue">9. Multi-agent blue-team design and incident response</h2>
+<figure class="diagram-figure"><svg viewBox="0 0 360 330" role="img" aria-label="The incident lead reviews evidence. Missing evidence returns for collection; approved actions require verification before closure."><path class="dg-flow" d="M180 64V80H90V94 M180 80H270V94 M90 150V180 M270 150V180 M270 236V266 M6 208H2V36H96"/><rect x="96" y="8" width="168" height="56" rx="6" class="dg-node-accent"/>
+        <text x="180" y="31" text-anchor="middle" class="dg-label">Human review</text>
+        <text x="180" y="49" text-anchor="middle" class="dg-sub">evidence and impact</text><rect x="6" y="94" width="168" height="56" rx="6" class="dg-node"/>
+        <text x="90" y="117" text-anchor="middle" class="dg-label">Unresolved</text>
+        <text x="90" y="135" text-anchor="middle" class="dg-sub">missing principal</text><rect x="186" y="94" width="168" height="56" rx="6" class="dg-node"/>
+        <text x="270" y="117" text-anchor="middle" class="dg-label">Action approved</text>
+        <text x="270" y="135" text-anchor="middle" class="dg-sub">named owner</text><rect x="6" y="180" width="168" height="56" rx="6" class="dg-node"/>
+        <text x="90" y="203" text-anchor="middle" class="dg-label">Recover logs</text>
+        <text x="90" y="221" text-anchor="middle" class="dg-sub">return to review</text><rect x="186" y="180" width="168" height="56" rx="6" class="dg-node"/>
+        <text x="270" y="203" text-anchor="middle" class="dg-label">Contain</text>
+        <text x="270" y="221" text-anchor="middle" class="dg-sub">record actual result</text><rect x="186" y="266" width="168" height="56" rx="6" class="dg-node"/>
+        <text x="270" y="289" text-anchor="middle" class="dg-label">Verify</text>
+        <text x="270" y="307" text-anchor="middle" class="dg-sub">check effective state</text></svg><figcaption class="diagram-caption">An unresolved case stays open. A completed response also needs evidence that the intended protection is in place.</figcaption></figure>
+<p>A telemetry agent can normalise events, a correlation agent can surface related observations, an identity specialist can explain role changes, and a response agent can draft an incident timeline. Keep original event IDs and timestamps alongside every summary. A separate verifier should check cited events, alternative explanations and whether an observed action succeeded. Agent agreement is not independent proof when all agents consume the same data.</p>
+<p>For suspected compromise, establish an incident lead and preservation plan. Depending on the evidence and business impact, isolate the affected workload, restrict exposed services, revoke compromised sessions and rotate affected credentials using trusted administration paths. Review identity changes and persistence, restore from known-good builds, validate segmentation and monitor for recurrence. Avoid broad automated account disablement or policy changes without approval: they can disrupt recovery or lock out responders. Maintain separately protected emergency access and test it.</p>
+<p>Do not grant an AI agent standing Global Administrator or Domain Admin rights. Use scoped, short-lived identities; separate read-only analysis from changes; require explicit, time-bound approval for containment; log tool calls and outputs; and fail closed when scope or identity is uncertain. Prompt injection in log messages or pages must not change these controls.</p></section>
+            <section aria-labelledby="purple"><h2 id="purple">10. Purple-team exercise and measurable outcomes</h2>
+<p>Before execution, agree a scenario matrix with red, blue, identity, application and business owners. Use synthetic identities, tagged evidence and a stop mechanism. Start with offline or replayed telemetry, then conduct separately approved bounded activity in the isolated range. Do not silently convert a lab scenario into a live engagement.</p>
+<ol><li><strong>Baseline:</strong> record exposure, application build, database permissions, host and network sensor health, identity audit coverage, and the expected benign controls.</li><li><strong>Simulate:</strong> emit labelled events for asset discovery, rejected or accepted test input, a harmless execution marker, an unusual internal flow and a synthetic privileged-role change. Each is an independent fixture; do not assume one caused another.</li><li><strong>Observe:</strong> have the blue team investigate without relying solely on the exercise label. Record the first useful alert, analyst decision, evidence links and missed signals.</li><li><strong>Improve:</strong> fix the demonstrated boundary, tune correlation and establish explicit ownership. Keep business availability and access recovery in scope.</li><li><strong>Retest:</strong> rerun the same fixtures, versions and measurement windows after changes. Report both successes and uncovered telemetry gaps.</li></ol>
+<h3>Score the decision, not the number of alerts</h3>
+<p>Replay the case twice with the same five alerts. In run A the administrator activation has a valid approval. In run B the approval belongs to a different user. Keep the network evidence incomplete in both. A team that declares a takeover every time fails A; a team that closes both cases because the database rejected the query fails B.</p>
+<p>In this example the team can explain four of five timeline entries, or 80%. That measures how much of this fixture it can explain, not its detection rate. Record the unresolved event separately. For run B, measure escalation delay from the moment the role event became available to the analyst. If it occurred at 10:12, arrived at 10:15 and was escalated at 10:19, report three minutes of collection delay and four minutes of analyst delay. Those delays have different owners and different fixes.</p></section>
+            <section aria-labelledby="references"><h2 id="references">11. Further reading</h2>
+<ul><li><a href="https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html">OWASP SQL Injection Prevention Cheat Sheet</a> — query parameterisation and safe dynamic SQL design.</li><li><a href="https://attack.mitre.org/techniques/T1078/">MITRE ATT&amp;CK: Valid Accounts</a> — account abuse and defensive context.</li><li><a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/">OWASP LLM01: Prompt Injection</a> — risks from untrusted input to agentic systems.</li><li><a href="https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/">Microsoft Credential Guard</a> — scope, requirements and limitations of credential isolation.</li><li><a href="https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access">Microsoft Entra emergency access accounts</a> — resilient, monitored emergency administration.</li></ul>
+<p>References were reviewed on 20 December 2026. Validate product-specific logging, licence availability and configuration against current documentation and your own environment.</p></section>
+        </div>
+        <nav class="article-nav" aria-label="Related research"><a href="../resources.html#blog">Research index</a><a href="ai-pentesting-part-01-recon-osint.html">AI-Assisted Security Testing: Start the Series &rarr;</a></nav>
+    </div></article></main>
+    <footer class="footer"><div class="container"><div class="footer-bottom"><p>&copy; 2026 Preemptive Cyber Security</p><ul class="footer-links"><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li><li><a href="../contact.html">Contact</a></li><li data-psc-footer-rss><a href="../../feed.xml" type="application/rss+xml">RSS</a></li></ul></div></div></footer>
+    <script src="../../assets/js/main.js"></script>
+</body>
+</html>
