@@ -9,7 +9,8 @@ const script = [...source.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)]
     .find(match => match[1].includes("const serviceSelections"))?.[1];
 assert.ok(script, "Contact form script must be present");
 
-function setup({ token = "synthetic-hcaptcha-token", success = true, networkError = false } = {}) {
+function setup({ token = "synthetic-hcaptcha-token", success = true, networkError = false,
+    search = "?service=ai-mcp-security&source=service-page" } = {}) {
     const elements = {
         service_detail: { value: "" },
         enquiry_source: { value: "contact-page" },
@@ -43,7 +44,7 @@ function setup({ token = "synthetic-hcaptcha-token", success = true, networkErro
         reset() { formResets += 1; }
     };
     const window = {
-        location: { search: "?service=ai-mcp-security&source=service-page" },
+        location: { search },
         dataLayer: [],
         dispatchEvent(event) { events.push(event); },
         hcaptcha: { reset() { captchaResets += 1; } }
@@ -62,6 +63,7 @@ function setup({ token = "synthetic-hcaptcha-token", success = true, networkErro
         URLSearchParams,
         FormData: function (submittedForm) {
             assert.equal(submittedForm, form);
+            for (const [name, field] of Object.entries(elements)) fields.set(name, field.value);
             return fields;
         },
         CustomEvent: class {
@@ -90,6 +92,18 @@ function setup({ token = "synthetic-hcaptcha-token", success = true, networkErro
         get captchaResets() { return captchaResets; }
     };
 }
+
+test("new AI Security enquiries select AI and retain the specific service", async () => {
+    for (const id of ["ai-artex-simulation", "ai-multi-agent-red", "ai-swarm-simulation",
+        "ai-reconnaissance", "ai-multi-agent-blue", "ai-multi-agent-purple"]) {
+        const app = setup({ search: `?service=${id}&source=service-catalogue` });
+        assert.equal(app.elements.service.value, "ai");
+        assert.equal(app.elements.service_detail.value, id);
+        await app.submit();
+        assert.equal(app.requests[0].options.body.get("service_detail"), id);
+        assert.equal(app.requests[0].options.body.get("enquiry_source"), "service-catalogue");
+    }
+});
 
 test("hCaptcha disables reCAPTCHA compatibility without removing the challenge or honeypot", () => {
     assert.match(source, /src="https:\/\/js\.hcaptcha\.com\/1\/api\.js\?recaptchacompat=off"/);
@@ -144,4 +158,16 @@ test("network failure shows the direct email option and allows retry", async () 
     assert.equal(app.events.length, 0);
     assert.equal(app.captchaResets, 1);
     assert.equal(app.button.disabled, false);
+});
+
+test("Purple Team AI enquiries select Training and retain the course in submissions and conversions", async () => {
+    const app = setup({ search: "?service=purple-team-ai&source=service-catalogue" });
+    assert.equal(app.elements.service.value, "training");
+    assert.equal(app.elements.service_detail.value, "purple-team-ai");
+    await app.submit();
+    assert.equal(app.requests[0].options.body.get("service"), "training");
+    assert.equal(app.requests[0].options.body.get("service_detail"), "purple-team-ai");
+    assert.equal(app.requests[0].options.body.get("enquiry_source"), "service-catalogue");
+    assert.equal(app.events[0].detail.service, "purple-team-ai");
+    assert.equal(app.window.dataLayer[0].service, "purple-team-ai");
 });
