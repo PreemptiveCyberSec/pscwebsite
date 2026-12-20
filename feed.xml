@@ -6,7 +6,16 @@
     <description>Defensive security research from Preemptive Cyber Security.</description>
     <language>en</language>
     <atom:link href="https://preemptivecybersec.com/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Tue, 15 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Multi-Agent Swarm Attacks and Defences: From Network Exposure to Privileged Identity</title>
+      <link>https://preemptivecybersec.com/pages/blog/multi-agent-swarm-attacks-defences.html</link>
+      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/multi-agent-swarm-attacks-defences.html</guid>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Preemptive Cyber Security Research</dc:creator>
+      <category>AI Security Testing</category>
+      <description>Explore a synthetic AI-agent attack path from exposed applications to privileged identity, with technical detection, containment and purple-team guidance.</description>
+    </item>
     <item>
       <title>AI Onion Security, Part 1: The AI Onion: Map the System Before Securing It</title>
       <link>https://preemptivecybersec.com/pages/blog/ai-onion-security-part-01-ai-onion-map.html</link>
@@ -447,15 +456,6 @@
       <dc:creator>Viral Maniar, Harsh Maniar, Mike Chen</dc:creator>
       <category>AI Security Testing</category>
       <description>Use LLDB and community MCP bridges for bounded runtime inspection, register and memory evidence, core-dump triage, and reproducible parser debugging.</description>
-    </item>
-    <item>
-      <title>AI Pentesting, Part 13: radare2 and Binary Ninja: Compare AI Analysis Across Representations</title>
-      <link>https://preemptivecybersec.com/pages/blog/ai-pentesting-part-13-radare-binary-ninja.html</link>
-      <guid isPermaLink="true">https://preemptivecybersec.com/pages/blog/ai-pentesting-part-13-radare-binary-ninja.html</guid>
-      <pubDate>Wed, 28 Oct 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Viral Maniar, Harsh Maniar, Mike Chen</dc:creator>
-      <category>AI Security Testing</category>
-      <description>Review r2ai, decai, radare MCP caveats, Binary Ninja Sidekick, community bridges, IL analysis, reversible edits, and cross-tool verification.</description>
     </item>
   </channel>
 </rss>
