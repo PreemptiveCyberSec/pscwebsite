@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-16",
+  "asOf": "2026-12-20",
   "coverageStart": 2000,
   "coverageEnd": 2026,
   "actorClaimSummary": {
@@ -33,6 +33,114 @@
     }
   },
   "records": [
+    {
+      "id": "public-2026-12-home-affairs",
+      "date": "2026-12-20",
+      "dateLabel": "20 December 2026 (reported)",
+      "location": "Australia",
+      "organisation": "Department of Home Affairs",
+      "industry": "Government & Public Sector",
+      "summary": "The department reported a cyber incident affecting a limited number of non-core online services. Some forms and portals were taken offline during the investigation; the report did not establish a personal-data breach.",
+      "recordType": "public",
+      "sourceLabel": "SBS News",
+      "sourceUrl": "https://www.sbs.com.au/news/article/home-affairs-takes-some-online-services-offline-after-cyber-incident/55zqoryef"
+    },
+    {
+      "id": "public-2026-12-sunshine-coast-council",
+      "date": "2026-12-20",
+      "dateLabel": "20 December 2026 (reported)",
+      "location": "QLD, Australia",
+      "organisation": "Sunshine Coast Council",
+      "industry": "Government & Public Sector",
+      "summary": "The council said a caller impersonating IT support gained access to around 3,000 internal files. It said no sensitive or personal information was affected.",
+      "recordType": "public",
+      "sourceLabel": "ABC News",
+      "sourceUrl": "https://www.abc.net.au/news/2026-12-20/sunshine-coast-council-cyber-vishing-scam/107519864"
+    },
+    {
+      "id": "public-2026-12-kmart-yotpo",
+      "date": "2026-12-19",
+      "dateLabel": "19 December 2026 (reported)",
+      "location": "Australia",
+      "organisation": "Kmart Australia",
+      "industry": "Retail & E-Commerce",
+      "summary": "Kmart said an unauthorised party accessed customer names, email addresses, order numbers and products purchased through provider Yotpo. It said phone numbers, addresses, passwords and payment details were not accessed. This is related to the separately listed Yotpo incident.",
+      "recordType": "public",
+      "sourceLabel": "SBS News / AAP",
+      "sourceUrl": "https://www.sbs.com.au/news/article/aldi-confirms-supplier-system-incident-following-kmart-cyberattack/4qaw8u7i8"
+    },
+    {
+      "id": "public-2026-12-aldi",
+      "date": "2026-12-19",
+      "dateLabel": "19 December 2026 (reported)",
+      "location": "Australia",
+      "organisation": "Aldi Australia",
+      "industry": "Retail & E-Commerce",
+      "summary": "Aldi reported a security incident affecting internal applications and some supplier systems. It said customer data was unaffected and supply chains were not disrupted.",
+      "recordType": "public",
+      "sourceLabel": "SBS News / AAP",
+      "sourceUrl": "https://www.sbs.com.au/news/article/aldi-confirms-supplier-system-incident-following-kmart-cyberattack/4qaw8u7i8"
+    },
+    {
+      "id": "public-2026-12-officeworks-bazaarvoice",
+      "date": "2026-12-19",
+      "dateLabel": "19 December 2026 (reported)",
+      "location": "Australia",
+      "organisation": "Officeworks",
+      "industry": "Retail & E-Commerce",
+      "summary": "Officeworks notified customers of an incident involving provider Bazaarvoice. Email addresses, order identifiers and customer-selected nicknames were potentially affected; the retailer said passwords and payment information were unaffected. Reporting distinguishes this from a separate Moorup incident.",
+      "recordType": "public",
+      "sourceLabel": "Beinsure",
+      "sourceUrl": "https://beinsure.com/news/australian-retailer-officeworks-confirms-separate-bazaarvoice-data-breach/"
+    },
+    {
+      "id": "public-2026-12-amp-simpology",
+      "date": "2026-12-18",
+      "dateLabel": "18 December 2026 (reported)",
+      "location": "Australia",
+      "organisation": "AMP Bank",
+      "industry": "Finance & Insurance",
+      "summary": "AMP Bank said an incident involving mortgage technology provider Simpology resulted in unauthorised access to home-loan customer information. The preliminary investigation indicated information relating to approximately 4,950 people was accessed; the investigation was continuing.",
+      "recordType": "public",
+      "sourceLabel": "Mortgage Professional Australia",
+      "sourceUrl": "https://www.mpamag.com/au/news/general/lender-data-accessed-in-simpology-cyber-incident/601576"
+    },
+    {
+      "id": "public-2026-12-virgin-employee-provider",
+      "date": "2026-12-18",
+      "dateLabel": "18 December 2026 (reported)",
+      "location": "Australia",
+      "organisation": "Virgin Australia",
+      "industry": "Hospitality & Tourism",
+      "summary": "Virgin Australia said an unauthorised party accessed current and former employee and contractor information through a third-party employee-enquiry system. The airline said customers and operations were not affected. This report may overlap the separate December reference-only entry.",
+      "recordType": "public",
+      "sourceLabel": "HR Leader",
+      "sourceUrl": "https://www.hrleader.com.au/business/29063-virgin-australia-says-customers-not-affected-by-recent-data-breach"
+    },
+    {
+      "id": "public-2026-12-yotpo-retailers",
+      "date": "2026-12-18",
+      "dateLabel": "18 December 2026 (reported)",
+      "location": "Australia and international",
+      "organisation": "Yotpo – affected retailers",
+      "industry": "Retail & E-Commerce",
+      "summary": "SmartCompany reported that the Yotpo provider incident affected customer information associated with Alpha-H, Antler, Bed Threads, Billini, Bonds, Bras n Things, David Jones, Decjuba, Future Collective Company (Nourished Life and Flora & Fauna), Huxbaby, JAG, Kidstuff, Kikki.K, KMD Brands (Rip Curl, Kathmandu and Oboz), LSKD, Mocka, Mode Mischief, P.E. Nation, Purebaby, Quad Lock, SABA, Selfie Leslie, Simone Perele, Sportscraft, Strandbags and Volcom. These are related retailer exposures, not separate confirmed intrusions; some retailers also appear elsewhere in the register. Yotpo said unauthorised access had been contained.",
+      "recordType": "public",
+      "sourceLabel": "SmartCompany",
+      "sourceUrl": "https://www.smartcompany.com.au/information-technology/yotpo-breach-exposes-customer-data-for-rip-curl-purebaby-antler-and-more/"
+    },
+    {
+      "id": "public-2026-12-alliance-airlines",
+      "date": "2026-12-17",
+      "dateLabel": "17 December 2026 (reported)",
+      "location": "Australia",
+      "organisation": "Alliance Airlines",
+      "industry": "Hospitality & Tourism",
+      "summary": "Alliance Airlines said it was investigating a cyber incident involving employee, contractor and commercial information. At the time of reporting, it had not identified an impact on customers.",
+      "recordType": "public",
+      "sourceLabel": "Australian Aviation",
+      "sourceUrl": "https://australianaviation.com.au/2026/12/alliance-airlines-staff-and-commercial-data-stolen-in-cyber-attack/"
+    },
     {
       "id": "ref-2026-12-scanlan-theodore",
       "date": "2026-12",
