@@ -573,6 +573,96 @@ const CATEGORIES = [
                 ],
                 frameworks: ['NIST AI RMF', 'ISO/IEC 42001', 'ISO/IEC 23894', 'EU AI Act (readiness)'],
                 deliverables: ['AI governance framework & policy', 'AI risk register & tiering', 'Guardrail & monitoring design', 'Compliance-readiness roadmap']
+            },
+            {
+                id: 'ai-artex-simulation', icon: ICON.aiharness, name: 'ARTEX-Inspired Red Team Simulation',
+                enquiryService: 'ai-artex-simulation',
+                overview: 'An authorised, controlled simulation of behaviours associated with AI-assisted attack orchestration such as ARTEX, designed to assess exposure and defensive response without assuming a particular tool was involved in an incident.',
+                phases: [
+                    ['Scope & safety', 'Agree permitted assets, objectives, exercise boundaries, approvals, and stop conditions.'],
+                    ['Scenario design', 'Translate relevant reported ARTEX-associated behaviours into a safe, scoped exercise plan.'],
+                    ['Controlled simulation', 'Exercise representative reconnaissance and orchestrated activity using approved techniques and test accounts.'],
+                    ['Detection & response', 'Observe telemetry, alerting, triage, and response across the exercise timeline.'],
+                    ['Evidence review', 'Correlate observed behaviours and control outcomes without relying on tool-name signatures.'],
+                    ['Reporting & retest', 'Prioritise improvements and verify agreed changes in a follow-up exercise.']
+                ],
+                frameworks: ['MITRE ATT&CK', 'MITRE ATLAS', 'NIST SP 800-115'],
+                deliverables: ['Approved simulation plan & rules of engagement', 'Exercise timeline & evidence', 'Detection and response gap analysis', 'Prioritised remediation & retest']
+            },
+            {
+                id: 'ai-multi-agent-red', icon: ICON.redteam, name: 'Multi-Agent AI Red Team',
+                enquiryService: 'ai-multi-agent-red',
+                overview: 'A human-led red team exercise examining how coordinated AI agents can affect authorised environments and AI workflows, with explicit controls on delegation, tools, and scope.',
+                phases: [
+                    ['Objectives & boundaries', 'Agree target systems, permitted actions, human oversight, and stop conditions.'],
+                    ['Agent role design', 'Define specialist roles, task handoffs, tool permissions, and approval gates.'],
+                    ['Scenario execution', 'Run controlled, coordinated scenarios against agreed assets and AI workflows.'],
+                    ['Trust-boundary assessment', 'Evaluate delegation, shared context, tool access, and agent-to-agent interactions.'],
+                    ['Impact & detection review', 'Validate observed outcomes and compare them with security telemetry.'],
+                    ['Reporting & retest', 'Document evidence, mitigations, and agreed follow-up validation.']
+                ],
+                frameworks: ['MITRE ATT&CK', 'MITRE ATLAS', 'NIST AI RMF'],
+                deliverables: ['Multi-agent exercise plan', 'Agent roles & permission map', 'Evidence-backed findings', 'Remediation & retest recommendations']
+            },
+            {
+                id: 'ai-swarm-simulation', icon: ICON.ai, name: 'AI Swarm Attack Simulation',
+                enquiryService: 'ai-swarm-simulation',
+                overview: 'A bounded simulation of coordinated agent activity to assess whether controls can detect and contain distributed, concurrent behaviours across an agreed environment.',
+                phases: [
+                    ['Scope & safeguards', 'Set authorised targets, concurrency limits, monitoring, and stop conditions.'],
+                    ['Swarm scenario design', 'Define agent roles, coordination patterns, and measurable defensive objectives.'],
+                    ['Controlled execution', 'Simulate concurrent activity within agreed limits and under human supervision.'],
+                    ['Correlation & containment', 'Assess whether defenders can connect related activity and contain it.'],
+                    ['Resilience evaluation', 'Review rate controls, isolation, resource limits, and operational impact.'],
+                    ['Debrief & retest', 'Document results and re-evaluate agreed improvements.']
+                ],
+                frameworks: ['MITRE ATT&CK', 'MITRE ATLAS', 'NIST AI RMF'],
+                deliverables: ['Swarm scenario & safety plan', 'Correlated activity timeline', 'Detection & containment assessment', 'Resilience improvement roadmap']
+            },
+            {
+                id: 'ai-reconnaissance', icon: ICON.threat, name: 'AI-Assisted Reconnaissance & Exposure Mapping',
+                enquiryService: 'ai-reconnaissance',
+                overview: 'A scoped assessment of how AI-assisted reconnaissance can connect information about an organisation and its AI estate, helping teams identify and prioritise unintended exposure.',
+                phases: [
+                    ['Authorisation & scope', 'Agree owned assets, permitted information sources, collection limits, and handling requirements.'],
+                    ['Exposure inventory', 'Review agreed public and provided sources for assets, AI services, and supporting infrastructure.'],
+                    ['Agent-assisted analysis', 'Use supervised specialist agents to organise and correlate collected information.'],
+                    ['Human validation', 'Verify relevant observations and distinguish confirmed exposure from inference.'],
+                    ['Risk prioritisation', 'Assess business context, visibility gaps, and potential impact with asset owners.'],
+                    ['Reporting & follow-up', 'Deliver an exposure map and practical remediation priorities.']
+                ],
+                frameworks: ['MITRE ATT&CK', 'MITRE ATLAS', 'NIST SP 800-115'],
+                deliverables: ['Scoped asset & exposure inventory', 'Validated findings with evidence', 'AI estate exposure map', 'Prioritised remediation guidance']
+            },
+            {
+                id: 'ai-multi-agent-blue', icon: ICON.soc, name: 'Multi-Agent AI Blue Team',
+                enquiryService: 'ai-multi-agent-blue',
+                overview: 'Design and validation of supervised multi-agent defensive workflows for security monitoring, investigation, and response across AI systems and the wider estate.',
+                phases: [
+                    ['Defensive use cases', 'Identify monitoring, triage, and response workflows and establish success measures.'],
+                    ['Agent & data design', 'Map specialist roles, telemetry sources, handoffs, permissions, and data boundaries.'],
+                    ['Control review', 'Assess isolation, logging, approval gates, and safeguards for agent-generated recommendations.'],
+                    ['Detection validation', 'Exercise representative scenarios and evaluate correlation and alert quality.'],
+                    ['Response validation', 'Test analyst review, escalation, containment decisions, and recovery handoffs.'],
+                    ['Improvement roadmap', 'Document gaps, operational guidance, and priorities for validation.']
+                ],
+                frameworks: ['MITRE ATT&CK', 'MITRE ATLAS', 'NIST AI RMF', 'NIST CSF'],
+                deliverables: ['Defensive agent workflow & trust map', 'Detection and triage assessment', 'Human approval & response recommendations', 'Prioritised improvement roadmap']
+            },
+            {
+                id: 'ai-multi-agent-purple', icon: ICON.aia2a, name: 'Multi-Agent AI Purple Team',
+                enquiryService: 'ai-multi-agent-purple',
+                overview: 'A collaborative, human-led exercise that brings red and blue teams together to test, observe, and improve multi-agent AI security controls through repeatable scenarios.',
+                phases: [
+                    ['Joint planning', 'Agree scope, agent roles, safety boundaries, and measurable detection and response goals.'],
+                    ['Scenario & telemetry mapping', 'Connect representative agent behaviours to expected logs, alerts, and defensive actions.'],
+                    ['Red and blue execution', 'Run controlled scenarios while defenders observe and respond with human oversight.'],
+                    ['Collaborative analysis', 'Compare evidence with expected outcomes and identify missed or noisy signals.'],
+                    ['Control tuning', 'Agree changes to detections, permissions, agent handoffs, and response procedures.'],
+                    ['Retest & handover', 'Repeat agreed scenarios and document changes, residual gaps, and ownership.']
+                ],
+                frameworks: ['MITRE ATT&CK', 'MITRE ATLAS', 'NIST AI RMF', 'NIST CSF'],
+                deliverables: ['Joint exercise plan & scenario matrix', 'Detection and response coverage assessment', 'Control tuning recommendations', 'Retest results & ownership roadmap']
             }
         ]
     },
