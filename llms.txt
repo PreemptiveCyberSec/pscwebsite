@@ -73,6 +73,8 @@ By Viral Maniar. Published together on 15 December 2026; suggested daily reading
 
 ## Security research index
 
+- [AI Harness Watch](https://preemptivecybersec.com/ai-harness-watch.html): Search AI harness names by reported evidence tier. Listings are not proof of compromise.
+
 - [Multi-Agent Swarm Attacks and Defences: From Network Exposure to Privileged Identity](https://preemptivecybersec.com/pages/blog/multi-agent-swarm-attacks-defences.html): Explore a synthetic AI-agent attack path from exposed applications to privileged identity, with technical detection, containment and purple-team guidance.
 
 - [From RAG to OAG to Cyber-AG: Building Secure In-House Agents with Offensive and Defensive Evidence](https://preemptivecybersec.com/pages/blog/rag-to-oag-ontology-agentic-security.html): PCS guide to retrieval, GraphRAG, ontologies and the proposed Cyber-AG architecture. Includes OCAG, DCAG and U-CAG, earlier CDO-AG aliases, six architecture layers, source catalogues, controlled testing, API authorisation, defensive feedback, metrics and implementation options.

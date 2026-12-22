@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Harness Watch | Preemptive Cyber Security</title>
+    <meta name="description" content="Track AI attack harness names by evidence tier and distinguish reported use from unverified community listings.">
+    <link rel="canonical" href="https://preemptivecybersec.com/ai-harness-watch.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="AI Harness Watch | Preemptive Cyber Security">
+    <meta property="og:description" content="Track AI attack harness names by evidence tier and distinguish reported use from unverified community listings.">
+    <meta property="og:url" content="https://preemptivecybersec.com/ai-harness-watch.html">
+    <meta property="og:image" content="https://preemptivecybersec.com/assets/images/social/preemptive-cyber-security.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="AI Harness Watch | Preemptive Cyber Security">
+    <meta name="twitter:description" content="Track AI attack harness names by evidence tier and distinguish reported use from unverified community listings.">
+    <meta name="twitter:image" content="https://preemptivecybersec.com/assets/images/social/preemptive-cyber-security.png">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/animations.css">
+    <link rel="stylesheet" href="assets/css/vulnpocalypse.css">
+</head>
+<body>
+    <nav class="navbar" aria-label="Main navigation">
+        <div class="container">
+            <div class="nav-wrapper">
+                <a href="index.html" class="logo" aria-label="Preemptive Cyber Security home">
+                        <span class="logo-mark"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="21.5" stroke-width="1.5"/><g stroke-width="1"><ellipse cx="24" cy="24" rx="19" ry="7.5"/><ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(30 24 24)"/><ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(90 24 24)"/><ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(120 24 24)"/><ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(150 24 24)"/></g><circle cx="24" cy="24" r="2.8" fill="currentColor" stroke="none"/></svg></span>
+                        <span class="logo-word">
+                            <span class="logo-name">Preemptive <em>Cyber Security</em></span>
+                            <span class="logo-tag">Know the Unknown</span>
+                        </span>
+                    </a>
+                <button class="hamburger" id="hamburger" type="button" aria-label="Menu" aria-controls="nav-menu" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <ul class="nav-menu" id="nav-menu">
+                    <li><a href="pages/services.html">Services</a></li>
+                    <li><a href="pages/about.html">About</a></li>
+                    <li><a href="pages/team.html">Team</a></li>
+                    <li class="nav-dropdown">
+                        <a href="pages/resources.html" class="nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Resources<svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+                        <ul class="nav-dropdown-menu">
+                            <li><a href="pages/resources.html#blog">Blog</a></li>
+                            <li><a href="pages/resources.html#tools">Tools</a></li>
+                            <li><a href="pages/resources.html#talks">Talks &amp; Presentations</a></li>
+                            <li><a href="easm.html">EASM</a></li>
+                            <li><a href="ai-harness-watch.html">AI Harness Watch</a></li>
+                            <li><a href="skillscan.html">SkillScan</a></li>
+                            <li><a href="CI.html">Breach Intelligence</a></li>
+                            <li><a href="helios.html">HELIOS</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="llms.txt">llms.txt</a></li>
+                    <li><a href="pages/careers.html">Careers</a></li>
+                    <li class="nav-cta"><a href="pages/contact.html">Get in touch</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <main class="container harness-watch">
+        <span class="date-tag">AI THREAT INTELLIGENCE // 156 RECORDS</span>
+        <h1>AI Harness Watch</h1>
+        <p>Check what the inventory reports about an AI attack harness. A name in a log is not proof of compromise. Confirm the activity against authorisation records and endpoint telemetry.</p>
+        <p>Snapshot, not a live feed. Counts refer to projects, not incidents. <a href="pages/blog/vulnpocalypse-ai-attack-harnesses.html#dataset">Read the evidence notes in The Vulnpocalypse &rarr;</a></p>
+        <ul class="harness-bars" aria-label="Records by evidence tier"><li><div><strong>Confirmed</strong> <span>9</span></div><div class="harness-bar" aria-hidden="true"><span style="width:5.77%"></span></div><small>Dataset labels a reported use as confirmed</small></li><li><div><strong>Observed</strong> <span>5</span></div><div class="harness-bar" aria-hidden="true"><span style="width:3.21%"></span></div><small>Dataset reports an association or observation with limitations</small></li><li><div><strong>No attack on record</strong> <span>140</span></div><div class="harness-bar" aria-hidden="true"><span style="width:89.74%"></span></div><small>Dataset records no attack, not proof of safety</small></li><li><div><strong>Unverified</strong> <span>2</span></div><div class="harness-bar" aria-hidden="true"><span style="width:1.28%"></span></div><small>Supplementary name without incident evidence</small></li></ul>
+        <div class="harness-controls"><label for="harness-search">Search inventory</label><input id="harness-search" type="search" aria-describedby="harness-count">
+        <label for="harness-tier">Evidence tier</label><select id="harness-tier"><option value="">All tiers</option><option value="confirmed">Confirmed</option><option value="observed">Observed</option><option value="no attack on record">No attack on record</option><option value="unverified">Unverified</option></select>
+        <p id="harness-count" role="status">Showing all 156 records.</p></div>
+        <noscript>Filtering requires JavaScript. All records are shown below.</noscript>
+        <table aria-label="AI harness evidence">
+            <thead><tr><th scope="col">Project</th><th scope="col">Evidence tier</th><th scope="col">Source</th></tr></thead>
+            <tbody id="harness-rows"><tr data-tier="no attack on record"><th scope="row">AdStrike</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">Agent Zero</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">agent-smith</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">Agentic-Bug-Hunter</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="unverified"><th scope="row">AgntX-Hunter</th><td>unverified</td><td>Community</td></tr>
+<tr data-tier="no attack on record"><th scope="row">AI-OPS</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">AIDA</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">aimy-skill</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">AIRecon</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">AIxVuln</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="observed"><th scope="row">AntiFox</th><td>observed</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">Apex</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">Ares</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">Ars0n Framework v2</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="confirmed"><th scope="row">ARTEX</th><td>confirmed</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">audit</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">AutoCVE</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">AutoPentest AI</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">AutoPentester</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">awsome-kali-MCPServers</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">BlacksmithAI</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">Blitz Strike</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">bloodhound_mcp</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">BoxPwnr</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">Bug-Bounty-Agents</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">BugTraceAI</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">Burp AI Agent</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">BurpMCP-Ultra</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">Cain</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="confirmed"><th scope="row">Cairn</th><td>confirmed</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">CHYing-agent</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">CkSKILLS</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">Claude-AD</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">Claude-BugHunter</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">Claude-OSINT</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">claude-pentest</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">Claude-Red</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">Clearwing</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">cochise</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">codex-redteam-mode</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">communitytools</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">ctf-agent</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">ctf-skills</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">Cyber-AutoAgent</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">cyber-harness</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">Cybermes</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">CyberSentry</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="observed"><th scope="row">CyberStrike</th><td>observed</td><td>Snapshot</td></tr>
+<tr data-tier="confirmed"><th scope="row">CyberStrikeAI</th><td>confirmed</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">Dark-Moon</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">deadend-cli</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">Decepticon</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">Deep Eye</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="observed"><th scope="row">DeepAudit</th><td>observed</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">DorkAgent</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">dsh-redteam-model</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">emp3r0r</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">Executioner</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">Flounder</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">FofaMap</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">forefy/.context</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">FuzzingBrain</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">gori</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">h1-brain</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">hack-skills</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">Hacker Bob</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">hackingBuddyGPT</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">HackSynth</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">Haiou Workshop</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">Halberd</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="observed"><th scope="row">HalberdStrike</th><td>observed</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">HEAVEN</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">Heimdall</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="confirmed"><th scope="row">Hermes Agent</th><td>confirmed</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">Hexestra</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="observed"><th scope="row">HexStrike AI</th><td>observed</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">Incalmo</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">IoTHackBot</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">kali-pentest</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">LazyOwn</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">LeoAI</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">LuaN1aoAgent</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">Lyrie</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">Mantishack</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">MAPTA</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">MCP for Security</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">MCP-Kali-Server</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">MetasploitMCP</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">METATRON</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">Mitsu</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">Moxy</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">Muteki</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">Nebula</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">NeuroSploit</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">numasec</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">NYU CTF agents</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">offensive-claude</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="confirmed"><th scope="row">oh-my-claudecode</th><td>confirmed</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">Open Kritt</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">open-sesame</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="confirmed"><th scope="row">OpenClaw</th><td>confirmed</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">OpenHack</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="confirmed"><th scope="row">PentAGI</th><td>confirmed</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">Pentest Copilot</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">Pentest Harness</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">Pentest MCP</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">pentest-ai</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">pentest-ai-agents</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">pentest-skills</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">Pentest-Swarm-AI</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">PentestAgent</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">PentestAgent (nbshenxm)</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">PentestAssistant</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">PentestCode</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">PentesterFlow</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="confirmed"><th scope="row">PentestGPT</th><td>confirmed</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">pentestkit</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">Phalanx</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">Plamen</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">Pojun</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">RAPTOR</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">raptor-loop-hunt</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">recon-skills</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">red-run</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">RedAI</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">RedAmon</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">RedCell</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="unverified"><th scope="row">RedWitness</th><td>unverified</td><td>Community</td></tr>
+<tr data-tier="no attack on record"><th scope="row">reverse-skill</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">Rogue</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">sapper</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">Scan-Spring-GO</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">SecGPT</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">Shannon</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">SQLMap Skynet</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">src-hunter-skill</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">StrikeAgent</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="confirmed"><th scope="row">Strix</th><td>confirmed</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">T3MP3ST</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">TARS</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">Vibe Pentest</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">Vigolium</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">VulnBot</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">VulnClaw</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">vulnerator-ai</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">VulnHunter (Capital One)</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">Vulnhuntr</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">Watchtower</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">web3-bug-bounty-hunting-ai-skills</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">WolfShell</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">Xalgorix</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">Z3r0</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">Zack AI Scanner</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">Zen-Ai-Pentest</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">ZeroTrace</th><td>no attack on record</td><td>Snapshot</td></tr>
+<tr data-tier="no attack on record"><th scope="row">Zypheron</th><td>no attack on record</td><td>Snapshot</td></tr></tbody>
+        </table>
+    </main>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/vulnpocalypse.js"></script>
+</body>
+</html>

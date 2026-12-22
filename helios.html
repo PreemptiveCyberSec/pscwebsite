@@ -30,7 +30,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/animations.css">
-    <link rel="stylesheet" href="assets/css/helios.css?v=20261207">
+    <link rel="stylesheet" href="assets/css/helios.css?v=20261222">
     <script type="application/ld+json" data-psc-structured-data>
     {
         "@context": "https://schema.org",
@@ -89,6 +89,7 @@
                             <li><a href="pages/resources.html#tools">Tools</a></li>
                             <li><a href="pages/resources.html#talks">Talks &amp; Presentations</a></li>
                             <li><a href="easm.html">EASM</a></li>
+                            <li><a href="ai-harness-watch.html">AI Harness Watch</a></li>
                             <li><a href="skillscan.html">SkillScan</a></li>
                             <li><a href="CI.html">Breach Intelligence</a></li>
                             <li><a href="helios.html">HELIOS</a></li>
@@ -185,8 +186,8 @@
                 </div>
                 <div class="hx-controls-row">
                     <span class="hx-toggle-label">View</span>
-                    <div class="hx-toggle" role="group" aria-label="Matrix view"><button class="hx-btn" type="button" data-view="lanes" aria-pressed="true">Swim lanes</button><button class="hx-btn" type="button" data-view="heatmap" aria-pressed="false">Heatmap</button></div>
-                    <div class="hx-toggle" id="hxColourToggle" role="group" aria-label="Heatmap colouring" hidden><button class="hx-btn" type="button" data-colour="severity" aria-pressed="true">By severity</button><button class="hx-btn" type="button" data-colour="coverage" aria-pressed="false">By coverage</button></div>
+                    <div class="hx-toggle" role="group" aria-label="Matrix view"><button class="hx-btn" type="button" data-view="lanes" aria-pressed="true">Swim lanes</button><button class="hx-btn" type="button" data-view="heatmap" aria-pressed="false">Heatmap</button><button class="hx-btn" type="button" data-view="3d" aria-pressed="false">3D orbit</button></div>
+                    <div class="hx-toggle" id="hxColourToggle" role="group" aria-label="Matrix colouring" hidden><button class="hx-btn" type="button" data-colour="severity" aria-pressed="true">By severity</button><button class="hx-btn" type="button" data-colour="coverage" aria-pressed="false">By coverage</button></div>
                     <button class="hx-btn" type="button" id="hxReset">Reset filters</button>
                     <button class="hx-btn" type="button" id="hxShareView">Copy link to this view</button>
                 </div>
@@ -199,6 +200,24 @@
                 <div class="hx-head"><div><span class="hx-kicker">The matrix</span><h2 id="matrix-heading">14 tactics · 78 techniques</h2><p>Select any technique to open its full entry, set your coverage, and link it to others.</p></div><div class="hx-legend" id="hxLegend" hidden></div></div>
                 <div id="hxLanes"></div>
                 <div class="hx-heatmap-wrap" id="hxHeatmapWrap" tabindex="0" role="region" aria-label="HELIOS heatmap, scroll horizontally" hidden><div class="hx-heatmap" id="hxHeatmap"></div></div>
+                <div id="hxOrbit" class="hx-panel" hidden>
+                    <div class="hx-orbit-layout">
+                        <div id="hxSky" role="group" aria-label="3D technique map" aria-describedby="hxOrbitHelp">
+                            <div id="hxPlane"></div>
+                        </div>
+                        <div class="hx-orbit-info">
+                            <span class="hx-kicker">Orbital matrix</span>
+                            <select class="hx-select" id="hxOrbitPick" aria-label="Preview a matching technique"></select>
+                            <h3 id="hxOrbitTitle"></h3>
+                            <p id="hxOrbitMeta"></p>
+                            <button type="button" class="hx-btn primary" id="hxInspect">Open technique</button>
+                            <p id="hxOrbitHelp">Each numbered spoke is a tactic. Each sphere is one technique, ordered by ID outwards. Drag to rotate and tilt. Hover or focus to preview; select to open.</p>
+                            <label>Rotation <input id="hxYaw" type="range" min="-180" max="180" value="0"></label>
+                            <label>Tilt <input id="hxTilt" type="range" min="0" max="65" value="38"></label>
+                            <button type="button" class="hx-btn" id="hxCameraReset">Reset camera</button>
+                        </div>
+                    </div>
+                </div>
                 <div class="hx-empty" id="hxEmpty" hidden>No techniques match those filters. Clear the search or choose a broader filter.</div>
             </section>
 
@@ -300,6 +319,6 @@
     </footer>
     <script src="assets/js/main.js"></script>
     <script src="assets/js/helios-data.js?v=20261207" defer></script>
-    <script src="assets/js/helios.js?v=20261207-3" defer></script>
+    <script src="assets/js/helios.js?v=20261222" defer></script>
 </body>
 </html>
