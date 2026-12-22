@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-20",
+  "asOf": "2026-12-22",
   "coverageStart": 2000,
   "coverageEnd": 2026,
   "actorClaimSummary": {
@@ -33,6 +33,66 @@
     }
   },
   "records": [
+    {
+      "id": "public-2026-12-ikea-yotpo",
+      "date": "2026-12-22",
+      "dateLabel": "22 December 2026 (reported)",
+      "location": "Australia",
+      "organisation": "IKEA Australia",
+      "industry": "Retail & E-Commerce",
+      "summary": "IKEA Australia said some customer information was accessed and downloaded from Yotpo, not IKEA systems. Customers who submitted product reviews in 2024 or earlier may be affected. This is a further disclosure about the existing Yotpo incident.",
+      "recordType": "public",
+      "sourceLabel": "SmartCompany",
+      "sourceUrl": "https://www.smartcompany.com.au/information-technology/ikea-australia-kmart-david-jones-yotpo-cyber-breach/"
+    },
+    {
+      "id": "public-2026-12-act-transcripts",
+      "date": "2026-12-22",
+      "dateLabel": "22 December 2026 (reported)",
+      "location": "ACT, Australia",
+      "organisation": "ACT courts and tribunals (transcript service)",
+      "industry": "Government & Public Sector",
+      "summary": "The Canberra Times reported an ACT investigation into a potential data breach linked to a court transcription provider. Access to hearing transcripts or personal information was not confirmed in the reporting reviewed.",
+      "recordType": "public",
+      "sourceLabel": "The Canberra Times",
+      "sourceUrl": "https://www.canberratimes.com.au/story/9412922/act-investigates-potential-data-breach-linked-to-transcript-provider/"
+    },
+    {
+      "id": "public-2026-12-mast",
+      "date": "2026-12-22",
+      "dateLabel": "22 December 2026 (reported)",
+      "location": "TAS, Australia",
+      "organisation": "Marine and Safety Tasmania",
+      "industry": "Government & Public Sector",
+      "summary": "The Mercury reported that Marine and Safety Tasmania shut down public-facing services while responding to a suspected cyber incident. The shutdown does not establish a data breach.",
+      "recordType": "public",
+      "sourceLabel": "The Mercury",
+      "sourceUrl": "https://www.themercury.com.au/news/tasmania/marine-and-safety-tasmania-shuts-publicfacing-services-amid-suspicious-cyber-incident/news-story/488f1ad2d6ac97bbc03cd81285f4c093"
+    },
+    {
+      "id": "public-2026-12-redcat",
+      "date": "2026-12-21",
+      "dateLabel": "21 December 2026 (reported)",
+      "location": "Australia",
+      "organisation": "Redcat",
+      "industry": "Hospitality & Tourism",
+      "summary": "Redcat notified loyalty programme customers of personal information exposure after detecting unauthorised activity in late November. The affected hospitality businesses and number of people were unclear. Redcat reported no evidence of misuse or further publication.",
+      "recordType": "public",
+      "sourceLabel": "SmartCompany",
+      "sourceUrl": "https://www.smartcompany.com.au/exclusive/redcat-cyber-breach-major-aussie-food-chains-loyalty-programs/"
+    },
+    {
+      "id": "public-2026-12-rolex-australia",
+      "date": "2026-12-21",
+      "dateLabel": "21 December 2026 (reported)",
+      "location": "Australia and international",
+      "organisation": "Rolex Australia",
+      "industry": "Retail & E-Commerce",
+      "summary": "Rolex Australia reportedly notified customers that information copied from Rolex SA systems may include names, phone numbers, postal and email addresses. The notice said passwords and banking data were not accessed.",
+      "recordType": "public",
+      "sourceLabel": "Cyber Security News",
+      "sourceUrl": "https://cybersecuritynews.com/rolex-australia-data-breach/"
+    },
     {
       "id": "public-2026-12-home-affairs",
       "date": "2026-12-20",
