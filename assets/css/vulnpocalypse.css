@@ -14,11 +14,32 @@
 .harness-watch { padding-block: 8rem 4rem; line-height: 1.6; }
 .harness-watch h1 { font-size: clamp(2rem, 5vw, 4rem); }
 .harness-watch p { max-width: 76ch; margin-block: .8rem; }
-.harness-watch a, .harness-watch thead { color: var(--neon); }
-.harness-watch .harness-bars { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); margin-top: 2rem; }
-.harness-watch .harness-bars li { padding: 1rem; border: 1px solid var(--border); border-radius: .6rem; }
-.harness-watch .harness-bar { margin-block: .6rem; }
-.harness-watch table { width: 100%; table-layout: fixed; border-collapse: collapse; }
-.harness-watch th, .harness-watch td { text-align: left; padding: clamp(.35rem, 1.5vw, 1rem); overflow-wrap: anywhere; border-bottom: 1px solid var(--border); }
-.harness-watch tbody tr:hover { background: #101b17; }
-.harness-watch tbody td:first-of-type::first-letter { text-transform: uppercase; }
+.harness-watch a, .watch-stats dd, .harness-watch summary::before, #harness-reset { color: var(--neon); }
+.watch-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: .75rem; margin: 1.5rem 0; }
+.watch-stats div, .harness-watch details, #harness-reset { background: var(--bg-card); border: 1px solid var(--border); border-radius: .6rem; }
+.watch-stats div { padding: .9rem; display: flex; flex-direction: column-reverse; justify-content: end; }
+.watch-stats dt, .harness-watch small, .watch-notes { color: var(--text-secondary); font-size: .9rem; }
+.watch-stats dd { font: 600 clamp(1.2rem, 3vw, 2rem) var(--font-mono); margin: 0; }
+.harness-watch .harness-controls { align-items: end; }
+.harness-watch label { display: grid; gap: .3rem; flex: 1 1 14rem; min-width: 0; }
+.harness-watch input, .harness-watch select { min-width: 0; width: 100%; }
+#harness-reset { padding: .6rem 1rem; font: inherit; cursor: pointer; }
+.harness-watch details { margin-bottom: .5rem; overflow-wrap: anywhere; }
+.harness-watch summary { cursor: pointer; display: grid; gap: .5rem; align-items: center; grid-template-columns: 1rem 2fr 1.5fr 1.5fr 1fr; padding: 1rem; }
+.harness-watch summary::-webkit-details-marker { display: none; }
+.harness-watch summary::before { content: "+"; }
+.harness-watch details[open] summary::before { content: "\2212"; }
+.harness-watch summary:hover, .harness-watch details[open], #harness-reset:hover { background: var(--bg-card-hover); }
+.harness-watch summary span::first-letter { text-transform: uppercase; }
+.watch-notes { padding: 0 1.2rem 1rem; border-top: 1px solid var(--border); }
+.watch-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .75rem; margin-block: 1rem; }
+.watch-facts div { min-width: 0; }
+.watch-facts dt { color: var(--text-primary); font-weight: 600; }
+.watch-facts dd { margin: .15rem 0 0; }
+.watch-notes ul { display: flex; gap: .5rem; flex-wrap: wrap; list-style: none; margin-top: .6rem; padding: 0; }
+.watch-notes li { padding: .35rem .6rem; background: var(--neon-soft); border-radius: .3rem; }
+@media (max-width: 760px) {
+    .watch-stats { grid-template-columns: repeat(2, 1fr); }
+    .harness-watch summary { grid-template-columns: 1rem 1fr; gap: .2rem .5rem; }
+    .harness-watch summary > * { grid-column: 2; }
+}
