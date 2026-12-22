@@ -78,6 +78,49 @@
 .hx-controls-row + .hx-controls-row { margin-top: 10px; }
 .hx-toggle { display: inline-flex; border: 1px solid var(--border-strong); border-radius: 8px; overflow: hidden; }
 .hx-toggle .hx-btn { border: 0; border-radius: 0; }
+.helios-page [hidden] { display: none; }
+.hx-orbit-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 30%); gap: 20px; align-items: center; }
+#hxSky {
+    overflow: clip;
+    width: min(100%, 720px); aspect-ratio: 1; margin: auto; perspective: 1450px;
+    touch-action: none; user-select: none; cursor: grab; container-type: inline-size;
+    background: radial-gradient(circle, var(--neon-soft), transparent 65%);
+}
+#hxSky:active { cursor: grabbing; }
+#hxPlane, .hx-orbit-spoke { position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none; }
+#hxPlane { transform: rotateX(var(--tilt)) rotateZ(var(--yaw)); }
+#hxPlane::before {
+    content: ""; position: absolute; inset: 46%; border-radius: 50%; box-shadow: 0 0 32px var(--gold);
+    background: radial-gradient(circle at 32% 30%, white, var(--gold) 45%, #8d541b);
+    transform: rotateZ(calc(-1 * var(--yaw))) rotateX(calc(-1 * var(--tilt)));
+}
+.hx-orbit-ring { position: absolute; border-radius: 50%; border: 1px solid var(--border-strong); }
+.hx-orbit-spoke { transform: rotateZ(var(--hx-spoke)); }
+.hx-orbit-spoke::before { content: ""; position: absolute; bottom: 56%; left: 50%; height: 34%; border-left: 1px dashed var(--border-strong); }
+.hx-orbit-spoke > * {
+    position: absolute; left: 50%; bottom: 93%; font: 500 clamp(10px, 2cqw, 14px) var(--font-mono);
+    transform: translate(-50%, 50%) rotateZ(calc(-1 * var(--hx-spoke) - var(--yaw))) rotateX(calc(-1 * var(--tilt)));
+}
+.hx-orbit-spoke button {
+    width: 3.6%; aspect-ratio: 1; border: 0; padding: 0; border-radius: 50%; background: transparent;
+    pointer-events: auto; cursor: pointer;
+}
+.hx-orbit-spoke button::before {
+    content: ""; position: absolute; inset: 14%; border-radius: 50%; box-shadow: 0 0 9px currentColor;
+    background: radial-gradient(circle at 32% 26%, white, currentColor 35%, #111b17 105%);
+}
+.hx-orbit-spoke button:disabled { opacity: 0.13; pointer-events: none; }
+.hx-orbit-spoke button.selected { outline: 1px solid white; }
+.hx-orbit-spoke button:focus-visible { outline: 3px solid var(--neon); }
+.hx-orbit-info { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+#hxOrbitPick { max-width: 100%; width: 100%; }
+.hx-orbit-info label { display: flex; gap: 12px; font: 0.8rem var(--font-mono); align-items: center; }
+.hx-orbit-info input { flex: 1; min-width: 0; accent-color: var(--neon); }
+@media (max-width: 800px) {
+    .hx-orbit-layout { grid-template-columns: minmax(0, 1fr); }
+    #hxOrbit { padding: 10px; }
+    .hx-toggle .hx-btn { padding-inline: 9px; }
+}
 .hx-toggle-label { font: 0.68rem var(--font-mono); color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
 .hx-result { font: 0.78rem var(--font-mono); color: var(--text-secondary); margin-top: 10px; }
 .hx-result b { color: var(--neon); font-weight: 500; }

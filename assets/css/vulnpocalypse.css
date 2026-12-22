@@ -11,3 +11,14 @@
 .harness-table td { min-width: 9rem; overflow-wrap: anywhere; vertical-align: top; }
 .harness-table td:last-child { min-width: 24rem; }
 .harness-table tr[hidden] { display: none; }
+.harness-watch { padding-block: 8rem 4rem; line-height: 1.6; }
+.harness-watch h1 { font-size: clamp(2rem, 5vw, 4rem); }
+.harness-watch p { max-width: 76ch; margin-block: .8rem; }
+.harness-watch a, .harness-watch thead { color: var(--neon); }
+.harness-watch .harness-bars { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); margin-top: 2rem; }
+.harness-watch .harness-bars li { padding: 1rem; border: 1px solid var(--border); border-radius: .6rem; }
+.harness-watch .harness-bar { margin-block: .6rem; }
+.harness-watch table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+.harness-watch th, .harness-watch td { text-align: left; padding: clamp(.35rem, 1.5vw, 1rem); overflow-wrap: anywhere; border-bottom: 1px solid var(--border); }
+.harness-watch tbody tr:hover { background: #101b17; }
+.harness-watch tbody td:first-of-type::first-letter { text-transform: uppercase; }
