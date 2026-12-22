@@ -107,7 +107,8 @@
         state.phase = pick("phase", function (v) { return !!phaseById[v]; });
         state.comp = pick("comp", function (v) { return !!compById[v]; });
         state.cm = pick("cm", function (v) { return !!cmById[v]; });
-        state.view = params.get("view") === "heatmap" ? "heatmap" : "lanes";
+        var view = params.get("view");
+        state.view = view === "heatmap" || view === "3d" ? view : "lanes";
         state.colour = params.get("colour") === "coverage" ? "coverage" : "severity";
     }
 
@@ -231,20 +232,117 @@
             }).join("") + "</div>";
         });
         $("hxHeatmap").innerHTML = html;
+    }
+
+    function renderLegend() {
         $("hxLegend").innerHTML = state.colour === "coverage"
             ? '<span><i style="background:var(--cov-covered)"></i>Covered</span><span><i style="background:var(--cov-partial)"></i>Partial</span><span><i style="background:var(--cov-gap)"></i>Gap</span><span><i style="border:1px dashed var(--text-muted)"></i>Not assessed</span><span>Dimmed = filtered out</span>'
             : '<span><i style="background:var(--sev-critical)"></i>Critical</span><span><i style="background:var(--sev-high)"></i>High</span><span><i style="background:var(--sev-medium)"></i>Medium</span><span>Dimmed = filtered out</span>';
     }
 
+    function setupOrbit() {
+        var sky = $("hxSky"), plane = $("hxPlane"), yaw = $("hxYaw"), tilt = $("hxTilt");
+        var groups = D.tactics.map(function (tac) {
+            return D.techniques.filter(function (t) { return t.tactic === tac.id; })
+                .sort(function (a, b) { return a.id.localeCompare(b.id); });
+        });
+        var rings = Math.max.apply(null, groups.map(function (group) { return group.length; }));
+        var nodes = [];
+        for (var i = 0; i < rings; i++) {
+            var ring = document.createElement("span");
+            ring.className = "hx-orbit-ring";
+            ring.style.inset = (38 - 25 * i / Math.max(1, rings - 1)) + "%";
+            plane.appendChild(ring);
+        }
+        groups.forEach(function (items, index) {
+            var spoke = document.createElement("div");
+            spoke.className = "hx-orbit-spoke";
+            spoke.style.setProperty("--hx-spoke", index * 360 / groups.length + "deg");
+            var label = document.createElement("span");
+            label.textContent = D.tactics[index].id.replace("HEL-TA", "");
+            label.setAttribute("aria-hidden", "true");
+            spoke.appendChild(label);
+            items.forEach(function (t, rank) {
+                var button = document.createElement("button");
+                button.type = "button";
+                button.dataset.open = t.id;
+                button.style.bottom = (12 + 25 * rank / Math.max(1, rings - 1)) + "%";
+                button.addEventListener("pointerenter", function () { if (!drag && !button.disabled) preview(t); });
+                button.addEventListener("focus", function () { preview(t); });
+                spoke.appendChild(button);
+                nodes.push({ button: button, technique: t });
+            });
+            plane.appendChild(spoke);
+        });
+        function camera() {
+            plane.style.setProperty("--yaw", yaw.value + "deg");
+            plane.style.setProperty("--tilt", tilt.value + "deg");
+        }
+        yaw.oninput = tilt.oninput = camera;
+        $("hxCameraReset").onclick = function () {
+            yaw.value = yaw.defaultValue;
+            tilt.value = tilt.defaultValue;
+            camera();
+        };
+        camera();
+        var drag;
+        $("hxOrbitPick").onchange = function () { preview(byId[this.value]); };
+        sky.onpointerdown = function (e) {
+            if (!e.isPrimary || e.button !== 0) return;
+            drag = { id: e.pointerId, x: e.clientX, y: e.clientY, yaw: +yaw.value, tilt: +tilt.value };
+        };
+        sky.onpointermove = function (e) {
+            if (!drag || e.pointerId !== drag.id) return;
+            var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+            if (!drag.moved && Math.hypot(dx, dy) < 5) return;
+            drag.moved = true;
+            sky.setPointerCapture(e.pointerId);
+            yaw.value = ((drag.yaw + dx * 0.6 + 180) % 360 + 360) % 360 - 180;
+            tilt.value = drag.tilt - dy * 0.3;
+            camera();
+        };
+        sky.onpointerup = sky.onpointercancel = sky.onpointerleave = function (e) {
+            if (drag && drag.id === e.pointerId) drag = null;
+        };
+        function preview(t) {
+            $("hxOrbitPick").value = t.id;
+            $("hxInspect").dataset.open = t.id;
+            $("hxOrbitTitle").textContent = t.name;
+            var tac = tacticById[t.tactic].tactic;
+            $("hxOrbitMeta").textContent = tac.id + " · " + tac.name + " / " + t.id + " · " + t.severity + " · " + STATUS_LABEL[statusOf(t.id)];
+            nodes.forEach(function (node) { node.button.classList.toggle("selected", node.technique === t); });
+        }
+        return function (visibleIds, first) {
+            $("hxOrbitPick").replaceChildren();
+            nodes.forEach(function (node) {
+                var t = node.technique, status = statusOf(t.id);
+                node.button.disabled = !visibleIds[t.id];
+                if (visibleIds[t.id]) $("hxOrbitPick").add(new Option(t.id + " · " + t.name, t.id));
+                node.button.setAttribute("aria-label", t.id + " " + t.name + ", " + tacticById[t.tactic].tactic.name + ", " + t.severity + ", " + STATUS_LABEL[status]);
+                node.button.style.color = state.colour === "severity" ? "var(--sev-" + t.severity.toLowerCase() + ")" :
+                    status === "unassessed" ? "var(--text-secondary)" : "var(--cov-" + status + ")";
+            });
+            var previous = $("hxInspect").dataset.open;
+            preview(visibleIds[previous] ? byId[previous] : first);
+        };
+    }
+
+    var updateOrbit;
     function renderMatrix() {
         var visible = D.techniques.filter(matches);
         var visibleIds = {};
         visible.forEach(function (t) { visibleIds[t.id] = true; });
         $("hxLanes").hidden = state.view !== "lanes";
         $("hxHeatmapWrap").hidden = state.view !== "heatmap";
-        $("hxLegend").hidden = state.view !== "heatmap";
-        $("hxColourToggle").hidden = state.view !== "heatmap";
-        if (state.view === "lanes") renderLanes(visible); else renderHeatmap(visibleIds);
+        $("hxOrbit").hidden = state.view !== "3d" || !visible.length;
+        $("hxLegend").hidden = $("hxColourToggle").hidden = state.view === "lanes";
+        if (state.view !== "lanes") renderLegend();
+        if (state.view === "lanes") renderLanes(visible);
+        if (state.view === "heatmap") renderHeatmap(visibleIds);
+        if (!$("hxOrbit").hidden) {
+            if (!updateOrbit) updateOrbit = setupOrbit();
+            updateOrbit(visibleIds, visible[0]);
+        }
         $("hxEmpty").hidden = visible.length > 0;
         var parts = ["Showing <b>" + visible.length + "</b> of " + D.techniques.length + " techniques"];
         if (state.phase) parts.push("phase <b>" + esc(phaseById[state.phase].name) + "</b>");
