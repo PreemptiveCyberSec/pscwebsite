@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-22",
+  "asOf": "2026-12-24",
   "coverageStart": 2000,
   "coverageEnd": 2026,
   "actorClaimSummary": {
@@ -33,6 +33,174 @@
     }
   },
   "records": [
+    {
+      "id": "public-2026-12-melbourne-dental-clinic",
+      "date": "2026-12-24",
+      "dateLabel": "24 December 2026 (reported)",
+      "location": "VIC, Australia",
+      "organisation": "Melbourne Dental Clinic",
+      "industry": "Healthcare",
+      "summary": "The University of Melbourne and its dental clinic said two former employees copied and removed patient information without authorisation. The clinic said this was not a cyberattack, the information had been contained, and the precise information involved was under review. The OAIC was notified.",
+      "recordType": "public",
+      "sourceLabel": "ABC News",
+      "sourceUrl": "https://www.abc.net.au/news/2026-12-24/melbourne-university-dental-clinic-data-breach-victoria/107534284"
+    },
+    {
+      "id": "public-2026-12-matchworks",
+      "date": "2026-12-23",
+      "dateLabel": "23 December 2026 (reported)",
+      "location": "Australia",
+      "organisation": "MatchWorks",
+      "industry": "Community services",
+      "summary": "MatchWorks reported that attackers accessed and downloaded files containing client personal information. In its 24 December update, it said it had notified affected clients directly; the information involved varied between clients.",
+      "recordType": "public",
+      "sourceLabel": "MatchWorks; CyberSecurity Hunter",
+      "sourceUrl": "https://www.matchworks.com.au/news/data-breach-december-2026/"
+    },
+    {
+      "id": "public-2026-12-synergy-wholesale",
+      "date": "2026-12-22",
+      "dateLabel": "22 December 2026 (reported)",
+      "location": "Australia",
+      "organisation": "Synergy Wholesale",
+      "industry": "Technology",
+      "summary": "CyberSecurity Hunter reported a Synergy Wholesale partner notice describing unauthorised access to some shared hosting servers and searches of customer databases for sensitive information. The notice did not establish whether data was copied or how many people were affected.",
+      "recordType": "public",
+      "sourceLabel": "CyberSecurity Hunter; partner notice reposted on Whirlpool",
+      "sourceUrl": "https://cybersecurityhunter.com/synergy-wholesale-data-breach-december-2026/"
+    },
+    {
+      "id": "public-2026-12-nib-group",
+      "date": "2026-12-22",
+      "dateLabel": "22 December 2026 (reported)",
+      "location": "Australia",
+      "organisation": "nib Group / GU Health",
+      "industry": "Finance & Insurance",
+      "summary": "CyberSecurity Hunter reported nib's ASX disclosure of two unrelated, contained incidents: access to an internal document store with historical records for about 60,000 nib policyholders, and a separate provider ticketing-system incident involving fewer than 50 GU Health policyholders. This is separate from the nib Travel / World Nomads report.",
+      "recordType": "public",
+      "sourceLabel": "CyberSecurity Hunter; nib ASX announcement",
+      "sourceUrl": "https://cybersecurityhunter.com/nib-group-data-breach-december-2026/"
+    },
+    {
+      "id": "public-2026-12-praemium-powerwrap",
+      "date": "2026-12-24",
+      "dateLabel": "24 December 2026 (reported)",
+      "location": "Australia",
+      "organisation": "Praemium / Powerwrap",
+      "industry": "Finance & Insurance",
+      "summary": "Reuters reported that a cyber incident affected a secondary data environment of Praemium's Powerwrap wealth-management platform and may have exposed personal information. The scope of affected data was not established in the report excerpt reviewed.",
+      "recordType": "public",
+      "sourceLabel": "Reuters via MSN",
+      "sourceUrl": "https://www.msn.com/en-us/news/other/factbox-australian-companies-grapple-with-cyber-breaches-in-2026/ar-AA2kerGm"
+    },
+    {
+      "id": "public-2026-12-petbarn",
+      "date": "2026-12-23",
+      "dateLabel": "23 December 2026 (reported)",
+      "location": "Australia",
+      "organisation": "Petbarn",
+      "industry": "Retail & E-Commerce",
+      "summary": "Petbarn notified customers after unauthorised access to a customer database on 18–19 December. Contact and order information, dates of birth and partial payment or PayPal identifiers may have been accessed. The company said full card numbers, security codes and PayPal passwords were not stored in the affected database.",
+      "recordType": "public",
+      "sourceLabel": "7NEWS",
+      "sourceUrl": "https://7news.com.au/news/cyber-attack/australian-petbarn-customers-sent-warning-after-data-breach-involving-paypal-and-ip-addresses-c-23335441"
+    },
+    {
+      "id": "public-2026-12-wehi-donors",
+      "date": "2026-12-23",
+      "dateLabel": "23 December 2026 (reported)",
+      "location": "VIC, Australia",
+      "organisation": "Walter and Eliza Hall Institute",
+      "industry": "Healthcare & research",
+      "summary": "The institute notified volunteer blood donors that an unauthorised actor accessed and copied records including names, dates of birth and contact details. Medical conditions and medication records may also have been exposed.",
+      "recordType": "public",
+      "sourceLabel": "The Guardian",
+      "sourceUrl": "https://www.theguardian.com/australia-news/2026/dec/23/several-government-bodies-shut-down-online-services-over-christmas-break-amid-australias-cyber-attack-crisis"
+    },
+    {
+      "id": "public-2026-12-state-trustees",
+      "date": "2026-12-23",
+      "dateLabel": "23 December 2026 (reported)",
+      "location": "VIC, Australia",
+      "organisation": "State Trustees Victoria",
+      "industry": "Government & Public Sector",
+      "summary": "State Trustees notified clients that personal information had been accessed. It said limited bank details were affected in a very small number of cases; usernames, passwords, wills, powers of attorney and superannuation details were not accessed.",
+      "recordType": "public",
+      "sourceLabel": "The Guardian",
+      "sourceUrl": "https://www.theguardian.com/australia-news/2026/dec/23/several-government-bodies-shut-down-online-services-over-christmas-break-amid-australias-cyber-attack-crisis"
+    },
+    {
+      "id": "public-2026-12-qld-health-iag",
+      "date": "2026-12-23",
+      "dateLabel": "23 December 2026 (reported)",
+      "location": "QLD, Australia",
+      "organisation": "Queensland Health / IAG",
+      "industry": "Healthcare & Government",
+      "summary": "Queensland Health disclosed an incident involving infrastructure advisory service IAG on 12 December. The Brisbane Times reported that work email addresses and telephone numbers of 20 staff members were compromised. This was reported separately from the MAPLE incident.",
+      "recordType": "public",
+      "sourceLabel": "Brisbane Times",
+      "sourceUrl": "https://www.brisbanetimes.com.au/national/queensland/tens-of-thousands-of-staff-a-dozen-patients-caught-in-new-data-leaks-20261223-p61okm.html"
+    },
+    {
+      "id": "public-2026-12-qld-health-optml",
+      "date": "2026-12-23",
+      "dateLabel": "23 December 2026 (reported)",
+      "location": "QLD, Australia",
+      "organisation": "Queensland Health / OpTML",
+      "industry": "Healthcare & Government",
+      "summary": "Queensland Health disclosed an 18 December incident involving staff travel and management platform OpTML. The vendor had reported no evidence that patient records were obtained, but extraction of patient or staff information had not been definitively excluded. This was reported separately from the MAPLE incident.",
+      "recordType": "public",
+      "sourceLabel": "Brisbane Times",
+      "sourceUrl": "https://www.brisbanetimes.com.au/national/queensland/tens-of-thousands-of-staff-a-dozen-patients-caught-in-new-data-leaks-20261223-p61okm.html"
+    },
+    {
+      "id": "public-2026-12-qld-health-learning-online",
+      "date": "2026-12-23",
+      "dateLabel": "23 December 2026 (reported)",
+      "location": "QLD, Australia",
+      "organisation": "Queensland Health / Learning On-Line",
+      "industry": "Healthcare & Government",
+      "summary": "Queensland Health disclosed a 21 December breach involving its Learning On-Line platform. The Brisbane Times reported that the breach was limited to employee information. This was reported separately from the MAPLE incident.",
+      "recordType": "public",
+      "sourceLabel": "Brisbane Times",
+      "sourceUrl": "https://www.brisbanetimes.com.au/national/queensland/tens-of-thousands-of-staff-a-dozen-patients-caught-in-new-data-leaks-20261223-p61okm.html"
+    },
+    {
+      "id": "public-2026-12-qld-health-everlight",
+      "date": "2026-12-23",
+      "dateLabel": "23 December 2026 (reported)",
+      "location": "QLD, Australia",
+      "organisation": "Queensland Health / Everlight Radiology",
+      "industry": "Healthcare & Government",
+      "summary": "The Brisbane Times reported an Everlight Radiology incident involving the names, addresses, dates of birth and Medicare details of 15 patients across the Gold Coast and Sunshine Coast. This was reported separately from the MAPLE incident.",
+      "recordType": "public",
+      "sourceLabel": "Brisbane Times",
+      "sourceUrl": "https://www.brisbanetimes.com.au/national/queensland/tens-of-thousands-of-staff-a-dozen-patients-caught-in-new-data-leaks-20261223-p61okm.html"
+    },
+    {
+      "id": "public-2026-12-golf-australia-miclub",
+      "date": "2026-12-23",
+      "dateLabel": "23 December 2026 (reported)",
+      "location": "Australia",
+      "organisation": "Golf Australia / MiClub",
+      "industry": "Sports & Leisure",
+      "summary": "Golf Australia said information concerning 4,405 golfers across 38 clubs and facilities was accessed through MiClub's connection to GA CONNECT. Names, email addresses and dates of birth were among the data involved; it said passwords and financial information were not accessed. Connections to third-party club software were suspended. Any connection to earlier MiClub register reports is not established.",
+      "recordType": "public",
+      "sourceLabel": "Australasian Leisure Management",
+      "sourceUrl": "https://www.ausleisure.com.au/news/golf-australia-cyber-incident-affects-4405-golfers-across-38-clubs"
+    },
+    {
+      "id": "public-2026-12-qld-health-maple",
+      "date": "2026-12-22",
+      "dateLabel": "22 December 2026 (reported)",
+      "location": "QLD, Australia",
+      "organisation": "Queensland Health / MAPLE",
+      "industry": "Healthcare & Government",
+      "summary": "Queensland Health reported unauthorised access to its third-party MAPLE licensing and regulatory platform between 7 and 10 December. It notified 28,965 individuals and 6,841 businesses; names, contact details, dates of birth and licence details were accessed. It said there was no evidence of access to the Queensland Health network or patient or clinical records in this incident.",
+      "recordType": "public",
+      "sourceLabel": "The Guardian",
+      "sourceUrl": "https://www.theguardian.com/technology/2026/dec/22/australia-cyber-attacks-national-cabinet-protect-yourself-online-albanese-warns"
+    },
     {
       "id": "public-2026-12-ikea-yotpo",
       "date": "2026-12-22",
@@ -215,15 +383,15 @@
     },
     {
       "id": "ref-2026-12-jb-hi-fi",
-      "date": "2026-12",
-      "dateLabel": "1–14 December 2026 (reference period)",
+      "date": "2026-12-22",
+      "dateLabel": "22 December 2026 (reported)",
       "location": "Australia",
       "organisation": "JB Hi-Fi",
       "industry": "Retail & E-Commerce",
-      "summary": "Incident details and date have not been independently verified; no individual source citation is available.",
-      "recordType": "reference",
-      "sourceLabel": "Unverified reference",
-      "sourceUrl": ""
+      "summary": "JB Hi-Fi notified customers that some customer information held by its product-review provider Bazaarvoice was accessed between 15 and 22 October. This relates to the provider incident also reported by Officeworks, not a separately confirmed intrusion into JB Hi-Fi systems. An earlier December reference had no individual source and its relationship to this disclosure is uncertain.",
+      "recordType": "public",
+      "sourceLabel": "The Guardian",
+      "sourceUrl": "https://www.theguardian.com/technology/2026/dec/22/yotpo-cyber-attack-email-notice-online-shopping"
     },
     {
       "id": "ref-2026-12-maytronics",
