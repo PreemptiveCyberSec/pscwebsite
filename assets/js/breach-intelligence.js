@@ -40,11 +40,30 @@
         },
     };
     let records = [];
+    let recordIndex = new Map();
     let currentPage = 1;
     const timelinePageSize = 24;
     const timelineMonth = document.getElementById("timeline-month");
     const timelineMore = document.getElementById("timeline-more");
     let timelineLimit = timelinePageSize;
+    const network = {
+        year: document.getElementById("network-year"),
+        type: document.getElementById("network-type"),
+        industry: document.getElementById("network-industry"),
+        search: document.getElementById("network-search"),
+        svg: document.getElementById("incident-network"),
+        viewport: document.getElementById("network-viewport"),
+        count: document.getElementById("network-count"),
+        status: document.getElementById("network-status"),
+        details: document.getElementById("network-details"),
+    };
+    const providerGroups = [
+        { name: "Yotpo", recordIds: ["public-2026-12-yotpo-retailers", "public-2026-12-kmart-yotpo", "public-2026-12-ikea-yotpo"] },
+        { name: "Bazaarvoice", recordIds: ["public-2026-12-officeworks-bazaarvoice", "ref-2026-12-jb-hi-fi"] },
+        { name: "Simpology", recordIds: ["public-2026-12-amp-simpology"] },
+        { name: "MiClub", recordIds: ["public-2026-12-golf-australia-miclub"] },
+    ];
+    const networkState = { viewBox: null, baseViewBox: null, selection: null, drag: null };
 
     function recordMonth(record) {
         const month = Number(record.date.slice(5, 7));
@@ -57,6 +76,315 @@
 
     function monthLabel(month) {
         return month === null ? "Month not specified" : monthNames[month - 1];
+    }
+
+    function graphRecords() {
+        const query = network.search.value.trim().toLocaleLowerCase();
+        return records.filter(record =>
+            (network.year.value === "all" || record.date.slice(0, 4) === network.year.value)
+            && (network.type.value === "all" || record.recordType === network.type.value)
+            && (!network.industry.value || record.industry === network.industry.value)
+            && (!query || `${record.organisation} ${record.industry} ${record.location} ${record.summary}`
+                .toLocaleLowerCase().includes(query))
+        );
+    }
+
+    function networkSvgElement(name, attributes = {}, text) {
+        const element = document.createElementNS("http://www.w3.org/2000/svg", name);
+        for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, String(value));
+        if (text !== undefined) element.textContent = text;
+        return element;
+    }
+
+    function addNetworkText(parent, x, y, className, value, anchor = "middle") {
+        parent.append(networkSvgElement("text", { x, y, class: className, "text-anchor": anchor }, value));
+    }
+
+    function filteredProviderGroups(visibleRecords) {
+        const visibleIds = new Set(visibleRecords.map(record => record.id));
+        return providerGroups.map(group => ({
+            ...group,
+            records: group.recordIds.map(id => recordIndex.get(id))
+                .filter(record => record && visibleIds.has(record.id)),
+        })).filter(group => group.records.length);
+    }
+
+    function renderIncidentNetwork() {
+        const selectedYear = network.year.value;
+        const availableRecords = records.filter(record =>
+            (selectedYear === "all" || record.date.slice(0, 4) === selectedYear)
+            && (network.type.value === "all" || record.recordType === network.type.value)
+        );
+        const industries = [...new Set(availableRecords.map(record => record.industry))]
+            .sort((left, right) => left.localeCompare(right));
+        const previousIndustry = network.industry.value;
+        network.industry.replaceChildren(new Option("All industries", ""));
+        for (const industry of industries) network.industry.add(new Option(industry, industry));
+        if (industries.includes(previousIndustry)) network.industry.value = previousIndustry;
+
+        const visibleRecords = graphRecords();
+        const providers = filteredProviderGroups(visibleRecords);
+        network.viewport.scrollTo(0, 0);
+        const sectors = new Map();
+        for (const record of visibleRecords) {
+            if (!sectors.has(record.industry)) sectors.set(record.industry, []);
+            sectors.get(record.industry).push(record);
+        }
+        const sortedSectors = [...sectors].sort((left, right) =>
+            right[1].length - left[1].length || left[0].localeCompare(right[0]));
+        const columns = 5;
+        const rowHeight = 190;
+        const gridRows = Math.max(1, Math.ceil(sortedSectors.length / columns));
+        const gridHeight = gridRows * rowHeight + 60;
+        const providerRows = providers.length ? Math.ceil(providers.length / 4) : 0;
+        const width = 1480;
+        const height = gridHeight + providerRows * 155;
+        networkState.baseViewBox = [0, 0, width, height];
+        networkState.viewBox = [...networkState.baseViewBox];
+        network.svg.setAttribute("viewBox", networkState.viewBox.join(" "));
+
+        const drawing = networkSvgElement("g", { class: "ci-network-drawing" });
+        network.svg.replaceChildren(
+            networkSvgElement("title", { id: "network-svg-title" },
+                "Incident records grouped by industry with source-documented provider relationships"),
+            networkSvgElement("desc", { id: "network-svg-description" },
+                "Select a circle to inspect an incident record or an industry or provider node to highlight related records."),
+            drawing,
+        );
+        const positions = new Map();
+        const linkedProviderByRecord = new Map();
+        for (const group of providers) {
+            for (const record of group.records) linkedProviderByRecord.set(record.id, group.name);
+        }
+
+        function addEdge(fromX, fromY, toX, toY, recordId, provider = false) {
+            drawing.append(networkSvgElement("line", {
+                x1: fromX, y1: fromY, x2: toX, y2: toY,
+                class: `ci-network-edge${provider ? " is-provider-edge" : ""}`,
+                "data-record-id": recordId,
+                ...(provider ? { "data-provider": provider } : {}),
+            }));
+        }
+
+        for (const [index, [industry, industryRecords]] of sortedSectors.entries()) {
+            const column = index % columns;
+            const row = Math.floor(index / columns);
+            const hubX = 65 + column * 280;
+            const hubY = 115 + row * rowHeight;
+            const recordsCenterX = hubX + 110;
+            const sectorNode = networkSvgElement("g", {
+                class: "ci-network-node ci-network-sector",
+                "data-graph-node": "industry",
+                "data-industry": industry,
+                tabindex: "0",
+                role: "button",
+                "aria-label": `${industry}: ${industryRecords.length} incident record${industryRecords.length === 1 ? "" : "s"}. Select to highlight this industry.`,
+            });
+            sectorNode.append(networkSvgElement("circle", {
+                cx: hubX, cy: hubY, r: Math.min(29, 21 + Math.sqrt(industryRecords.length)),
+                class: "ci-network-node-shape",
+            }));
+            addNetworkText(sectorNode, hubX, hubY + 43, "ci-network-node-label", industry);
+            addNetworkText(sectorNode, hubX, hubY + 57, "ci-network-node-count",
+                `${industryRecords.length} record${industryRecords.length === 1 ? "" : "s"}`);
+            sectorNode.append(networkSvgElement("title", {}, `${industry}: ${industryRecords.length} records`));
+            drawing.append(sectorNode);
+
+            const angleStep = Math.PI * (3 - Math.sqrt(5));
+            industryRecords.forEach((record, itemIndex) => {
+                const angle = itemIndex * angleStep - Math.PI / 2;
+                const radius = 20 + 10 * Math.sqrt(itemIndex);
+                const x = recordsCenterX + Math.cos(angle) * radius;
+                const y = hubY + Math.sin(angle) * radius;
+                positions.set(record.id, { x, y });
+                addEdge(hubX, hubY, x, y, record.id);
+                const node = networkSvgElement("g", {
+                    class: "ci-network-node ci-network-record",
+                    "data-graph-node": "record",
+                    "data-record-id": record.id,
+                    "data-industry": industry,
+                    "data-record-type": record.recordType,
+                    tabindex: "0",
+                    role: "button",
+                    "aria-label": `${record.organisation}, ${record.dateLabel}, ${industry}. ${recordStatuses[record.recordType].label}. Select for details.`,
+                });
+                const circle = networkSvgElement("circle", {
+                    cx: x, cy: y, r: linkedProviderByRecord.has(record.id) ? 7 : 5,
+                    class: "ci-network-node-shape",
+                });
+                node.append(circle, networkSvgElement("title", {}, `${record.organisation} · ${record.dateLabel} · ${recordStatuses[record.recordType].label}`));
+                drawing.append(node);
+            });
+        }
+
+        const providerStartY = gridHeight + 65;
+        providers.forEach((group, index) => {
+            const x = 145 + (index % 4) * 315;
+            const y = providerStartY + Math.floor(index / 4) * 155;
+            for (const record of group.records) {
+                const position = positions.get(record.id);
+                if (position) addEdge(x, y, position.x, position.y, record.id, group.name);
+            }
+            const node = networkSvgElement("g", {
+                class: "ci-network-node ci-network-provider",
+                "data-graph-node": "provider",
+                "data-provider": group.name,
+                tabindex: "0",
+                role: "button",
+                "aria-label": `${group.name}: explicitly linked to ${group.records.length} record${group.records.length === 1 ? "" : "s"}. Select to highlight.`,
+            });
+            const size = 15;
+            node.append(networkSvgElement("polygon", {
+                points: `${x},${y - size} ${x + size},${y} ${x},${y + size} ${x - size},${y}`,
+                class: "ci-network-node-shape",
+            }));
+            addNetworkText(node, x + 23, y + 4, "ci-network-node-label", group.name, "start");
+            addNetworkText(node, x + 23, y + 19, "ci-network-node-count",
+                `${group.records.length} explicitly linked`, "start");
+            node.append(networkSvgElement("title", {}, `${group.name}: source-documented provider relationship`));
+            drawing.append(node);
+        });
+
+        network.count.textContent = `${visibleRecords.length.toLocaleString("en-AU")} records · ${sortedSectors.length} industries · ${providers.length} named providers`;
+        network.status.textContent = visibleRecords.length
+            ? `Showing ${visibleRecords.length.toLocaleString("en-AU")} record${visibleRecords.length === 1 ? "" : "s"}${selectedYear === "all" ? " across all years" : ` for ${selectedYear}`}. Filter by source type, industry or search.`
+            : "No records match these graph filters.";
+        if (!visibleRecords.length) {
+            drawing.append(networkSvgElement("text", {
+                x: width / 2, y: 80, class: "ci-network-node-label", "text-anchor": "middle",
+            }, "No records match these filters"));
+        }
+        networkState.selection = null;
+        showNetworkPrompt();
+    }
+
+    function showNetworkPrompt() {
+        network.details.replaceChildren();
+        const prompt = document.createElement("p");
+        prompt.textContent = "Select an incident circle, industry hub or provider diamond to explore its records and source links.";
+        network.details.append(prompt);
+    }
+
+    function updateNetworkHighlights() {
+        const selection = networkState.selection;
+        const linkedIds = new Set();
+        if (selection?.type === "provider") {
+            const group = providerGroups.find(item => item.name === selection.name);
+            group?.recordIds.forEach(id => linkedIds.add(id));
+        }
+        if (selection?.type === "record") {
+            linkedIds.add(selection.record.id);
+            for (const group of providerGroups) {
+                if (group.recordIds.includes(selection.record.id)) {
+                    group.recordIds.forEach(id => linkedIds.add(id));
+                }
+            }
+        }
+        for (const node of network.svg.querySelectorAll(".ci-network-node")) {
+            const type = node.dataset.graphNode;
+            const isHighlighted = !selection
+                || (selection.type === "industry" && type === "record" && node.dataset.industry === selection.name)
+                || (selection.type === "industry" && type === "industry" && node.dataset.industry === selection.name)
+                || (selection.type === "provider" && type === "record" && linkedIds.has(node.dataset.recordId))
+                || (selection.type === "provider" && type === "provider" && node.dataset.provider === selection.name)
+                || (selection.type === "record" && type === "record" && node.dataset.recordId === selection.record.id)
+                || (selection.type === "record" && type === "industry" && node.dataset.industry === selection.record.industry)
+                || (selection.type === "record" && type === "provider" && node.dataset.provider === providerGroups.find(group => group.recordIds.includes(selection.record.id))?.name);
+            node.dataset.muted = String(!isHighlighted);
+            node.classList.toggle("is-highlighted", Boolean(selection && isHighlighted));
+            node.classList.toggle("is-selected",
+                (selection?.type === "record" && type === "record" && node.dataset.recordId === selection.record.id)
+                || (selection?.type === "industry" && type === "industry" && node.dataset.industry === selection.name)
+                || (selection?.type === "provider" && type === "provider" && node.dataset.provider === selection.name));
+        }
+        for (const edge of network.svg.querySelectorAll(".ci-network-edge")) {
+            const isHighlighted = !selection
+                || (selection.type === "industry" && recordByIndustry(edge.dataset.recordId, selection.name))
+                || (selection.type === "provider" && linkedIds.has(edge.dataset.recordId))
+                || (selection.type === "record" && (edge.dataset.recordId === selection.record.id
+                    || (edge.dataset.provider && providerGroups.some(group =>
+                        group.name === edge.dataset.provider && group.recordIds.includes(selection.record.id)))));
+            edge.dataset.muted = String(!isHighlighted);
+        }
+    }
+
+    function recordByIndustry(recordId, industry) {
+        return recordIndex.get(recordId)?.industry === industry;
+    }
+
+    function showNetworkSelection(selection) {
+        networkState.selection = selection;
+        updateNetworkHighlights();
+        network.details.replaceChildren();
+        const content = document.createElement("div");
+        const title = document.createElement("h4");
+        const description = document.createElement("p");
+        content.append(title, description);
+        network.details.append(content);
+
+        if (selection.type === "record") {
+            const { record } = selection;
+            title.textContent = `${record.organisation} · ${record.dateLabel}`;
+            description.textContent = `${record.industry} · ${record.location} · ${recordStatuses[record.recordType].label}. ${record.summary}`;
+            const sourceUrl = record.sourceUrl ? safeSourceUrl(record.sourceUrl) : null;
+            if (sourceUrl) {
+                const source = document.createElement("a");
+                source.href = sourceUrl.href;
+                source.target = "_blank";
+                source.rel = "noopener noreferrer";
+                source.textContent = `Source: ${record.sourceLabel || sourceUrl.hostname}`;
+                content.append(source);
+            } else {
+                const source = document.createElement("p");
+                source.textContent = record.sourceLabel || "No source citation supplied.";
+                content.append(source);
+            }
+            const explore = document.createElement("button");
+            explore.type = "button";
+            explore.textContent = "Explore this month in timeline";
+            explore.addEventListener("click", () => {
+                elements.year.value = record.date.slice(0, 4);
+                timelineMonth.value = String(recordMonth(record) ?? "unknown");
+                refresh();
+                document.getElementById("australia-timeline-heading").scrollIntoView({ block: "start" });
+            });
+            network.details.append(explore);
+            return;
+        }
+
+        const visibleRecords = graphRecords();
+        const related = selection.type === "industry"
+            ? visibleRecords.filter(record => record.industry === selection.name)
+            : visibleRecords.filter(record => providerGroups.some(group =>
+                group.name === selection.name && group.recordIds.includes(record.id)));
+        title.textContent = selection.type === "industry" ? selection.name : `${selection.name} · named provider`;
+        description.textContent = selection.type === "industry"
+            ? `${related.length} records use this supplied industry label. The grouping is a category, not evidence that the organisations are connected.`
+            : `Sources explicitly name this provider in ${related.length} matching record${related.length === 1 ? "" : "s"}. These links do not establish a shared attacker or cause.`;
+        const list = document.createElement("ul");
+        for (const record of related) {
+            const item = document.createElement("li");
+            item.textContent = `${record.organisation} · ${record.dateLabel}`;
+            list.append(item);
+        }
+        content.append(list);
+    }
+
+    function setNetworkZoom(factor) {
+        if (!networkState.viewBox) return;
+        const [x, y, width, height] = networkState.viewBox;
+        const nextWidth = Math.max(networkState.baseViewBox[2] * 0.25,
+            Math.min(networkState.baseViewBox[2] * 2, width / factor));
+        const nextHeight = Math.max(networkState.baseViewBox[3] * 0.25,
+            Math.min(networkState.baseViewBox[3] * 2, height / factor));
+        networkState.viewBox = [x + (width - nextWidth) / 2, y + (height - nextHeight) / 2, nextWidth, nextHeight];
+        network.svg.setAttribute("viewBox", networkState.viewBox.join(" "));
+    }
+
+    function resetNetworkView() {
+        if (!networkState.baseViewBox) return;
+        networkState.viewBox = [...networkState.baseViewBox];
+        network.svg.setAttribute("viewBox", networkState.viewBox.join(" "));
     }
 
     function renderAustraliaHeatmap(firstYear, lastYear, asOf) {
@@ -535,6 +863,7 @@
             }
         }
         records = dataset.records;
+        recordIndex = new Map(records.map(record => [record.id, record]));
         const recordYears = records.map((record) => Number(record.date.slice(0, 4)));
         const firstYear = Math.min(dataset.coverageStart, ...recordYears);
         const lastYear = Math.max(dataset.coverageEnd, ...recordYears);
@@ -544,6 +873,11 @@
             elements.year.add(new Option(`${year}${String(year) === datasetYear ? " · YTD" : ""}`, String(year)));
         }
         elements.year.value = String(lastYear);
+        network.year.replaceChildren(new Option("All years", "all"));
+        for (const year of [...new Set(recordYears)].sort((left, right) => right - left)) {
+            network.year.add(new Option(`${year}${String(year) === datasetYear ? " · YTD" : ""}`, String(year)));
+        }
+        network.year.value = String(lastYear);
         setText(elements.coverage, `Historical view: ${firstYear}–${lastYear}`);
         elements.month.replaceChildren(new Option("All months", ""));
         monthNames.forEach((name, index) => elements.month.add(new Option(name, String(index + 1))));
@@ -557,9 +891,72 @@
         const registerReports = records.filter((record) => record.recordType === "reported").length;
         setText(elements.status, `${records.length} records loaded · ${actorClaims} actor-claim records · ${registerReports} unverified register reports.`);
         renderOverview();
+        renderIncidentNetwork();
         renderAustraliaHeatmap(firstYear, lastYear, dataset.asOf);
         refresh();
     }
+
+    for (const control of [network.year, network.type, network.industry]) {
+        control.addEventListener("change", renderIncidentNetwork);
+    }
+    network.search.addEventListener("input", renderIncidentNetwork);
+    document.getElementById("network-zoom-in").addEventListener("click", () => setNetworkZoom(1.25));
+    document.getElementById("network-zoom-out").addEventListener("click", () => setNetworkZoom(0.8));
+    document.getElementById("network-reset").addEventListener("click", resetNetworkView);
+    network.svg.addEventListener("click", event => {
+        const node = event.target.closest("[data-graph-node]");
+        if (!node) return;
+        if (node.dataset.graphNode === "record") {
+            const record = recordIndex.get(node.dataset.recordId);
+            if (record) showNetworkSelection({ type: "record", record });
+        } else if (node.dataset.graphNode === "industry") {
+            showNetworkSelection({ type: "industry", name: node.dataset.industry });
+        } else if (node.dataset.graphNode === "provider") {
+            showNetworkSelection({ type: "provider", name: node.dataset.provider });
+        }
+    });
+    network.svg.addEventListener("keydown", event => {
+        if ((event.key === "Enter" || event.key === " ") && event.target.closest("[data-graph-node]")) {
+            event.preventDefault();
+            event.target.closest("[data-graph-node]").dispatchEvent(new MouseEvent("click", { bubbles: true }));
+        }
+    });
+    network.svg.addEventListener("pointerdown", event => {
+        if (event.button !== 0 || event.target.closest("[data-graph-node]") || !networkState.viewBox) return;
+        const rect = network.svg.getBoundingClientRect();
+        networkState.drag = {
+            pointerId: event.pointerId,
+            clientX: event.clientX,
+            clientY: event.clientY,
+            rectWidth: rect.width,
+            rectHeight: rect.height,
+            viewBox: [...networkState.viewBox],
+        };
+        network.viewport.classList.add("is-panning");
+        network.svg.setPointerCapture(event.pointerId);
+    });
+    network.svg.addEventListener("pointermove", event => {
+        const drag = networkState.drag;
+        if (!drag || drag.pointerId !== event.pointerId) return;
+        const [x, y, width, height] = drag.viewBox;
+        const dx = (event.clientX - drag.clientX) / drag.rectWidth * width;
+        const dy = (event.clientY - drag.clientY) / drag.rectHeight * height;
+        networkState.viewBox = [x - dx, y - dy, width, height];
+        network.svg.setAttribute("viewBox", networkState.viewBox.join(" "));
+    });
+    function finishNetworkPan(event) {
+        if (!networkState.drag || networkState.drag.pointerId !== event.pointerId) return;
+        networkState.drag = null;
+        network.viewport.classList.remove("is-panning");
+        if (network.svg.hasPointerCapture(event.pointerId)) network.svg.releasePointerCapture(event.pointerId);
+    }
+    network.svg.addEventListener("pointerup", finishNetworkPan);
+    network.svg.addEventListener("pointercancel", finishNetworkPan);
+    network.svg.addEventListener("wheel", event => {
+        if (!event.ctrlKey) return;
+        event.preventDefault();
+        setNetworkZoom(event.deltaY < 0 ? 1.12 : 0.89);
+    }, { passive: false });
 
     elements.year.addEventListener("change", refresh);
     elements.scope.addEventListener("change", refresh);
