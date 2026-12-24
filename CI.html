@@ -30,7 +30,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/animations.css">
-    <link rel="stylesheet" href="assets/css/breach-intelligence.css?v=20261214-1040">
+    <link rel="stylesheet" href="assets/css/breach-intelligence.css?v=20261224-network">
     <script type="application/ld+json" data-psc-structured-data>
     {
         "@context": "https://schema.org",
@@ -162,6 +162,56 @@
                     <span class="ci-panel-unit">2000–2026 · 2026 YTD</span>
                 </div>
                 <p class="ci-chart-caption">Uses the full register, matching the collection pulse and bar graphs. International and unstated-location records are retained and labelled as supplied; inclusion does not confirm Australian impact or headquarters. Source-status labels remain unchanged.</p>
+                <section class="ci-network" aria-labelledby="network-heading">
+                    <div class="ci-panel-heading">
+                        <div><span class="ci-overline">Interactive map // Explore connections</span><h3 id="network-heading">Incident relationship graph</h3></div>
+                        <span class="ci-panel-unit" id="network-count">Loading graph</span>
+                    </div>
+                    <p class="ci-chart-caption">Each circle is a retained incident record. Solid lines connect it to its supplied industry hub; this is only a category grouping. Dashed lines connect records only to service providers explicitly named by sources. Neither link implies a shared attacker or cause. Select a node for details; drag the canvas to pan and use the controls to zoom.</p>
+                    <div class="ci-network-controls" aria-label="Graph filters and controls">
+                        <label class="ci-filter-field" for="network-year">Year
+                            <select id="network-year"><option value="2026">2026 · YTD</option></select>
+                        </label>
+                        <label class="ci-filter-field" for="network-type">Record type
+                            <select id="network-type">
+                                <option value="all">All record types</option>
+                                <option value="public" selected>Public disclosures</option>
+                                <option value="actor-claimed">Actor claims (unverified)</option>
+                                <option value="reported">Register reports (unverified)</option>
+                                <option value="reference">Reference only</option>
+                            </select>
+                        </label>
+                        <label class="ci-filter-field" for="network-industry">Industry
+                            <select id="network-industry"><option value="">All industries</option></select>
+                        </label>
+                        <label class="ci-filter-field ci-network-search" for="network-search">Find an organisation
+                            <input id="network-search" type="search" placeholder="Search name or details" autocomplete="off">
+                        </label>
+                        <div class="ci-network-zoom" aria-label="Graph zoom controls">
+                            <button id="network-zoom-in" type="button" aria-label="Zoom in">+</button>
+                            <button id="network-zoom-out" type="button" aria-label="Zoom out">−</button>
+                            <button id="network-reset" type="button">Reset view</button>
+                        </div>
+                    </div>
+                    <ul class="ci-network-legend" aria-label="Graph legend">
+                        <li><span class="is-public" aria-hidden="true"></span>Public disclosure</li>
+                        <li><span class="is-claim" aria-hidden="true"></span>Unverified claim</li>
+                        <li><span class="is-reported" aria-hidden="true"></span>Register report</li>
+                        <li><span class="is-reference" aria-hidden="true"></span>Reference only</li>
+                        <li><span class="is-industry" aria-hidden="true"></span>Industry hub</li>
+                        <li><span class="is-provider" aria-hidden="true"></span>Named provider</li>
+                    </ul>
+                    <p class="ci-network-status" id="network-status" role="status" aria-live="polite"></p>
+                    <div class="ci-network-viewport" id="network-viewport" tabindex="0" role="region" aria-label="Interactive incident relationship graph">
+                        <svg id="incident-network" xmlns="http://www.w3.org/2000/svg" role="group" aria-labelledby="network-svg-title network-svg-description">
+                            <title id="network-svg-title">Incident records grouped by industry with source-documented provider relationships</title>
+                            <desc id="network-svg-description">Select a circle to inspect an incident record or a labeled industry or provider node to highlight connected records.</desc>
+                        </svg>
+                    </div>
+                    <div id="network-details" class="ci-network-details" aria-live="polite">
+                        <p>Select a graph node to explore its records and source links.</p>
+                    </div>
+                </section>
                 <h3>Year × month activity</h3>
                 <p class="ci-chart-caption">All years and record types. Select a cell to explore its timeline. Numbers are retained records, not unique or confirmed breaches. Colour uses a square-root scale to reveal quieter years; zero means no records in this collection.</p>
                 <div class="ci-heatmap-scroll" tabindex="0" role="region" aria-label="Scrollable collection year and month record counts">
@@ -299,6 +349,6 @@
         </div>
     </footer>
     <script src="assets/js/main.js"></script>
-    <script src="assets/js/breach-intelligence.js?v=20261214-1119-full-register" defer></script>
+    <script src="assets/js/breach-intelligence.js?v=20261224-network" defer></script>
 </body>
 </html>
