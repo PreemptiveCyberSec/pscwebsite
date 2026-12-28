@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-24",
+  "asOf": "2026-12-28",
   "coverageStart": 2000,
   "coverageEnd": 2026,
   "actorClaimSummary": {
@@ -33,6 +33,30 @@
     }
   },
   "records": [
+    {
+      "id": "public-2026-12-electrolux",
+      "date": "2026-12-25",
+      "dateLabel": "25 December 2026 (reported)",
+      "location": "Australia",
+      "organisation": "Electrolux Group Australia",
+      "industry": "Retail & E-Commerce",
+      "summary": "Electrolux Group said malicious card-skimming code affected five Australian online stores: Electrolux, Westinghouse, AEG, Beefeater BBQ and Unilux. On 27 December it said approximately 18,000 consumers may have been affected, and that names, contact details and credit card details may have been collected between 1 September and 25 December. The company said access was gained via a third-party supplier and its investigation was ongoing.",
+      "recordType": "public",
+      "sourceLabel": "ABC News, 25 and 27 December",
+      "sourceUrl": "https://www.abc.net.au/news/2026-12-27/electrolux-malicious-code-18000-customers/107538966"
+    },
+    {
+      "id": "public-2026-12-supre",
+      "date": "2026-12-24",
+      "dateLabel": "24 December 2026 (reported)",
+      "location": "Australia",
+      "organisation": "Supré",
+      "industry": "Retail & E-Commerce",
+      "summary": "ABC News reported a card-skimming attack on Supré's online checkout from 10 November to 24 December. Supré said more than 32,000 customers may have had card details stolen. The ABC reported that malicious code was introduced via website monitoring tool SkyGlue; Supré said it switched the tool off and notified customers it believed potentially affected.",
+      "recordType": "public",
+      "sourceLabel": "ABC News",
+      "sourceUrl": "https://www.abc.net.au/news/2026-12-24/supre-card-details-skimming-attack/107535746"
+    },
     {
       "id": "public-2026-12-melbourne-dental-clinic",
       "date": "2026-12-24",
@@ -18232,10 +18256,10 @@
       "location": "Australia (national)",
       "organisation": "Bunnings",
       "industry": "Retail & E-Commerce",
-      "summary": "Publicly reported data breach involving Bunnings, per sbs.com.au. Incident type: Data breach; source-rated severity: High.",
+      "summary": "Bunnings initially reported that information for about 70,000 customers and suppliers had been accessed. On 27 December, ABC News reported that Bunnings had warned all online customers their information may have been accessed, because it could not confirm whether others were affected. Bunnings said it had found no evidence that passwords, dates of birth or credit card details were accessed. The final scope remained unknown.",
       "recordType": "public",
-      "sourceLabel": "sbs.com.au",
-      "sourceUrl": "https://www.sbs.com.au/news/article/bunnings-hit-by-cyber-attack-with-70-000-customer-and-supplier-details-accessed/5fs3sa7bq"
+      "sourceLabel": "SBS; ABC News, 27 December update",
+      "sourceUrl": "https://www.abc.net.au/news/2026-12-27/bunnings-data-breach-could-be-larger-than-first-thought-emails/107538944"
     },
     {
       "id": "sourced-2026-12-4df4629dec68947e8aa1",
