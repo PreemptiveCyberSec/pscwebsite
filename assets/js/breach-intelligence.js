@@ -62,6 +62,7 @@
         { name: "Bazaarvoice", recordIds: ["public-2026-12-officeworks-bazaarvoice", "ref-2026-12-jb-hi-fi"] },
         { name: "Simpology", recordIds: ["public-2026-12-amp-simpology"] },
         { name: "MiClub", recordIds: ["public-2026-12-golf-australia-miclub"] },
+        { name: "SkyGlue", recordIds: ["public-2026-12-supre"] },
     ];
     const networkState = { viewBox: null, baseViewBox: null, selection: null, drag: null };
 
