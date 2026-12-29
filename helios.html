@@ -31,6 +31,8 @@
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/animations.css">
     <link rel="stylesheet" href="assets/css/helios.css?v=20261222">
+    <link rel="stylesheet" href="assets/css/pcs-model3d.css?v=20261228">
+    <link rel="stylesheet" href="assets/css/boundarywave.css?v=20261228">
     <script type="application/ld+json" data-psc-structured-data>
     {
         "@context": "https://schema.org",
@@ -43,6 +45,8 @@
                 "description": "A MITRE ATT&CK-style threat framework for orbital, lunar, Martian and deep-space data centres, with 78 techniques, 14 tactics, 15 countermeasures and four worked attack chains.",
                 "inLanguage": "en",
                 "datePublished": "2026-12-07",
+                "dateModified": "2026-12-28",
+                "version": "1.1",
                 "author": {
                     "@type": "Person",
                     "@id": "https://preemptivecybersec.com/pages/authors/viral-maniar.html#person",
@@ -87,6 +91,7 @@
                         <ul class="nav-dropdown-menu">
                             <li><a href="pages/resources.html#blog">Blog</a></li>
                             <li><a href="pages/resources.html#tools">Tools</a></li>
+                            <li><a href="pages/resources.html#frameworks">Frameworks</a></li>
                             <li><a href="pages/resources.html#talks">Talks &amp; Presentations</a></li>
                             <li><a href="easm.html">EASM</a></li>
                             <li><a href="ai-harness-watch.html">AI Harness Watch</a></li>
@@ -119,6 +124,7 @@
                     </div>
                     <div class="hx-actions">
                         <a class="hx-btn primary" href="#matrix">Explore the matrix</a>
+                        <a class="hx-btn" href="#model">Inspect the 3D model</a>
                         <a class="hx-btn" href="#readiness">Self-assess coverage</a>
                         <button class="hx-btn" type="button" id="hxHeroDownload">Download dataset (JSON)</button>
                     </div>
@@ -132,7 +138,7 @@
                     <div class="hx-stat"><strong>7</strong><span>Lifecycle phases</span></div>
                     <div class="hx-stat"><strong>5</strong><span>Environments</span></div>
                     <div class="hx-stat"><strong id="hxStatChains">4</strong><span>Attack chains</span></div>
-                    <div class="hx-version">HELIOS v1.0 · Published 7 December 2026 · By <a href="pages/authors/viral-maniar.html">Viral Maniar</a>, PCS</div>
+                    <div class="hx-version">HELIOS v1.1 · Published 7 December 2026 · Updated 28 December 2026 · By <a href="pages/authors/viral-maniar.html">Viral Maniar</a>, PCS</div>
                 </div>
             </header>
 
@@ -147,6 +153,15 @@
                     <article class="hx-panel"><span class="hx-num">06 · Open data</span><h3>Export the full framework</h3><p>Download all techniques, tactics, crosswalks, countermeasures and chains as JSON or CSV for your own tooling. Legacy IDs are preserved for traceability.</p></article>
                 </div>
             </section>
+
+            <!-- PCS:MODEL:START -->
+<section class="hx-section m3d" id="model" data-model3d="helios" aria-labelledby="model-heading">
+        <div class="hx-head"><div><span class="hx-kicker">Interactive 3D // HELIOS</span><h2 id="model-heading">Lunar data-centre reference scene</h2><p>Orbit the model, expose hidden parts and see which techniques apply. Worn edges, corrosion, dust and pitting are procedural and depend on where each part would live.</p></div></div>
+        <div class="m3d-layout"><div class="m3d-stage" data-m3d-stage><noscript><p class="hx-note">The 3D model needs JavaScript. The part list below has the same information.</p></noscript></div>
+        <ol class="m3d-parts" aria-label="Model parts"><li><details data-part="PWR" open><summary><span>01</span>Power</summary><p>Tilted solar array, battery vault and distribution. Long lunar nights make stored energy a safety-relevant asset, not just a utility.</p><p><a href="?comp=PWR#matrix" data-comp-set="PWR">Show PWR techniques in the matrix</a></p></details></li><li><details data-part="THM" open><summary><span>02</span>Thermal</summary><p>Radiator panels and coolant loop. With no air to carry heat away, loss of radiator pointing or flow becomes loss of compute.</p><p><a href="?comp=THM#matrix" data-comp-set="THM">Show THM techniques in the matrix</a></p></details></li><li><details data-part="CMP" open><summary><span>03</span>Compute &amp; storage</summary><p>Racked compute, storage and management controllers inside the shielded vault. The payload stays separate from flight-critical control.</p><p><a href="?comp=CMP#matrix" data-comp-set="CMP">Show CMP techniques in the matrix</a></p></details></li><li><details data-part="PHY" open><summary><span>04</span>Structure &amp; shielding</summary><p>Pressure shell and regolith berm. Shielding buys radiation and micrometeoroid margin; it also makes hands-on repair harder.</p><p><a href="?comp=PHY#matrix" data-comp-set="PHY">Show PHY techniques in the matrix</a></p></details></li><li><details data-part="NET" open><summary><span>05</span>Comms &amp; networking</summary><p>Optical and RF relay terminals. Links are intermittent, delayed and observable, so authentication cannot depend on a live round trip.</p><p><a href="?comp=NET#matrix" data-comp-set="NET">Show NET techniques in the matrix</a></p></details></li><li><details data-part="TTC" open><summary><span>06</span>TT&amp;C &amp; flight software</summary><p>Command and telemetry mast with its own control unit. Commanding must survive a fully compromised compute payload.</p><p><a href="?comp=TTC#matrix" data-comp-set="TTC">Show TTC techniques in the matrix</a></p></details></li><li><details data-part="TIME" open><summary><span>07</span>Time &amp; navigation</summary><p>Local clock, ranging beacon and navigation reference. Logs, key lifetimes and contact plans all depend on trustworthy time.</p><p><a href="?comp=TIME#matrix" data-comp-set="TIME">Show TIME techniques in the matrix</a></p></details></li><li><details data-part="HAB" open><summary><span>08</span>Habitat &amp; life support</summary><p>Crewed module, airlock and life-support connections. Any shared service with the data centre needs a safety-led boundary.</p><p><a href="?comp=HAB#matrix" data-comp-set="HAB">Show HAB techniques in the matrix</a></p></details></li><li><details data-part="ROB" open><summary><span>09</span>Robotics &amp; autonomy</summary><p>Servicing rover and manipulator. The only hands on site are machines, so their command authority deserves the same care as the facility&#39;s.</p><p><a href="?comp=ROB#matrix" data-comp-set="ROB">Show ROB techniques in the matrix</a></p></details></li><li><details data-part="GND" open><summary><span>10</span>Ground segment</summary><p>Earth-side ground terminal and operations rack, placed here for reference. It ages in air, so it rusts; the lunar hardware does not.</p><p><a href="?comp=GND#matrix" data-comp-set="GND">Show GND techniques in the matrix</a></p></details></li></ol></div>
+        <p class="hx-note m3d-note">One of the five HELIOS environments, drawn as a lunar surface site. The Earth ground terminal is placed beside it for reference only. This is a conceptual visualisation, not engineering CAD: it has no dimensions, tolerances or CAD export, and must not be used for safety or design decisions.</p>
+    </section>
+<!-- PCS:MODEL:END -->
 
             <section class="hx-section" aria-labelledby="how-to-read">
                 <div class="hx-head"><div><span class="hx-kicker">Start here</span><h2 id="how-to-read">How to read HELIOS</h2></div></div>
@@ -255,7 +270,7 @@
             </section>
 
             <section class="hx-section" aria-labelledby="crosswalk-heading">
-                <div class="hx-head"><div><span class="hx-kicker">Interoperability</span><h2 id="crosswalk-heading">Tactic crosswalk</h2><p>Closest-equivalent mappings by PCS to help route HELIOS findings into existing programmes. They are not endorsed by MITRE or The Aerospace Corporation, and technique-level equivalence should be verified case by case.</p></div></div>
+                <div class="hx-head"><div><span class="hx-kicker">Interoperability</span><h2 id="crosswalk-heading">Tactic crosswalk</h2><p>Closest-equivalent mappings by PCS to help route HELIOS findings into existing programmes. They are not endorsed by MITRE or The Aerospace Corporation, and technique-level equivalence should be verified case by case. Checked against ATT&amp;CK v20.2 and SPARTA v4.0.1. HELIOS keeps its own “Defense Evasion” tactic; ATT&amp;CK v20 now splits that ground between Stealth and Defense Impairment.</p></div></div>
                 <div class="hx-table-wrap" tabindex="0" role="region" aria-label="Tactic crosswalk table">
                     <table class="hx-table"><thead><tr><th scope="col">HELIOS</th><th scope="col">Tactic and purpose</th><th scope="col">MITRE ATT&amp;CK Enterprise</th><th scope="col">Aerospace SPARTA</th><th scope="col">Techniques</th></tr></thead><tbody id="hxCrosswalk"></tbody></table>
                 </div>
@@ -281,9 +296,16 @@
             <section class="hx-section" aria-labelledby="cite-heading">
                 <div class="hx-head"><div><span class="hx-kicker">Use and cite</span><h2 id="cite-heading">Bring HELIOS into your programme</h2><p>Use HELIOS in threat models, supplier questionnaires and tabletop exercises. When you reference it, cite the version so mappings remain traceable.</p></div></div>
                 <div class="hx-cite">
-                    <pre id="hxCiteText">Maniar, V. (2026). HELIOS: High-orbit, Extraterrestrial &amp; Lunar Infrastructure Offensive Security matrix (v1.0). Preemptive Cyber Security. https://preemptivecybersec.com/helios.html</pre>
+                    <pre id="hxCiteText">Maniar, V. (2026). HELIOS: High-orbit, Extraterrestrial &amp; Lunar Infrastructure Offensive Security matrix (v1.1). Preemptive Cyber Security. https://preemptivecybersec.com/helios.html</pre>
                     <div class="hx-actions"><button class="hx-btn" type="button" id="hxCopyCite">Copy citation</button><a class="hx-btn primary" href="pages/contact.html">Request a HELIOS assessment</a></div>
                 </div>
+            </section>
+
+            <section class="hx-section" id="sources" aria-labelledby="sources-heading">
+                <div class="hx-head"><div><span class="hx-kicker">Sources &amp; standards</span><h2 id="sources-heading">Check HELIOS against current guidance</h2><p>References for design reviews and crosswalk checks. They inform HELIOS but do not endorse it, and HELIOS does not claim compliance with them.</p></div></div>
+                <!-- PCS:SOURCES:START -->
+<div class="hx-table-wrap" tabindex="0" role="region" aria-label="Sources and standards"><table class="hx-table bw-source-table"><thead><tr><th scope="col">Source</th><th scope="col">Publisher and date</th><th scope="col">Status</th><th scope="col">How PCS uses it</th></tr></thead><tbody><tr><td><a href="https://attack.mitre.org/tactics/enterprise/" target="_blank" rel="noopener noreferrer">ATT&amp;CK Enterprise tactics ↗</a></td><td>MITRE · v20.2, Dec 2026</td><td><span class="hx-tag">Current</span></td><td>Crosswalk target. v20 renamed TA0005 to Stealth and added TA0112 Defense Impairment.</td></tr><tr><td><a href="https://sparta.aerospace.org/" target="_blank" rel="noopener noreferrer">SPARTA matrix ↗</a></td><td>The Aerospace Corporation · v4.0.1, Aug 2026</td><td><span class="hx-tag">Current</span></td><td>Crosswalk target for spacecraft tactics.</td></tr><tr><td><a href="https://standards.nasa.gov/standard/NASA/NASA-STD-1006" target="_blank" rel="noopener noreferrer">NASA-STD-1006 Rev. A: Space System Protection Standard ↗</a></td><td>NASA · 15 Jul 2022</td><td><span class="hx-tag">Active</span></td><td>Command, positioning and interference protection expectations for NASA missions.</td></tr><tr><td><a href="https://www.nasa.gov/smallsat-institute/sst-soa/ground-data-systems-and-mission-operations/" target="_blank" rel="noopener noreferrer">Small Spacecraft State of the Art: Ground Data Systems ↗</a></td><td>NASA · 11 May 2026</td><td><span class="hx-tag">Current</span></td><td>Ground architecture and mission-operations context, including a cyber security section.</td></tr><tr><td><a href="https://csrc.nist.gov/pubs/ir/8401/final" target="_blank" rel="noopener noreferrer">IR 8401: Satellite Ground Segment profile ↗</a></td><td>NIST · Dec 2022</td><td><span class="hx-tag">Final</span></td><td>Ground command and control. Uses an earlier CSF version, so category names differ from CSF 2.0.</td></tr><tr><td><a href="https://csrc.nist.gov/pubs/ir/8270/final" target="_blank" rel="noopener noreferrer">IR 8270: Introduction to Cybersecurity for Commercial Satellite Operations ↗</a></td><td>NIST · July 2023</td><td><span class="hx-tag">Final</span></td><td>Risk-management starting point for commercial operators.</td></tr><tr><td><a href="https://csrc.nist.gov/pubs/ir/8441/final" target="_blank" rel="noopener noreferrer">IR 8441: Hybrid Satellite Networks profile ↗</a></td><td>NIST · Sept 2023</td><td><span class="hx-tag">Final</span></td><td>Shared ownership and hosted payloads. Uses CSF 1.1.</td></tr><tr><td><a href="https://www.enisa.europa.eu/publications/enisa-space-threat-landscape-2025" target="_blank" rel="noopener noreferrer">Space Threat Landscape 2025 ↗</a></td><td>ENISA · 26 Mar 2025</td><td><span class="hx-tag">Current</span></td><td>Commercial-satellite threat and lifecycle context.</td></tr><tr><td><a href="https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-076a" target="_blank" rel="noopener noreferrer">AA22-076A: Strengthening Cybersecurity of SATCOM Network Providers and Customers ↗</a></td><td>CISA and FBI · rev. 10 May 2022</td><td><span class="hx-tag">Current guidance</span></td><td>Provider and customer link dependencies.</td></tr><tr><td><a href="https://ccsds.org/Pubs/355x0b2.pdf" target="_blank" rel="noopener noreferrer">CCSDS 355.0-B-2: Space Data Link Security Protocol ↗</a></td><td>CCSDS</td><td><span class="hx-tag bw-caution">Not text-verified</span></td><td>Named as a candidate link-security standard. Select and profile it with mission communications engineers.</td></tr><tr><td><a href="https://www.rfc-editor.org/rfc/rfc9172.html" target="_blank" rel="noopener noreferrer">RFC 9172: Bundle Protocol Security ↗</a></td><td>IETF · Jan 2022</td><td><span class="hx-tag">Final</span></td><td>Integrity and confidentiality for delay-tolerant bundles.</td></tr><tr><td><a href="https://csrc.nist.gov/pubs/sp/800/82/r3/final" target="_blank" rel="noopener noreferrer">SP 800-82 Rev. 3: Guide to Operational Technology Security ↗</a></td><td>NIST · Sept 2023</td><td><span class="hx-tag">Final</span></td><td>Baseline for architecture, safety interaction and OT control selection.</td></tr><tr><td><a href="https://csrc.nist.gov/pubs/sp/800/82/r4/ipd" target="_blank" rel="noopener noreferrer">SP 800-82 Rev. 4, initial public draft ↗</a></td><td>NIST · 21 Sept 2026</td><td><span class="hx-tag bw-caution">Draft</span></td><td>Watch item only. The comment period closed 30 Nov 2026; Rev. 3 remains the final edition cited here.</td></tr><tr><td><a href="https://csrc.nist.gov/pubs/sp/800/160/v2/r1/final" target="_blank" rel="noopener noreferrer">SP 800-160 Vol. 2 Rev. 1: Developing Cyber-Resilient Systems ↗</a></td><td>NIST · Dec 2021</td><td><span class="hx-tag">Final</span></td><td>Engineering techniques for operating through and recovering from compromise.</td></tr><tr><td><a href="https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final" target="_blank" rel="noopener noreferrer">Cybersecurity Framework 2.0 ↗</a></td><td>NIST · Feb 2024</td><td><span class="hx-tag">Final</span></td><td>Six functions for organising security outcomes. Where a PCS page assigns one, that is PCS judgement.</td></tr><tr><td><a href="https://csrc.nist.gov/pubs/fips/203/final" target="_blank" rel="noopener noreferrer">FIPS 203: ML-KEM ↗</a></td><td>NIST · 13 Aug 2024</td><td><span class="hx-tag">Final</span></td><td>Post-quantum key establishment. Check the publication page for planning notes before design.</td></tr><tr><td><a href="https://csrc.nist.gov/pubs/fips/204/final" target="_blank" rel="noopener noreferrer">FIPS 204: ML-DSA ↗</a></td><td>NIST · 13 Aug 2024</td><td><span class="hx-tag">Final</span></td><td>Post-quantum signatures. NIST posted an errata note on 31 Jul 2026.</td></tr></tbody></table></div><p class="hx-note bw-source-note">Publisher pages checked 28 December 2026. “Not text-verified” means PCS confirmed or named the standard but did not check its text, usually because access is restricted. Drafts can change and are not requirements.</p>
+<!-- PCS:SOURCES:END -->
             </section>
 
             <section class="hx-section" aria-labelledby="scope-heading">
@@ -318,7 +340,9 @@
         </div>
     </footer>
     <script src="assets/js/main.js"></script>
-    <script src="assets/js/helios-data.js?v=20261207" defer></script>
-    <script src="assets/js/helios.js?v=20261222" defer></script>
+    <script src="assets/js/helios-data.js?v=20261228" defer></script>
+    <script src="assets/js/helios.js?v=20261228" defer></script>
+    <script src="assets/js/pcs-models.js?v=20261228" defer></script>
+    <script src="assets/js/pcs-model3d.js?v=20261228" defer></script>
 </body>
 </html>
