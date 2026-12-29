@@ -1,0 +1,31 @@
+/* PCS conceptual 3D viewer: shared by HELIOS, VECTRAYA, ROVYRA and ASTRYVEX. */
+.m3d-layout { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(260px, 1fr); gap: 16px; align-items: start; }
+.m3d:not(.m3d-ready) .m3d-layout { grid-template-columns: 1fr; }
+.m3d-stage { min-width: 0; }
+.m3d-frame { position: relative; overflow: hidden; border: 1px solid var(--border-strong); border-radius: var(--radius); background: radial-gradient(ellipse at 50% 34%, #26302d 0%, #111816 46%, #050807 100%); }
+.m3d-frame canvas { display: block; width: 100%; height: clamp(320px, 52vw, 600px); touch-action: pan-y; cursor: grab; }
+.m3d-frame canvas:active { cursor: grabbing; }
+.m3d-frame canvas:focus-visible { outline: 2px solid var(--neon); outline-offset: -4px; }
+.m3d-callout { position: absolute; transform: translate(-50%, calc(-100% - 8px)); padding: 6px 10px; border-left: 3px solid var(--gold); background: rgba(3, 8, 6, 0.9); color: var(--text-primary); font: 0.72rem var(--font-mono); white-space: nowrap; pointer-events: none; }
+.m3d-badge { position: absolute; left: 14px; bottom: 12px; margin: 0; color: #b9c5bf; font: 0.68rem var(--font-mono); pointer-events: none; text-shadow: 0 1px 3px #000; }
+.m3d-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 12px; }
+.m3d-buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+.m3d-buttons .hx-btn { padding: 8px 12px; min-height: 40px; font-size: 0.74rem; }
+.m3d-buttons .hx-btn[hidden] { display: none; }
+.m3d-buttons .hx-btn[aria-pressed="true"] { border-color: var(--neon); color: var(--neon); background: rgba(88, 245, 160, 0.1); }
+.m3d-range { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; color: var(--text-secondary); font: 0.74rem var(--font-mono); }
+.m3d-range input { width: 118px; accent-color: var(--gold); }
+.m3d-help { margin: 10px 0 0; color: var(--text-muted); font-size: 0.82rem; line-height: 1.6; }
+.m3d-parts { display: grid; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.m3d-parts details { border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-elevated); }
+.m3d-parts details[open] { border-color: var(--gold); }
+.m3d-parts summary { display: flex; gap: 12px; align-items: center; min-height: 44px; padding: 8px 14px; cursor: pointer; list-style: none; font-size: 0.9rem; }
+.m3d-parts summary::-webkit-details-marker { display: none; }
+.m3d-parts summary span { color: var(--gold); font: 0.72rem var(--font-mono); }
+.m3d-parts summary:focus-visible { outline: 2px solid var(--neon); outline-offset: 2px; }
+.m3d-parts p { margin: 0; padding: 0 14px 10px; color: var(--text-secondary); font-size: 0.86rem; line-height: 1.6; }
+.m3d-parts a { display: inline-flex; align-items: center; min-height: 28px; margin-right: 12px; color: var(--neon); font: 0.74rem var(--font-mono); }
+.m3d-note { margin-top: 14px; max-width: 900px; }
+@media (max-width: 900px) { .m3d-layout { grid-template-columns: 1fr; } .m3d-frame canvas { height: min(92vw, 460px); } }
+@media (max-width: 500px) { .m3d-range { flex: 1 1 100%; } .m3d-range input { flex: 1; } }
+@media print { .m3d-stage { display: none; } }

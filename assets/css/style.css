@@ -1840,6 +1840,10 @@ h1, h2, h3, h4 {
         padding: 20px 24px 28px;
         gap: 4px;
         border-bottom: 1px solid var(--border);
+        max-height: calc(100vh - var(--nav-height));
+        max-height: calc(100dvh - var(--nav-height));
+        overflow-y: auto;
+        overscroll-behavior: contain;
         display: none;
     }
 
