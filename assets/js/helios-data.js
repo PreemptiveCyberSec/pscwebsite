@@ -1,9 +1,14 @@
-/* HELIOS v1.0 framework data. Generated from the PCS Space Data Centre threat model; edit with care. */
+/* HELIOS v1.1 framework data. Generated from the PCS Space Data Centre threat model; edit with care. */
 window.HELIOS_DATA = {
  "name": "HELIOS",
  "expansion": "High-orbit, Extraterrestrial & Lunar Infrastructure Offensive Security matrix",
- "version": "1.0",
+ "version": "1.1",
  "published": "2026-12-07",
+ "modified": "2026-12-28",
+ "crosswalkVersions": {
+  "attack": "MITRE ATT&CK Enterprise v20.2",
+  "sparta": "Aerospace SPARTA v4.0.1"
+ },
  "publisher": "Preemptive Cyber Security (PCS)",
  "author": "Viral Maniar",
  "environments": [
@@ -184,8 +189,14 @@ window.HELIOS_DATA = {
    "purpose": "Hide in pass windows, radiation events and store-and-forward gaps.",
    "attack": {
     "id": "TA0005",
-    "name": "Defense Evasion"
+    "name": "Stealth"
    },
+   "attackAlso": [
+    {
+     "id": "TA0112",
+     "name": "Defense Impairment"
+    }
+   ],
    "sparta": "Defense Evasion"
   },
   {

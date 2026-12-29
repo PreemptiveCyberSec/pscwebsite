@@ -42,6 +42,12 @@
         }
     }
 
+    // Some HELIOS tactics span more than one ATT&CK tactic.
+    function attackTactics(tactic) { return [tactic.attack].concat(tactic.attackAlso || []); }
+    function attackText(tactic, separator) {
+        return attackTactics(tactic).map(function (a) { return a.id + separator + a.name; }).join("; ");
+    }
+
     function saveCoverage() {
         try {
             window.localStorage.setItem(STORAGE_KEY, JSON.stringify(coverage));
@@ -137,7 +143,7 @@
         var q = state.q.trim().toLowerCase();
         if (q) {
             var tac = tacticById[t.tactic].tactic;
-            var hay = [t.id, t.legacyId, t.tactic, t.name, t.description, t.example, t.detection, t.mitigation, tac.name, tac.attack.id, tac.attack.name,
+            var hay = [t.id, t.legacyId, t.tactic, t.name, t.description, t.example, t.detection, t.mitigation, tac.name, attackText(tac, " "),
                 t.components.map(function (c) { return c + " " + compById[c].name; }).join(" "),
                 t.phases.map(function (p) { return phaseById[p].name; }).join(" "),
                 t.countermeasures.map(function (m) { return m + " " + cmById[m].name; }).join(" ")].join(" ").toLowerCase();
@@ -179,7 +185,7 @@
     function renderCrosswalk() {
         $("hxCrosswalk").innerHTML = D.tactics.map(function (t) {
             var count = D.techniques.filter(function (x) { return x.tactic === t.id; }).length;
-            return "<tr><td>" + t.id + "</td><td><strong>" + esc(t.name) + "</strong><br>" + esc(t.purpose) + "</td><td>" + t.attack.id + " · " + esc(t.attack.name) + "</td><td>" + (t.sparta ? esc(t.sparta) : "<em>No direct equivalent</em>") + "</td><td>" + count + "</td></tr>";
+            return "<tr><td>" + t.id + "</td><td><strong>" + esc(t.name) + "</strong><br>" + esc(t.purpose) + "</td><td>" + esc(attackText(t, " · ")) + "</td><td>" + (t.sparta ? esc(t.sparta) : "<em>No direct equivalent</em>") + "</td><td>" + count + "</td></tr>";
         }).join("");
     }
 
@@ -216,7 +222,7 @@
         D.tactics.forEach(function (tac, i) {
             var items = visible.filter(function (t) { return t.tactic === tac.id; });
             if (!items.length) return;
-            html += '<article class="hx-lane"><div class="hx-lane-head"><div><span class="hx-tid">' + tac.id + " · LANE " + (i + 1) + " OF " + D.tactics.length + "</span><h3>" + esc(tac.name) + '</h3><span class="hx-attack">ATT&amp;CK ' + tac.attack.id + (tac.sparta ? " · SPARTA " + esc(tac.sparta) : "") + "</span></div><p>" + esc(tac.purpose) + '</p><span class="hx-lane-count">' + items.length + "</span></div><div class=\"hx-lane-body\">" + items.map(techCard).join("") + "</div></article>";
+            html += '<article class="hx-lane"><div class="hx-lane-head"><div><span class="hx-tid">' + tac.id + " · LANE " + (i + 1) + " OF " + D.tactics.length + "</span><h3>" + esc(tac.name) + '</h3><span class="hx-attack">ATT&amp;CK ' + attackTactics(tac).map(function (a) { return a.id; }).join(" + ") + (tac.sparta ? " · SPARTA " + esc(tac.sparta) : "") + "</span></div><p>" + esc(tac.purpose) + '</p><span class="hx-lane-count">' + items.length + "</span></div><div class=\"hx-lane-body\">" + items.map(techCard).join("") + "</div></article>";
         });
         $("hxLanes").innerHTML = html;
     }
@@ -406,7 +412,7 @@
         html += "<h5>What it is</h5><p>" + esc(t.description) + "</p>";
         html += '<h5>Worked example</h5><div class="hx-example">' + esc(t.example) + "</div>";
         html += '<div class="hx-meta"><div><b>Components</b><span class="hx-tags">' + t.components.map(function (c) { return '<span class="hx-tag">' + c + " · " + esc(compById[c].name) + "</span>"; }).join("") + '</span></div><div><b>Lifecycle phases</b><span class="hx-tags">' + t.phases.map(function (p) { return '<span class="hx-tag">' + p + " · " + esc(phaseById[p].name) + "</span>"; }).join("") + "</span></div>";
-        html += '<div><b>Crosswalk (PCS mapping)</b><span class="hx-tags"><span class="hx-tag">ATT&amp;CK ' + tac.attack.id + " " + esc(tac.attack.name) + '</span><span class="hx-tag">SPARTA ' + (tac.sparta ? esc(tac.sparta) : "no direct tactic") + '</span></span></div><div><b>Legacy ID</b><span class="hx-tags"><span class="hx-tag">' + t.legacyId + "</span></span></div></div>";
+        html += '<div><b>Crosswalk (PCS mapping)</b><span class="hx-tags">' + attackTactics(tac).map(function (a) { return '<span class="hx-tag">ATT&amp;CK ' + a.id + " " + esc(a.name) + "</span>"; }).join("") + '<span class="hx-tag">SPARTA ' + (tac.sparta ? esc(tac.sparta) : "no direct tactic") + '</span></span></div><div><b>Legacy ID</b><span class="hx-tags"><span class="hx-tag">' + t.legacyId + "</span></span></div></div>";
         html += "<h5>Detect it</h5><p>" + esc(t.detection) + "</p>";
         html += "<h5>Mitigate it</h5><p>" + esc(t.mitigation) + "</p>";
         html += '<h5>HELIOS countermeasures</h5><div class="hx-cm-links">' + t.countermeasures.map(function (m) {
@@ -477,7 +483,7 @@
         var header = ["id", "legacy_id", "tactic_id", "tactic", "attack_tactic", "sparta_tactic", "name", "severity", "components", "phases", "environments", "countermeasures", "description", "example", "detection", "mitigation"];
         var rows = D.techniques.map(function (t) {
             var tac = tacticById[t.tactic].tactic;
-            return [t.id, t.legacyId, tac.id, tac.name, tac.attack.id + " " + tac.attack.name, tac.sparta || "", t.name, t.severity, t.components, t.phases, t.environments, t.countermeasures, t.description, t.example, t.detection, t.mitigation].map(csvCell).join(",");
+            return [t.id, t.legacyId, tac.id, tac.name, attackText(tac, " "), tac.sparta || "", t.name, t.severity, t.components, t.phases, t.environments, t.countermeasures, t.description, t.example, t.detection, t.mitigation].map(csvCell).join(",");
         });
         download("helios-v" + D.version + "-techniques.csv", "text/csv", [header.join(",")].concat(rows).join("\r\n"));
     }
@@ -533,8 +539,9 @@
         onInput("cm", "hxCmSelect");
 
         document.addEventListener("click", function (event) {
-            var target = event.target.closest("[data-open],[data-phase],[data-comp],[data-cm],[data-view],[data-colour]");
+            var target = event.target.closest("[data-comp-set],[data-open],[data-phase],[data-comp],[data-cm],[data-view],[data-colour]");
             if (!target) return;
+            if (target.dataset.compSet) { event.preventDefault(); state.comp = target.dataset.compSet; refreshAll(); $("matrix").scrollIntoView({ block: "start" }); return; }
             if (target.dataset.open) { openDrawer(target.dataset.open); return; }
             if (target.dataset.phase) { state.phase = state.phase === target.dataset.phase ? "" : target.dataset.phase; refreshAll(); return; }
             if (target.dataset.comp) { state.comp = state.comp === target.dataset.comp ? "" : target.dataset.comp; refreshAll(); return; }
