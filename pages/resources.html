@@ -31,8 +31,9 @@
     <link rel="stylesheet" href="../assets/css/style.css">
     <link rel="stylesheet" href="../assets/css/animations.css">
     <link rel="stylesheet" href="../assets/css/blog.css">
+    <link rel="stylesheet" href="../assets/css/boundarywave.css">
 </head>
-<body>
+<body class="resources-page">
 
     <nav class="navbar" aria-label="Main navigation">
         <div class="container">
@@ -56,6 +57,7 @@
                         <ul class="nav-dropdown-menu">
                             <li><a href="../pages/resources.html#blog">Blog</a></li>
                             <li><a href="../pages/resources.html#tools">Tools</a></li>
+                            <li><a href="../pages/resources.html#frameworks">Frameworks</a></li>
                             <li><a href="../pages/resources.html#talks">Talks &amp; Presentations</a></li>
                             <li><a href="../easm.html">EASM</a></li>
                             <li><a href="../ai-harness-watch.html">AI Harness Watch</a></li>
@@ -84,9 +86,10 @@
         <section class="section">
             <div class="container">
                 <div class="tabs">
-                    <button class="tab-button active" type="button" data-tab="blog">Blog</button>
-                    <button class="tab-button" type="button" data-tab="tools">Tools</button>
-                    <button class="tab-button" type="button" data-tab="talks">Talks</button>
+                    <button class="tab-button active" type="button" data-tab="blog" aria-pressed="true">Blog</button>
+                    <button class="tab-button" type="button" data-tab="tools" aria-pressed="false">Tools</button>
+                    <button class="tab-button" type="button" data-tab="frameworks" aria-pressed="false">Frameworks</button>
+                    <button class="tab-button" type="button" data-tab="talks" aria-pressed="false">Talks</button>
                 </div>
 
                 <div class="resource-feed" data-psc-resource-rss>
@@ -453,6 +456,20 @@
                     </div>
                 </div>
 
+                <div id="frameworks" class="tab-content">
+                    <div class="resource-framework-heading">
+                        <span class="date-tag">PCS RESEARCH // BOUNDARYWAVE &amp; HELIOS</span>
+                        <h2>Frameworks for the systems that matter.</h2>
+                        <p>Explore technical, source-linked frameworks for space infrastructure and cyber-physical resilience.</p>
+                    </div>
+                    <div class="resource-framework-grid">
+                        <article class="card resource-framework-card"><span class="date-tag">01 // AUTONOMOUS VEHICLES</span><h3>VECTRAYA</h3><p>Defensive assurance for connected vehicles, autonomy, fleet platforms and safety-aware response.</p><a href="../vectraya.html" class="card-link">Explore VECTRAYA →</a></article>
+                        <article class="card resource-framework-card"><span class="date-tag">02 // PHYSICAL AI &amp; ROBOTICS</span><h3>ROVYRA</h3><p>Controls and evidence for robotic cells, embodied AI, middleware and safe operations.</p><a href="../rovyra.html" class="card-link">Explore ROVYRA →</a></article>
+                        <article class="card resource-framework-card"><span class="date-tag">03 // SPACE MISSION RESILIENCE</span><h3>ASTRYVEX</h3><p>Defensive assurance for spacecraft, ground systems and mission-support dependencies.</p><a href="../astryvex.html" class="card-link">Explore ASTRYVEX →</a></article>
+                        <article class="card resource-framework-card"><span class="date-tag">04 // SPACE DATA CENTRES</span><h3>HELIOS</h3><p>A threat matrix for space data centres, with countermeasures, crosswalks and self-assessment.</p><a href="../helios.html" class="card-link">Explore HELIOS →</a></article>
+                    </div>
+                </div>
+
                 <div id="tools" class="tab-content">
                     <div class="bento-grid">
                         <div class="card">
@@ -692,12 +709,13 @@
 
     <script src="../assets/js/main.js"></script>
     <script>
-        const TABS = ['blog', 'tools', 'talks'];
+        const TABS = ['blog', 'tools', 'frameworks', 'talks'];
 
         function activateTab(name, updateHash) {
             if (!TABS.includes(name)) name = 'blog';
             document.querySelectorAll('.tab-button').forEach(b => {
                 b.classList.toggle('active', b.dataset.tab === name);
+                b.setAttribute('aria-pressed', String(b.dataset.tab === name));
             });
             document.querySelectorAll('.tab-content').forEach(c => {
                 c.classList.toggle('active', c.id === name);
